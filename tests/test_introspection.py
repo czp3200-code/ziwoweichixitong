@@ -134,6 +134,14 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertEqual(item.status, "unsupported")
         self.assertTrue(item.error)
 
+        class MutablePayload:
+            pass
+
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection._freeze(MutablePayload())
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection._freeze((1, 2))
+
     def test_i1_t14_cyclic_values_are_rejected_without_recursion_error(self):
         snapshot = fresh_snapshot()
         cyclic = []
