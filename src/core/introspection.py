@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import copy
 import uuid
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, fields
 from datetime import datetime, timedelta, timezone
+from types import MappingProxyType
 from typing import Any, Mapping
 
 from .state import SNAPSHOT_FILE, load_json
@@ -52,14 +53,37 @@ class Observation:
     evidence_ref: str | None
 
 
+def _freeze(value: Any) -> Any:
+    """Recursively freeze JSON-shaped values for genuinely read-only records."""
+    if isinstance(value, Mapping):
+        return MappingProxyType({key: _freeze(item) for key, item in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(item) for item in value)
+    return value
+
+
+def _thaw(value: Any) -> Any:
+    """Return ordinary JSON-shaped containers from an immutable observation value."""
+    if isinstance(value, Mapping):
+        return {key: _thaw(item) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return [_thaw(item) for item in value]
+    return copy.deepcopy(value)
+
+
+def _normalize_time(value: datetime) -> datetime:
+    """Interpret naive injected times as UTC; normalize aware times to UTC."""
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def _parse_time(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed.astimezone(timezone.utc)
+        return _normalize_time(parsed)
     except (TypeError, ValueError):
         return None
 
@@ -75,6 +99,7 @@ def _lookup(data: Mapping[str, Any], path: tuple[str, ...]) -> tuple[bool, Any]:
 
 def _record(key: str, cycle: int | None, value: Any, status: str,
             error: str | None, evidence_ref: str | None, observed_at: str) -> Observation:
+    detached_value = copy.deepcopy(value)
     return Observation(
         schema_version=SCHEMA_VERSION,
         observation_id=str(uuid.uuid4()),
@@ -82,7 +107,7 @@ def _record(key: str, cycle: int | None, value: Any, status: str,
         cycle=cycle,
         source="loop.snapshot",
         key=key,
-        value=copy.deepcopy(value),
+        value=_freeze(detached_value),
         status=status,
         error=error,
         evidence_ref=evidence_ref,
@@ -96,13 +121,14 @@ def collect_observations(
 ) -> tuple[Observation, ...]:
     """Collect the frozen I1 field map without causing system side effects.
 
-    When snapshot is omitted, only state/snapshot.json is read. Each field is
-    isolated: absent fields stay missing, and one malformed source cannot
-    prevent other fields from being represented.
+    When snapshot is omitted, only state/snapshot.json is read. An explicitly
+    supplied snapshot is treated as caller-provided evidence, not mislabelled
+    as a file read. Each field is isolated: absent fields stay missing, and one
+    malformed source cannot prevent other fields from being represented.
     """
-    collected_at = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    collected_at = _normalize_time(now if now is not None else datetime.now(timezone.utc))
     observed_at = collected_at.isoformat(timespec="seconds")
-    source_ref = "state/snapshot.json"
+    source_ref = "state/snapshot.json" if snapshot is None else "provided.snapshot"
     try:
         data = snapshot if snapshot is not None else load_json(SNAPSHOT_FILE, None)
     except Exception as exc:  # read/JSON errors become evidence, not control flow
@@ -158,5 +184,12 @@ def collect_observations(
 
 
 def observations_as_dicts(snapshot: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
-    """Serialization helper; returned values are detached copies."""
-    return [asdict(item) for item in collect_observations(snapshot)]
+    """Serialize observations to detached, ordinary dict/list values."""
+    return [
+        {
+            field.name: _thaw(getattr(item, field.name))
+            if field.name == "value" else getattr(item, field.name)
+            for field in fields(item)
+        }
+        for item in collect_observations(snapshot)
+    ]
