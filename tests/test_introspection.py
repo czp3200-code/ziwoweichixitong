@@ -158,19 +158,24 @@ class IntrospectionContractTests(unittest.TestCase):
     def test_i1_t16_field_types_and_ranges_are_enforced(self):
         snapshot = fresh_snapshot()
         snapshot["alive"] = 1
+        snapshot["beats"] = "seven"
         snapshot["boundary"]["present"] = "disk"
+        snapshot["boundary"]["missing"] = [1]
         snapshot["metabolism"]["resources"]["disk_free_gb"] = -1.0
+        snapshot["metabolism"]["resources"]["mem_available_mb"] = -1.0
+        snapshot["metabolism"]["resources"]["hungry"] = 0
+        snapshot["drives"]["survival"]["level"] = 1.1
         snapshot["drives"]["curiosity"]["level"] = 1.2
+        snapshot["drives"]["connection"]["level"] = -0.1
         snapshot["needs"] = ["valid", 7]
         snapshot["pacemaker"]["interval_seconds"] = 0
         snapshot["pacemaker"]["load"] = "turbo"
         snapshot["pacemaker"]["action"] = "launch"
+        snapshot["dependencies"]["solo"] = "false"
+        snapshot["anchors_ok"] = 0
         records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
-        for key in (
-            "system.alive", "boundary.present", "metabolism.disk_free_gb",
-            "drives.curiosity.level", "needs", "pacemaker.interval_seconds",
-            "pacemaker.load", "pacemaker.action",
-        ):
+        self.assertEqual(set(records), {key for key, _ in introspection.FIELD_MAP})
+        for key in records:
             self.assertEqual(records[key].status, "unsupported", key)
 
     def test_i1_t17_bool_is_not_accepted_as_integer_or_number(self):
