@@ -277,5 +277,90 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertEqual(records["boundary.present"].status, "unsupported")
         self.assertEqual(records["boundary.missing"].status, "unsupported")
 
+
+    def test_i1_fr01_field_contract_registries_are_immutable(self):
+        expected_keys = {key for key, _ in introspection.FIELD_MAP}
+        self.assertEqual(set(introspection.FIELD_VALIDATORS), expected_keys)
+        self.assertEqual(set(introspection.FIELD_EXPECTATIONS), expected_keys)
+        with self.assertRaises(TypeError):
+            introspection.FIELD_VALIDATORS["system.alive"] = lambda value: True
+        with self.assertRaises(TypeError):
+            introspection.FIELD_EXPECTATIONS["system.alive"] = "anything"
+        with self.assertRaises(AttributeError):
+            introspection.FIELD_VALIDATORS.clear()
+        with self.assertRaises(AttributeError):
+            introspection.FIELD_EXPECTATIONS.clear()
+
+    def test_i1_fr02_direct_observation_construction_deep_freezes_mapping(self):
+        source_value = {"nested": {"items": ["alpha", "beta"]}}
+        item = introspection.Observation(
+            schema_version="1.0",
+            observation_id="direct-nested-test",
+            observed_at=NOW.isoformat(),
+            cycle=7,
+            source="loop.snapshot",
+            key="boundary.present",
+            value=source_value,
+            status="stale",
+            error="stale test value",
+            evidence_ref="provided.snapshot",
+        )
+        source_value["nested"]["items"].append("mutated")
+        source_value["nested"]["new"] = "mutated"
+        self.assertEqual(item.value["nested"]["items"], ("alpha", "beta"))
+        self.assertNotIn("new", item.value["nested"])
+        with self.assertRaises(TypeError):
+            item.value["nested"]["new"] = "forbidden"
+        with self.assertRaises(AttributeError):
+            item.value["nested"]["items"].append("forbidden")
+
+    def test_i1_fr02_direct_observation_rejects_non_json_nested_values(self):
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection.Observation(
+                "1.0", "direct-invalid-test", NOW.isoformat(), 7,
+                "loop.snapshot", "boundary.present",
+                {"nested": {"items": (1, 2)}}, "stale",
+                "invalid test value", "provided.snapshot",
+            )
+
+    def test_i1_fr03_snapshot_age_exactly_300_seconds_is_fresh(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW - timedelta(seconds=300)).isoformat()
+        records = introspection.collect_observations(snapshot, now=NOW)
+        self.assertTrue(all(item.status == "ok" for item in records))
+
+    def test_i1_fr03_snapshot_age_over_300_seconds_is_stale(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW - timedelta(seconds=300, microseconds=1)).isoformat()
+        records = introspection.collect_observations(snapshot, now=NOW)
+        self.assertTrue(all(item.status == "stale" for item in records))
+
+    def test_i1_fr03_future_timestamp_exactly_60_seconds_is_fresh(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW + timedelta(seconds=60)).isoformat()
+        records = introspection.collect_observations(snapshot, now=NOW)
+        self.assertTrue(all(item.status == "ok" for item in records))
+
+    def test_i1_fr03_future_timestamp_over_60_seconds_is_stale(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW + timedelta(seconds=60, microseconds=1)).isoformat()
+        records = introspection.collect_observations(snapshot, now=NOW)
+        self.assertTrue(all(item.status == "stale" for item in records))
+
+    def test_i1_fr03_naive_snapshot_timestamp_is_interpreted_as_utc(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW - timedelta(seconds=10)).replace(tzinfo=None).isoformat()
+        records = introspection.collect_observations(snapshot, now=NOW)
+        self.assertTrue(all(item.status == "ok" for item in records))
+
+    def test_i1_fr03_invalid_now_type_is_rejected_explicitly(self):
+        with self.assertRaisesRegex(TypeError, "must be a datetime"):
+            introspection.collect_observations(fresh_snapshot(), now="2026-12-12T00:00:00Z")
+
+    def test_i1_fr03_non_mapping_snapshot_is_reported_as_error(self):
+        records = introspection.collect_observations(["not", "a", "mapping"], now=NOW)
+        self.assertTrue(all(item.status == "error" for item in records))
+        self.assertTrue(all("snapshot must be a mapping" in item.error for item in records))
+
 if __name__ == "__main__":
     unittest.main()
