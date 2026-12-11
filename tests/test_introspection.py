@@ -75,6 +75,17 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertTrue(all(item.status == "stale" for item in records))
         self.assertIn("older than", records[0].error)
 
+    def test_i1_fr04_stale_snapshot_takes_precedence_over_missing_and_invalid_fields(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW - timedelta(seconds=301)).isoformat()
+        del snapshot["needs"]
+        snapshot["alive"] = "not-a-bool"
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        self.assertEqual(records["needs"].status, "stale")
+        self.assertIsNone(records["needs"].value)
+        self.assertEqual(records["system.alive"].status, "stale")
+        self.assertEqual(records["system.alive"].value, "not-a-bool")
+
     def test_i1_t06_invalid_source_timestamp_is_stale(self):
         snapshot = fresh_snapshot()
         snapshot["time"] = "not-a-timestamp"
