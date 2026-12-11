@@ -5,17 +5,18 @@ resource ledger, pacemaker decision, self-model writer, or any state mutation.
 """
 from __future__ import annotations
 
-import copy
+import math
 import uuid
 from dataclasses import dataclass, fields
 from datetime import datetime, timedelta, timezone
 from types import MappingProxyType
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 from .state import SNAPSHOT_FILE, load_json
 
 SCHEMA_VERSION = "1.0"
 SNAPSHOT_MAX_AGE = timedelta(minutes=5)
+
 
 # (source key, snapshot path). Paths are frozen against loop.cycle()'s schema.
 FIELD_MAP = (
@@ -39,6 +40,59 @@ FIELD_MAP = (
 VALID_STATUSES = frozenset({"ok", "missing", "error", "unsupported", "stale"})
 
 
+class UnsupportedValueError(TypeError):
+    """Raised when injected snapshot data is outside the JSON value domain."""
+
+
+def _is_number(value: Any) -> bool:
+    """JSON number: int/finite float, explicitly excluding bool."""
+    return type(value) in (int, float) and (
+        type(value) is int or math.isfinite(value)
+    )
+
+
+def _is_nonnegative_number(value: Any) -> bool:
+    return _is_number(value) and value >= 0
+
+
+def _is_drive_level(value: Any) -> bool:
+    return _is_number(value) and 0 <= value <= 1
+
+
+def _is_string_list(value: Any) -> bool:
+    return isinstance(value, list) and all(type(item) is str for item in value)
+
+
+def _is_nonnegative_int(value: Any) -> bool:
+    return type(value) is int and value >= 0
+
+
+def _is_positive_int(value: Any) -> bool:
+    return type(value) is int and value > 0
+
+
+# Field-level contracts mirror values actually emitted by loop.cycle().
+# None is explicitly valid for mem_available_mb when the platform probe fails.
+FIELD_VALIDATORS: dict[str, Callable[[Any], bool]] = {
+    "system.alive": lambda value: type(value) is bool,
+    "system.beats": _is_nonnegative_int,
+    "boundary.present": _is_string_list,
+    "boundary.missing": _is_string_list,
+    "metabolism.disk_free_gb": _is_nonnegative_number,
+    "metabolism.mem_available_mb": lambda value: value is None or _is_nonnegative_number(value),
+    "metabolism.hungry": lambda value: type(value) is bool,
+    "drives.survival.level": _is_drive_level,
+    "drives.curiosity.level": _is_drive_level,
+    "drives.connection.level": _is_drive_level,
+    "needs": _is_string_list,
+    "pacemaker.interval_seconds": _is_positive_int,
+    "pacemaker.load": lambda value: type(value) is str and value in {"light", "normal", "heavy"},
+    "pacemaker.action": lambda value: type(value) is str and value in {"cycle", "rest", "sleep"},
+    "dependencies.solo": lambda value: type(value) is bool,
+    "identity.anchors_ok": lambda value: type(value) is bool,
+}
+
+
 @dataclass(frozen=True)
 class Observation:
     schema_version: str
@@ -53,13 +107,51 @@ class Observation:
     evidence_ref: str | None
 
 
-def _freeze(value: Any) -> Any:
-    """Recursively freeze JSON-shaped values for genuinely read-only records."""
+def _freeze(value: Any, active: set[int] | None = None) -> Any:
+    """Detach and recursively freeze only JSON-compatible values.
+
+    Mapping keys must be strings; arrays are lists; numbers must be finite.
+    An active recursion stack detects cycles without rejecting shared subtrees.
+    Unknown/custom mutable objects are rejected, never passed through.
+    """
+    if value is None or type(value) in (bool, int, str):
+        return value
+    if type(value) is float:
+        if not math.isfinite(value):
+            raise UnsupportedValueError("non-finite float is not valid JSON")
+        return value
+
+    if active is None:
+        active = set()
+
     if isinstance(value, Mapping):
-        return MappingProxyType({key: _freeze(item) for key, item in value.items()})
-    if isinstance(value, (list, tuple)):
-        return tuple(_freeze(item) for item in value)
-    return value
+        identity = id(value)
+        if identity in active:
+            raise UnsupportedValueError("cyclic mapping is not valid JSON")
+        active.add(identity)
+        try:
+            frozen = {}
+            for key, item in value.items():
+                if type(key) is not str:
+                    raise UnsupportedValueError("mapping keys must be strings")
+                frozen[key] = _freeze(item, active)
+            return MappingProxyType(frozen)
+        finally:
+            active.remove(identity)
+
+    if type(value) is list:
+        identity = id(value)
+        if identity in active:
+            raise UnsupportedValueError("cyclic array is not valid JSON")
+        active.add(identity)
+        try:
+            return tuple(_freeze(item, active) for item in value)
+        finally:
+            active.remove(identity)
+
+    raise UnsupportedValueError(
+        f"unsupported JSON value type: {type(value).__name__}"
+    )
 
 
 def _thaw(value: Any) -> Any:
@@ -68,7 +160,7 @@ def _thaw(value: Any) -> Any:
         return {key: _thaw(item) for key, item in value.items()}
     if isinstance(value, tuple):
         return [_thaw(item) for item in value]
-    return copy.deepcopy(value)
+    return value
 
 
 def _normalize_time(value: datetime) -> datetime:
@@ -99,7 +191,7 @@ def _lookup(data: Mapping[str, Any], path: tuple[str, ...]) -> tuple[bool, Any]:
 
 def _record(key: str, cycle: int | None, value: Any, status: str,
             error: str | None, evidence_ref: str | None, observed_at: str) -> Observation:
-    detached_value = copy.deepcopy(value)
+    frozen_value = _freeze(value) if value is not None else None
     return Observation(
         schema_version=SCHEMA_VERSION,
         observation_id=str(uuid.uuid4()),
@@ -107,7 +199,7 @@ def _record(key: str, cycle: int | None, value: Any, status: str,
         cycle=cycle,
         source="loop.snapshot",
         key=key,
-        value=_freeze(detached_value),
+        value=frozen_value,
         status=status,
         error=error,
         evidence_ref=evidence_ref,
@@ -123,8 +215,8 @@ def collect_observations(
 
     When snapshot is omitted, only state/snapshot.json is read. An explicitly
     supplied snapshot is treated as caller-provided evidence, not mislabelled
-    as a file read. Each field is isolated: absent fields stay missing, and one
-    malformed source cannot prevent other fields from being represented.
+    as a file read. Missing fields remain missing; invalid values are
+    unsupported; read/processing failures are error; freshness is stale.
     """
     collected_at = _normalize_time(now if now is not None else datetime.now(timezone.utc))
     observed_at = collected_at.isoformat(timespec="seconds")
@@ -134,24 +226,35 @@ def collect_observations(
     except Exception as exc:  # read/JSON errors become evidence, not control flow
         message = f"{type(exc).__name__}: {exc}"
         return tuple(
-            _record(key, None, None, "error", message, source_ref, observed_at)
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "error", message, source_ref)
             for key, _ in FIELD_MAP
         )
 
     if data is None:
         return tuple(
-            _record(key, None, None, "missing", "snapshot not found", source_ref, observed_at)
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "missing",
+                        "snapshot not found", source_ref)
             for key, _ in FIELD_MAP
         )
     if not isinstance(data, Mapping):
         message = f"snapshot must be a mapping, got {type(data).__name__}"
         return tuple(
-            _record(key, None, None, "error", message, source_ref, observed_at)
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "error", message, source_ref)
+            for key, _ in FIELD_MAP
+        )
+    if any(type(key) is not str for key in data):
+        message = "snapshot mapping keys must be strings"
+        return tuple(
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "unsupported", message, source_ref)
             for key, _ in FIELD_MAP
         )
 
     cycle_value = data.get("beats")
-    cycle = cycle_value if isinstance(cycle_value, int) and not isinstance(cycle_value, bool) else None
+    cycle = cycle_value if _is_nonnegative_int(cycle_value) else None
     snapshot_time = _parse_time(data.get("time"))
     stale_reason = None
     if snapshot_time is None:
@@ -169,17 +272,51 @@ def collect_observations(
     for key, path in FIELD_MAP:
         try:
             found, value = _lookup(data, path)
+            if not found:
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, None, "missing",
+                    "field absent from snapshot", evidence,
+                ))
+                continue
+
             if stale_reason is not None:
-                results.append(_record(key, cycle, value if found else None, "stale",
-                                        stale_reason, evidence, observed_at))
-            elif not found:
-                results.append(_record(key, cycle, None, "missing",
-                                        "field absent from snapshot", evidence, observed_at))
-            else:
-                results.append(_record(key, cycle, value, "ok", None, evidence, observed_at))
+                # Staleness takes precedence over schema validation, but the
+                # value still has to pass the JSON immutability boundary.
+                frozen = _freeze(value) if value is not None else None
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, frozen, "stale", stale_reason, evidence,
+                ))
+                continue
+
+            validator = FIELD_VALIDATORS[key]
+            if not validator(value):
+                expected = validator.__name__ if hasattr(validator, "__name__") else "field contract"
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, None, "unsupported",
+                    f"value violates {key} type/value contract ({expected})",
+                    evidence,
+                ))
+                continue
+
+            frozen = _freeze(value) if value is not None else None
+            results.append(Observation(
+                SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                "loop.snapshot", key, frozen, "ok", None, evidence,
+            ))
+        except UnsupportedValueError as exc:
+            results.append(Observation(
+                SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                "loop.snapshot", key, None, "unsupported", str(exc), evidence,
+            ))
         except Exception as exc:
-            results.append(_record(key, cycle, None, "error",
-                                   f"{type(exc).__name__}: {exc}", evidence, observed_at))
+            results.append(Observation(
+                SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                "loop.snapshot", key, None, "error",
+                f"{type(exc).__name__}: {exc}", evidence,
+            ))
     return tuple(results)
 
 
