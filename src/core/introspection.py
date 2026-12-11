@@ -106,6 +106,28 @@ class Observation:
     error: str | None
     evidence_ref: str | None
 
+    def __post_init__(self) -> None:
+        """Enforce metadata types and deep-freeze values at construction."""
+        string_fields = (
+            self.schema_version, self.observation_id, self.observed_at,
+            self.source, self.key, self.status,
+        )
+        if any(type(value) is not str for value in string_fields):
+            raise TypeError("Observation metadata fields must be strings")
+        if self.cycle is not None and not _is_nonnegative_int(self.cycle):
+            raise TypeError("Observation.cycle must be a non-negative int or None")
+        if self.error is not None and type(self.error) is not str:
+            raise TypeError("Observation.error must be str or None")
+        if self.evidence_ref is not None and type(self.evidence_ref) is not str:
+            raise TypeError("Observation.evidence_ref must be str or None")
+        if self.status not in VALID_STATUSES:
+            raise ValueError(f"invalid Observation.status: {self.status}")
+        if self.key not in FIELD_VALIDATORS:
+            raise ValueError(f"unknown Observation.key: {self.key}")
+        if self.status == "ok" and not FIELD_VALIDATORS[self.key](self.value):
+            raise TypeError(f"Observation.value violates field contract: {self.key}")
+        object.__setattr__(self, "value", _freeze(self.value))
+
 
 def _freeze(value: Any, active: set[int] | None = None) -> Any:
     """Detach and recursively freeze only JSON-compatible values.
@@ -189,23 +211,6 @@ def _lookup(data: Mapping[str, Any], path: tuple[str, ...]) -> tuple[bool, Any]:
     return True, current
 
 
-def _record(key: str, cycle: int | None, value: Any, status: str,
-            error: str | None, evidence_ref: str | None, observed_at: str) -> Observation:
-    frozen_value = _freeze(value) if value is not None else None
-    return Observation(
-        schema_version=SCHEMA_VERSION,
-        observation_id=str(uuid.uuid4()),
-        observed_at=observed_at,
-        cycle=cycle,
-        source="loop.snapshot",
-        key=key,
-        value=frozen_value,
-        status=status,
-        error=error,
-        evidence_ref=evidence_ref,
-    )
-
-
 def collect_observations(
     snapshot: Mapping[str, Any] | None = None,
     *,
@@ -283,10 +288,9 @@ def collect_observations(
             if stale_reason is not None:
                 # Staleness takes precedence over schema validation, but the
                 # value still has to pass the JSON immutability boundary.
-                frozen = _freeze(value) if value is not None else None
                 results.append(Observation(
                     SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
-                    "loop.snapshot", key, frozen, "stale", stale_reason, evidence,
+                    "loop.snapshot", key, value, "stale", stale_reason, evidence,
                 ))
                 continue
 
@@ -301,10 +305,9 @@ def collect_observations(
                 ))
                 continue
 
-            frozen = _freeze(value) if value is not None else None
             results.append(Observation(
                 SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
-                "loop.snapshot", key, frozen, "ok", None, evidence,
+                "loop.snapshot", key, value, "ok", None, evidence,
             ))
         except UnsupportedValueError as exc:
             results.append(Observation(
