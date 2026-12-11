@@ -225,7 +225,9 @@ def _parse_time(value: Any) -> datetime | None:
 def _lookup(data: Mapping[str, Any], path: tuple[str, ...]) -> tuple[bool, Any]:
     current: Any = data
     for part in path:
-        if not isinstance(current, Mapping) or part not in current:
+        if not isinstance(current, Mapping):
+            raise UnsupportedValueError(f"expected an object before path segment: {part}")
+        if part not in current:
             return False, None
         current = current[part]
     return True, current
