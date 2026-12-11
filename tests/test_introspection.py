@@ -1,4 +1,4 @@
-"""I1-T01 .. I1-T10: contract, mapping, freshness, and failure isolation."""
+"""I1-T01 .. I1-T21: immutable values, field contracts, freshness, and isolation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -116,6 +116,107 @@ class IntrospectionContractTests(unittest.TestCase):
         naive_now = datetime(2026, 12, 12, 0, 0)
         records = introspection.collect_observations(snapshot, now=naive_now)
         self.assertEqual(records[0].observed_at, "2026-12-12T00:00:00+00:00")
+
+
+    def test_i1_t12_mutable_non_json_values_are_unsupported(self):
+        snapshot = fresh_snapshot()
+        snapshot["boundary"]["present"] = bytearray(b"mutable")
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "boundary.present")
+        self.assertEqual(item.status, "unsupported")
+        self.assertIsNone(item.value)
+
+    def test_i1_t13_sets_and_custom_objects_are_not_passed_through(self):
+        snapshot = fresh_snapshot()
+        snapshot["boundary"]["present"] = {"disk", "memory"}
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "boundary.present")
+        self.assertEqual(item.status, "unsupported")
+        self.assertIn("list", item.error)
+
+    def test_i1_t14_cyclic_values_are_rejected_without_recursion_error(self):
+        snapshot = fresh_snapshot()
+        cyclic = []
+        cyclic.append(cyclic)
+        snapshot["boundary"]["present"] = cyclic
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "boundary.present")
+        self.assertEqual(item.status, "unsupported")
+        self.assertIn("cyclic", item.error)
+
+    def test_i1_t15_non_string_nested_mapping_keys_are_rejected(self):
+        snapshot = fresh_snapshot()
+        snapshot["boundary"]["present"] = {1: "not-a-json-object"}
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "boundary.present")
+        self.assertEqual(item.status, "unsupported")
+        self.assertIn("keys must be strings", item.error)
+
+    def test_i1_t16_field_types_and_ranges_are_enforced(self):
+        snapshot = fresh_snapshot()
+        snapshot["alive"] = 1
+        snapshot["boundary"]["present"] = "disk"
+        snapshot["metabolism"]["resources"]["disk_free_gb"] = -1.0
+        snapshot["drives"]["curiosity"]["level"] = 1.2
+        snapshot["needs"] = ["valid", 7]
+        snapshot["pacemaker"]["interval_seconds"] = 0
+        snapshot["pacemaker"]["load"] = "turbo"
+        snapshot["pacemaker"]["action"] = "launch"
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        for key in (
+            "system.alive", "boundary.present", "metabolism.disk_free_gb",
+            "drives.curiosity.level", "needs", "pacemaker.interval_seconds",
+            "pacemaker.load", "pacemaker.action",
+        ):
+            self.assertEqual(records[key].status, "unsupported", key)
+
+    def test_i1_t17_bool_is_not_accepted_as_integer_or_number(self):
+        snapshot = fresh_snapshot()
+        snapshot["beats"] = True
+        snapshot["metabolism"]["resources"]["disk_free_gb"] = True
+        snapshot["drives"]["survival"]["level"] = False
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        self.assertEqual(records["system.beats"].status, "unsupported")
+        self.assertIsNone(records["system.beats"].cycle)
+        self.assertEqual(records["metabolism.disk_free_gb"].status, "unsupported")
+        self.assertEqual(records["drives.survival.level"].status, "unsupported")
+
+    def test_i1_t18_non_finite_float_is_unsupported(self):
+        snapshot = fresh_snapshot()
+        snapshot["metabolism"]["resources"]["disk_free_gb"] = float("nan")
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "metabolism.disk_free_gb")
+        self.assertEqual(item.status, "unsupported")
+
+    def test_i1_t19_nullable_memory_measurement_is_valid(self):
+        snapshot = fresh_snapshot()
+        snapshot["metabolism"]["resources"]["mem_available_mb"] = None
+        records = introspection.collect_observations(snapshot, now=NOW)
+        item = next(x for x in records if x.key == "metabolism.mem_available_mb")
+        self.assertEqual(item.status, "ok")
+        self.assertIsNone(item.value)
+
+    def test_i1_t20_production_pacemaker_enums_are_accepted(self):
+        snapshot = fresh_snapshot()
+        snapshot["pacemaker"]["load"] = "light"
+        snapshot["pacemaker"]["action"] = "sleep"
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        self.assertEqual(records["pacemaker.load"].status, "ok")
+        self.assertEqual(records["pacemaker.action"].status, "ok")
+
+    def test_i1_t21_nested_mapping_is_read_only(self):
+        snapshot = fresh_snapshot()
+        snapshot["boundary"] = {
+            "present": ["disk"],
+            "missing": [],
+        }
+        # Exercise the recursive freezer directly because the frozen field
+        # map currently exposes arrays; mapping support is part of the value domain.
+        frozen = introspection._freeze({"outer": {"inner": [1]}})
+        with self.assertRaises(TypeError):
+            frozen["outer"]["new"] = "forbidden"
+        with self.assertRaises(AttributeError):
+            frozen["outer"]["inner"].append(2)
 
 
 if __name__ == "__main__":
