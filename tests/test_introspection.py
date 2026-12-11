@@ -1,4 +1,4 @@
-"""I1-T01 .. I1-T24: immutable values, field contracts, freshness, and isolation."""
+"""I1-T01 .. I1-T25: immutable values, field contracts, freshness, and isolation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -261,6 +261,13 @@ class IntrospectionContractTests(unittest.TestCase):
                 "1.0", "id", NOW.isoformat(), 7, "loop.snapshot",
                 "system.beats", 7, "unknown", None, "provided.snapshot",
             )
+
+    def test_i1_t25_malformed_parent_container_is_unsupported_not_missing(self):
+        snapshot = fresh_snapshot()
+        snapshot["boundary"] = "not-an-object"
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        self.assertEqual(records["boundary.present"].status, "unsupported")
+        self.assertEqual(records["boundary.missing"].status, "unsupported")
 
 if __name__ == "__main__":
     unittest.main()
