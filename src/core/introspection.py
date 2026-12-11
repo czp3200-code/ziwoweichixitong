@@ -93,6 +93,26 @@ FIELD_VALIDATORS: dict[str, Callable[[Any], bool]] = {
 }
 
 
+FIELD_EXPECTATIONS = {
+    "system.alive": "bool",
+    "system.beats": "non-negative int (bool excluded)",
+    "boundary.present": "list[str]",
+    "boundary.missing": "list[str]",
+    "metabolism.disk_free_gb": "finite non-negative number (bool excluded)",
+    "metabolism.mem_available_mb": "None or finite non-negative number (bool excluded)",
+    "metabolism.hungry": "bool",
+    "drives.survival.level": "finite number in [0, 1] (bool excluded)",
+    "drives.curiosity.level": "finite number in [0, 1] (bool excluded)",
+    "drives.connection.level": "finite number in [0, 1] (bool excluded)",
+    "needs": "list[str]",
+    "pacemaker.interval_seconds": "positive int (bool excluded)",
+    "pacemaker.load": "one of light/normal/heavy",
+    "pacemaker.action": "one of cycle/rest/sleep",
+    "dependencies.solo": "bool",
+    "identity.anchors_ok": "bool",
+}
+
+
 @dataclass(frozen=True)
 class Observation:
     schema_version: str
@@ -296,7 +316,7 @@ def collect_observations(
 
             validator = FIELD_VALIDATORS[key]
             if not validator(value):
-                expected = validator.__name__ if hasattr(validator, "__name__") else "field contract"
+                expected = FIELD_EXPECTATIONS[key]
                 results.append(Observation(
                     SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
                     "loop.snapshot", key, None, "unsupported",
