@@ -301,20 +301,21 @@ def collect_observations(
     for key, path in FIELD_MAP:
         try:
             found, value = _lookup(data, path)
+            if stale_reason is not None:
+                # Staleness takes precedence over missing fields and schema
+                # validation. Present values still pass the JSON freeze boundary.
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, value if found else None,
+                    "stale", stale_reason, evidence,
+                ))
+                continue
+
             if not found:
                 results.append(Observation(
                     SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
                     "loop.snapshot", key, None, "missing",
                     "field absent from snapshot", evidence,
-                ))
-                continue
-
-            if stale_reason is not None:
-                # Staleness takes precedence over schema validation, but the
-                # value still has to pass the JSON immutability boundary.
-                results.append(Observation(
-                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
-                    "loop.snapshot", key, value, "stale", stale_reason, evidence,
                 ))
                 continue
 
