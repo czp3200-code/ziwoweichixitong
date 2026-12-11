@@ -6,13 +6,12 @@ resource ledger, pacemaker decision, self-model writer, or any state mutation.
 from __future__ import annotations
 
 import copy
-import os
 import uuid
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping
 
-from .state import SNAPSHOT_FILE, load_json, now_iso
+from .state import SNAPSHOT_FILE, load_json
 
 SCHEMA_VERSION = "1.0"
 SNAPSHOT_MAX_AGE = timedelta(minutes=5)
