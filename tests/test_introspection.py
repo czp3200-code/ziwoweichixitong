@@ -306,6 +306,30 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertTrue(all(item.status == "error" for item in records))
         self.assertTrue(all("root iteration failed" in item.error for item in records))
 
+    def test_i1_fr05_root_metadata_extraction_failures_are_isolated(self):
+        class BrokenMetadataMapping(dict):
+            def __init__(self, *args, failing_key, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.failing_key = failing_key
+
+            def get(self, key, default=None):
+                if key == self.failing_key:
+                    raise RuntimeError(f"{key} metadata extraction failed")
+                return super().get(key, default)
+
+        for failing_key in ("beats", "time"):
+            with self.subTest(failing_key=failing_key):
+                snapshot = BrokenMetadataMapping(
+                    fresh_snapshot(), failing_key=failing_key
+                )
+                records = introspection.collect_observations(snapshot, now=NOW)
+                self.assertEqual(len(records), len(introspection.FIELD_MAP))
+                self.assertTrue(all(item.status == "error" for item in records))
+                self.assertTrue(all(
+                    f"{failing_key} metadata extraction failed" in item.error
+                    for item in records
+                ))
+
     def test_i1_fr05_observation_constructor_enforces_frozen_metadata_and_status_contract(self):
         base = {
             "schema_version": "1.0",
