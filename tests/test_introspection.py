@@ -252,7 +252,7 @@ class IntrospectionContractTests(unittest.TestCase):
         source_value = ["disk", "memory"]
         item = introspection.Observation(
             schema_version="1.0",
-            observation_id="test-id",
+            observation_id="00000000-0000-4000-8000-000000000001",
             observed_at=NOW.isoformat(),
             cycle=7,
             source="loop.snapshot",
@@ -270,7 +270,7 @@ class IntrospectionContractTests(unittest.TestCase):
     def test_i1_t23_observation_metadata_rejects_bool_cycle(self):
         with self.assertRaises(TypeError):
             introspection.Observation(
-                "1.0", "id", NOW.isoformat(), True, "loop.snapshot",
+                "1.0", "00000000-0000-4000-8000-000000000004", NOW.isoformat(), True, "loop.snapshot",
                 "system.beats", 7, "ok", None, "provided.snapshot",
             )
 
@@ -287,6 +287,56 @@ class IntrospectionContractTests(unittest.TestCase):
         records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
         self.assertEqual(records["boundary.present"].status, "unsupported")
         self.assertEqual(records["boundary.missing"].status, "unsupported")
+
+    def test_i1_fr05_stale_precedes_malformed_parent_container(self):
+        snapshot = fresh_snapshot()
+        snapshot["time"] = (NOW - timedelta(seconds=301)).isoformat()
+        snapshot["boundary"] = "not-an-object"
+        records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
+        self.assertEqual(records["boundary.present"].status, "stale")
+        self.assertEqual(records["boundary.missing"].status, "stale")
+
+    def test_i1_fr05_root_mapping_iteration_failure_is_isolated(self):
+        class BrokenMapping(dict):
+            def __iter__(self):
+                raise RuntimeError("root iteration failed")
+
+        records = introspection.collect_observations(BrokenMapping(fresh_snapshot()), now=NOW)
+        self.assertTrue(records)
+        self.assertTrue(all(item.status == "error" for item in records))
+        self.assertTrue(all("root iteration failed" in item.error for item in records))
+
+    def test_i1_fr05_observation_constructor_enforces_frozen_metadata_and_status_contract(self):
+        base = {
+            "schema_version": "1.0",
+            "observation_id": "00000000-0000-4000-8000-000000000005",
+            "observed_at": NOW.isoformat(),
+            "cycle": 7,
+            "source": "loop.snapshot",
+            "key": "system.beats",
+            "value": 7,
+            "status": "ok",
+            "error": None,
+            "evidence_ref": "provided.snapshot",
+        }
+
+        def construct(**changes):
+            values = dict(base)
+            values.update(changes)
+            return introspection.Observation(**values)
+
+        with self.assertRaises(ValueError):
+            construct(schema_version="2.0")
+        with self.assertRaises(ValueError):
+            construct(source="other.source")
+        with self.assertRaises(ValueError):
+            construct(observation_id="not-a-uuid")
+        with self.assertRaises(ValueError):
+            construct(observed_at="2026-12-12T00:00:00")
+        with self.assertRaises(ValueError):
+            construct(status="ok", error="unexpected error")
+        with self.assertRaises(ValueError):
+            construct(status="missing", value=7, error="field absent")
 
 
     def test_i1_fr01_field_contract_registries_are_immutable(self):
@@ -306,7 +356,7 @@ class IntrospectionContractTests(unittest.TestCase):
         source_value = {"nested": {"items": ["alpha", "beta"]}}
         item = introspection.Observation(
             schema_version="1.0",
-            observation_id="direct-nested-test",
+            observation_id="00000000-0000-4000-8000-000000000002",
             observed_at=NOW.isoformat(),
             cycle=7,
             source="loop.snapshot",
@@ -328,7 +378,7 @@ class IntrospectionContractTests(unittest.TestCase):
     def test_i1_fr02_direct_observation_rejects_non_json_nested_values(self):
         with self.assertRaises(introspection.UnsupportedValueError):
             introspection.Observation(
-                "1.0", "direct-invalid-test", NOW.isoformat(), 7,
+                "1.0", "00000000-0000-4000-8000-000000000003", NOW.isoformat(), 7,
                 "loop.snapshot", "boundary.present",
                 {"nested": {"items": (1, 2)}}, "stale",
                 "invalid test value", "provided.snapshot",
