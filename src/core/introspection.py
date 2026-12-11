@@ -73,7 +73,7 @@ def _is_positive_int(value: Any) -> bool:
 
 # Field-level contracts mirror values actually emitted by loop.cycle().
 # None is explicitly valid for mem_available_mb when the platform probe fails.
-FIELD_VALIDATORS: dict[str, Callable[[Any], bool]] = {
+FIELD_VALIDATORS: Mapping[str, Callable[[Any], bool]] = MappingProxyType({
     "system.alive": lambda value: type(value) is bool,
     "system.beats": _is_nonnegative_int,
     "boundary.present": _is_string_list,
@@ -90,10 +90,10 @@ FIELD_VALIDATORS: dict[str, Callable[[Any], bool]] = {
     "pacemaker.action": lambda value: type(value) is str and value in {"cycle", "rest", "sleep"},
     "dependencies.solo": lambda value: type(value) is bool,
     "identity.anchors_ok": lambda value: type(value) is bool,
-}
+})
 
 
-FIELD_EXPECTATIONS = {
+FIELD_EXPECTATIONS: Mapping[str, str] = MappingProxyType({
     "system.alive": "bool",
     "system.beats": "non-negative int (bool excluded)",
     "boundary.present": "list[str]",
@@ -110,7 +110,7 @@ FIELD_EXPECTATIONS = {
     "pacemaker.action": "one of cycle/rest/sleep",
     "dependencies.solo": "bool",
     "identity.anchors_ok": "bool",
-}
+})
 
 
 @dataclass(frozen=True)
@@ -207,6 +207,8 @@ def _thaw(value: Any) -> Any:
 
 def _normalize_time(value: datetime) -> datetime:
     """Interpret naive injected times as UTC; normalize aware times to UTC."""
+    if not isinstance(value, datetime):
+        raise TypeError("time value must be a datetime")
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc)
