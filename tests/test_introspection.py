@@ -1,4 +1,4 @@
-"""I1-T01 .. I1-T08: contract, mapping, freshness, and failure isolation."""
+"""I1-T01 .. I1-T10: contract, mapping, freshness, and failure isolation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -38,7 +38,7 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertEqual(item.status, "ok")
         self.assertEqual(item.source, "loop.snapshot")
         self.assertTrue(item.observation_id)
-        self.assertTrue(item.evidence_ref.startswith("state/snapshot.json"))
+        self.assertEqual(item.evidence_ref, "provided.snapshot")
         with self.assertRaises((AttributeError, TypeError)):
             item.status = "error"
 
@@ -58,6 +58,7 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertTrue(records)
         self.assertTrue(all(item.status == "missing" for item in records))
         self.assertTrue(all(item.value is None for item in records))
+        self.assertTrue(all(item.evidence_ref == "state/snapshot.json" for item in records))
 
     def test_i1_t04_missing_field_never_defaults_to_zero(self):
         snapshot = fresh_snapshot()
@@ -93,6 +94,28 @@ class IntrospectionContractTests(unittest.TestCase):
             records = introspection.collect_observations(now=NOW)
         self.assertTrue(all(item.status == "error" for item in records))
         self.assertTrue(all("OSError" in item.error for item in records))
+
+    def test_i1_t09_nested_observation_values_are_immutable(self):
+        records = introspection.collect_observations(fresh_snapshot(), now=NOW)
+        present = next(x for x in records if x.key == "boundary.present")
+        with self.assertRaises(AttributeError):
+            present.value.append("forbidden")
+        needs = next(x for x in records if x.key == "needs")
+        self.assertIsInstance(needs.value, tuple)
+
+    def test_i1_t10_serialization_returns_plain_detached_containers(self):
+        snapshot = fresh_snapshot()
+        values = introspection.observations_as_dicts(snapshot)
+        present = next(x for x in values if x["key"] == "boundary.present")
+        self.assertIsInstance(present["value"], list)
+        present["value"].append("serializer-copy")
+        self.assertNotIn("serializer-copy", snapshot["boundary"]["present"])
+
+    def test_i1_t11_naive_injected_now_is_interpreted_as_utc(self):
+        snapshot = fresh_snapshot()
+        naive_now = datetime(2026, 12, 12, 0, 0)
+        records = introspection.collect_observations(snapshot, now=naive_now)
+        self.assertEqual(records[0].observed_at, "2026-12-12T00:00:00+00:00")
 
 
 if __name__ == "__main__":
