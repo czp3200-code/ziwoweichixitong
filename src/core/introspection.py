@@ -140,12 +140,40 @@ class Observation:
             raise TypeError("Observation.error must be str or None")
         if self.evidence_ref is not None and type(self.evidence_ref) is not str:
             raise TypeError("Observation.evidence_ref must be str or None")
+        if self.schema_version != SCHEMA_VERSION:
+            raise ValueError(f"unsupported Observation.schema_version: {self.schema_version}")
+        if self.source != "loop.snapshot":
+            raise ValueError(f"unsupported Observation.source: {self.source}")
+        try:
+            observation_uuid = uuid.UUID(self.observation_id)
+        except (ValueError, AttributeError, TypeError) as exc:
+            raise ValueError("Observation.observation_id must be a UUID") from exc
+        if not isinstance(self.observed_at, str):
+            raise TypeError("Observation.observed_at must be a string")
+        try:
+            observed_time = datetime.fromisoformat(self.observed_at.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("Observation.observed_at must be a valid ISO-8601 timestamp") from exc
+        if (
+            observed_time.tzinfo is None
+            or observed_time.utcoffset() != timedelta(0)
+            or observed_time.microsecond != 0
+        ):
+            raise ValueError("Observation.observed_at must be UTC with second precision")
         if self.status not in VALID_STATUSES:
             raise ValueError(f"invalid Observation.status: {self.status}")
         if self.key not in FIELD_VALIDATORS:
             raise ValueError(f"unknown Observation.key: {self.key}")
-        if self.status == "ok" and not FIELD_VALIDATORS[self.key](self.value):
-            raise TypeError(f"Observation.value violates field contract: {self.key}")
+        if self.status == "ok":
+            if self.error is not None:
+                raise ValueError("ok Observation.error must be None")
+            if not FIELD_VALIDATORS[self.key](self.value):
+                raise TypeError(f"Observation.value violates field contract: {self.key}")
+        else:
+            if not self.error:
+                raise ValueError(f"{self.status} Observation.error must be non-empty")
+            if self.status in {"missing", "error", "unsupported"} and self.value is not None:
+                raise ValueError(f"{self.status} Observation.value must be None")
         object.__setattr__(self, "value", _freeze(self.value))
 
 
@@ -274,7 +302,16 @@ def collect_observations(
                         "loop.snapshot", key, None, "error", message, source_ref)
             for key, _ in FIELD_MAP
         )
-    if any(type(key) is not str for key in data):
+    try:
+        invalid_root_keys = any(type(key) is not str for key in data)
+    except Exception as exc:
+        message = f"{type(exc).__name__}: {exc}"
+        return tuple(
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "error", message, source_ref)
+            for key, _ in FIELD_MAP
+        )
+    if invalid_root_keys:
         message = "snapshot mapping keys must be strings"
         return tuple(
             Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
@@ -282,9 +319,19 @@ def collect_observations(
             for key, _ in FIELD_MAP
         )
 
-    cycle_value = data.get("beats")
+    try:
+        cycle_value = data.get("beats")
+        raw_snapshot_time = data.get("time")
+        snapshot_time = _parse_time(raw_snapshot_time)
+    except Exception as exc:
+        message = f"{type(exc).__name__}: {exc}"
+        return tuple(
+            Observation(SCHEMA_VERSION, str(uuid.uuid4()), observed_at, None,
+                        "loop.snapshot", key, None, "error", message, source_ref)
+            for key, _ in FIELD_MAP
+        )
+
     cycle = cycle_value if _is_nonnegative_int(cycle_value) else None
-    snapshot_time = _parse_time(data.get("time"))
     stale_reason = None
     if snapshot_time is None:
         stale_reason = "snapshot time missing or invalid"
@@ -294,8 +341,8 @@ def collect_observations(
         stale_reason = "snapshot timestamp is more than 60 seconds in the future"
 
     evidence = source_ref
-    if isinstance(data.get("time"), str):
-        evidence = f"{source_ref}@{data['time']}"
+    if isinstance(raw_snapshot_time, str):
+        evidence = f"{source_ref}@{raw_snapshot_time}"
 
     results = []
     for key, path in FIELD_MAP:
@@ -335,10 +382,16 @@ def collect_observations(
                 "loop.snapshot", key, value, "ok", None, evidence,
             ))
         except UnsupportedValueError as exc:
-            results.append(Observation(
-                SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
-                "loop.snapshot", key, None, "unsupported", str(exc), evidence,
-            ))
+            if stale_reason is not None:
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, None, "stale", stale_reason, evidence,
+                ))
+            else:
+                results.append(Observation(
+                    SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
+                    "loop.snapshot", key, None, "unsupported", str(exc), evidence,
+                ))
         except Exception as exc:
             results.append(Observation(
                 SCHEMA_VERSION, str(uuid.uuid4()), observed_at, cycle,
