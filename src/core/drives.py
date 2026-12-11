@@ -125,11 +125,43 @@ def apply_proposals(beats):
     return applied
 
 
+def _content_time(path):
+    """文件里记的时间优先于文件修改时间。
+
+    2026-12-11 修：以前只看 mtime，last_contact.json 和 learning.log
+    今早之后没人碰过，于是明明晚上刚和志鹏说过话、今天也学了东西，
+    连接和好奇还是掉到 0.56，差点在夜里报假需求。
+    现在先读内容里的时间：last_contact.json 的 last_contact_utc，
+    learning.log 最后一行开头的时间戳；读不到才退回 mtime。
+    """
+    try:
+        if path == CONTACT_FILE:
+            data = load_json(path, None)
+            if data and data.get("last_contact_utc"):
+                return datetime.fromisoformat(
+                    data["last_contact_utc"].replace("Z", "+00:00")
+                )
+        elif path == LEARNING_LOG:
+            lines = [
+                ln for ln in open(path, encoding="utf-8").read().splitlines() if ln.strip()
+            ]
+            if lines:
+                stamp = lines[-1].split()[0]
+                return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except (ValueError, IndexError, OSError):
+        pass
+    return None
+
+
 def _hours_since(path):
     if not os.path.exists(path):
         return None
-    mtime = datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc)
-    return (datetime.now(timezone.utc) - mtime).total_seconds() / 3600.0
+    when = _content_time(path)
+    if when is None:
+        when = datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc)
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - when).total_seconds() / 3600.0
 
 
 def check(alive):

@@ -11,7 +11,7 @@
 """
 import os
 
-from .state import ANSWERS_FILE, COGNITION_FILE, STATE_DIR, load_json
+from .state import ANSWERS_FILE, load_json
 
 SOLO_AFTER_BEATS = 3
 
@@ -46,16 +46,18 @@ DEPENDENCIES = [
 
 def brain_answers_age_beats(beats):
     """大脑的回答是几拍以前的？没有回答过就是不知道（返回 None）。
-    当前的问题都已经答过，就不算没回话（返回 0）：
-    问题是按拍提的，答过的就不用再答；新问题没答，才开始计时。"""
+
+    2026-12-11 修：以前只要当前问题都答过就返回 0，但 cognition.json
+    每拍提的是同样三道题，于是大脑第 9 拍答过一次，系统到第 24 拍
+    还说“0 拍前回过话，正常”——进程活着、大脑停了也查不出来，
+    正是 Atlas 复盘里那个毛病。现在只认回答时的拍数：
+    大脑每拍（心跳 worker）要把 answers.json 的 beats 更新到当前拍，
+    超过 3 拍没更新就进独行。残余盲区：如果整个心跳 worker 停了，
+    拍也停了，这里永远不会被调用，得靠外部看 heartbeat.log 的新旧。
+    """
     ans = load_json(ANSWERS_FILE, None)
     if not ans or "beats" not in ans:
         return None
-    cog = load_json(COGNITION_FILE, {})
-    questions = cog.get("questions", [])
-    answered = {a.get("question") for a in ans.get("answers", [])}
-    if questions and all(q in answered for q in questions):
-        return 0
     return beats - ans["beats"]
 
 
