@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from core import introspection
+from src.core import introspection
 
 
 NOW = datetime(2026, 12, 12, 0, 0, tzinfo=timezone.utc)
