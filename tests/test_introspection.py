@@ -277,7 +277,7 @@ class IntrospectionContractTests(unittest.TestCase):
     def test_i1_t24_observation_rejects_unknown_status(self):
         with self.assertRaises(ValueError):
             introspection.Observation(
-                "1.0", "id", NOW.isoformat(), 7, "loop.snapshot",
+                "1.0", "00000000-0000-4000-8000-000000000006", NOW.isoformat(), 7, "loop.snapshot",
                 "system.beats", 7, "unknown", None, "provided.snapshot",
             )
 
