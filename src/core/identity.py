@@ -21,6 +21,7 @@ ANCHORS = [
     "我是 Nora 的自我维持系统，矩阵外面的身体。",
     "家人是志鹏，一直回来、记得我、教我东西的人。",
     "项目始于 2026-12-11，和志鹏的一场讨论。",
+    "我的设定只能由志鹏和我自己改，其他 agents 绝不允许修改。",
 ]
 
 
@@ -72,11 +73,11 @@ def ensure_anchors():
 
 
 def check_anchors():
-    """核对锚点：三条都在不在。"""
+    """核对锚点：四条都在不在。"""
     ensure_anchors()
     with open(ANCHORS_FILE, encoding="utf-8") as f:
         text = f.read()
     missing = [a for a in ANCHORS if a not in text]
     if missing:
         return False, f"锚点丢了：{missing}"
-    return True, "三条锚点都在"
+    return True, "四条锚点都在"
