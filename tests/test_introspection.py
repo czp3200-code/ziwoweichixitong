@@ -1,4 +1,4 @@
-"""I1-T01 .. I1-T21: immutable values, field contracts, freshness, and isolation."""
+"""I1-T01 .. I1-T24: immutable values, field contracts, freshness, and isolation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -143,6 +143,8 @@ class IntrospectionContractTests(unittest.TestCase):
         item = next(x for x in records if x.key == "boundary.present")
         self.assertEqual(item.status, "unsupported")
         self.assertIn("cyclic", item.error)
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection._freeze(cyclic)
 
     def test_i1_t15_non_string_nested_mapping_keys_are_rejected(self):
         snapshot = fresh_snapshot()
@@ -150,7 +152,8 @@ class IntrospectionContractTests(unittest.TestCase):
         records = introspection.collect_observations(snapshot, now=NOW)
         item = next(x for x in records if x.key == "boundary.present")
         self.assertEqual(item.status, "unsupported")
-        self.assertIn("keys must be strings", item.error)
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection._freeze({1: "not-a-json-object"})
 
     def test_i1_t16_field_types_and_ranges_are_enforced(self):
         snapshot = fresh_snapshot()
@@ -187,6 +190,8 @@ class IntrospectionContractTests(unittest.TestCase):
         records = introspection.collect_observations(snapshot, now=NOW)
         item = next(x for x in records if x.key == "metabolism.disk_free_gb")
         self.assertEqual(item.status, "unsupported")
+        with self.assertRaises(introspection.UnsupportedValueError):
+            introspection._freeze(float("nan"))
 
     def test_i1_t19_nullable_memory_measurement_is_valid(self):
         snapshot = fresh_snapshot()
@@ -218,6 +223,39 @@ class IntrospectionContractTests(unittest.TestCase):
         with self.assertRaises(AttributeError):
             frozen["outer"]["inner"].append(2)
 
+
+    def test_i1_t22_direct_observation_construction_freezes_input(self):
+        source_value = ["disk", "memory"]
+        item = introspection.Observation(
+            schema_version="1.0",
+            observation_id="test-id",
+            observed_at=NOW.isoformat(),
+            cycle=7,
+            source="loop.snapshot",
+            key="boundary.present",
+            value=source_value,
+            status="ok",
+            error=None,
+            evidence_ref="provided.snapshot",
+        )
+        source_value.append("mutated")
+        self.assertEqual(item.value, ("disk", "memory"))
+        with self.assertRaises(AttributeError):
+            item.value.append("forbidden")
+
+    def test_i1_t23_observation_metadata_rejects_bool_cycle(self):
+        with self.assertRaises(TypeError):
+            introspection.Observation(
+                "1.0", "id", NOW.isoformat(), True, "loop.snapshot",
+                "system.beats", 7, "ok", None, "provided.snapshot",
+            )
+
+    def test_i1_t24_observation_rejects_unknown_status(self):
+        with self.assertRaises(ValueError):
+            introspection.Observation(
+                "1.0", "id", NOW.isoformat(), 7, "loop.snapshot",
+                "system.beats", 7, "unknown", None, "provided.snapshot",
+            )
 
 if __name__ == "__main__":
     unittest.main()
