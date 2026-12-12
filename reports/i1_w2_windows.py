@@ -148,4 +148,47 @@ def unc_check(root, state):
 
 run("UNC path read of snapshot", unc_check)
 
+
+# --- remaining path checks (added 2026-12-12) ---
+
+def long_path_check(root, state):
+    deep = state
+    for i in range(12):
+        deep = os.path.join(deep, "d" * 24 + str(i))
+    os.makedirs(deep, exist_ok=True)
+    target = os.path.join(deep, "snapshot.json")
+    shutil.copy(os.path.join(state, "snapshot.json"), target)
+    return f"path length {len(target)}; read ok: {len(open(target).read())} bytes"
+
+
+run("long path (>260 chars) snapshot read", long_path_check)
+
+
+def relative_and_slash_check(root, state):
+    cwd = os.getcwd()
+    os.chdir(root)
+    try:
+        rel = open("state/snapshot.json").read()
+        fwd = open(state.replace("\\", "/") + "/snapshot.json").read()
+        return f"relative+forward-slash read ok: {len(rel)}/{len(fwd)} bytes"
+    finally:
+        os.chdir(cwd)
+
+
+run("relative path and forward slashes", relative_and_slash_check)
+
+
+def drive_relative_check(root, state):
+    drive = os.path.splitdrive(state)[0]
+    rel = drive + os.path.relpath(os.path.join(state, "snapshot.json"),
+                                   start=drive + os.sep)
+    try:
+        data = open(rel).read()
+        return f"drive-relative {rel!r} read ok: {len(data)} bytes"
+    except OSError as exc:
+        return f"drive-relative {rel!r} blocked: {exc}"
+
+
+run("drive-relative path", drive_relative_check)
+
 print("\ndone - send this output back")
