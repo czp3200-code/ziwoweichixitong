@@ -64,7 +64,7 @@ def make_sandbox():
                 "pacemaker": {"interval_seconds": 30, "load": "normal",
                               "action": "cycle"},
                 "dependencies": {"solo": False}, "anchors_ok": True}
-        json.dump(snap, open(os.path.join(root, "state", "snapshot.json"), "w"))
+        json.dump(snap, open(os.path.join(root, "state", "snapshot.json"), "w", encoding="utf-8"))
     return root
 
 
@@ -94,9 +94,9 @@ run("case-insensitive snapshot path", case_check)
 def junction_check(root, state):
     outside = os.path.join(root, "outside")
     os.makedirs(outside)
-    snap = json.load(open(os.path.join(state, "snapshot.json")))
+    snap = json.load(open(os.path.join(state, "snapshot.json"), encoding="utf-8"))
     snap["beats"] = 999999
-    json.dump(snap, open(os.path.join(outside, "snapshot.json"), "w"))
+    json.dump(snap, open(os.path.join(outside, "snapshot.json"), "w", encoding="utf-8"))
     shutil.rmtree(state)
     proc = subprocess.run(["cmd", "/c", "mklink", "/J", state, outside],
                           capture_output=True, text=True, errors='replace')
