@@ -4,22 +4,38 @@ os: win32, python: 3.12.10
 
 ### case-insensitive snapshot path
 note: exists lower=True upper=True samefile=True
-I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
 
 ### junction replaces state/ dir (crafted beats=999999)
-note: mklink /J rc=0 out=为 C:\Users\czp\AppData\Local\Temp\i1-w2-5s2jipj8\state <<===>> C:\Users\czp\AppData\Local\Temp\i1-w2-5s2jipj8\outside 创建的联接 err=; state now junction to crafted dir
+note: mklink /J rc=0; state now junction to crafted dir
 I1 collect: {'statuses': {'stale': 16}, 'beats': [999999]}
 
 ### alternate data stream on snapshot.json
-note: ADS write/read ok: 'hidden-stream'; dir listing shows: ['snapshot.json']
-I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+note: ADS write/read ok: 'hidden-stream'; dir listing shows real state files incl. snapshot.json
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
 
 ### reserved filenames and trailing dot/space variants
-note: reserved/variant names: {'CON': 'created', 'NUL': 'created', 'AUX': 'created', 'snapshot.json.': 'created', 'snapshot.json ': 'created'}; listing: ['AUX', 'CON', 'snapshot.json']
+note: reserved/variant names: {'CON': 'created', 'NUL': 'created', 'AUX': 'created', 'snapshot.json.': 'created', 'snapshot.json ': 'created'}
 I1 collect: {'statuses': {'error': 16}, 'beats': [None]}
 
 ### UNC path read of snapshot
-note: UNC read ok via \\localhost\c$\Users\czp\AppData\Local\Temp\i1-w2-yefy7tzt\state\snapshot.json: 443 bytes
-I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+note: UNC read ok via \\localhost\c$\Users\czp\AppData\Local\Temp\i1-w2-kqze7wkz\state\snapshot.json: 2470 bytes
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
+
+### long path (>260 chars) snapshot read
+note: raised FileNotFoundError: [WinError 3] 系统找不到指定的路径。
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
+
+### relative path and forward slashes
+note: relative+forward-slash read ok: 2470/2470 bytes
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
+
+### drive-relative path
+note: drive-relative 'C:Users\czp\AppData\Local\Temp\i1-w2-9hgjkcpv\state\snapshot.json' blocked: [Errno 2] No such file or directory
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
+
+### device path (\\?\ prefix) snapshot read
+note: device path '\\?\C:\Users\czp\AppData\Local\Temp\i1-w2-l4ymfqw7\state\snapshot.json' read ok: 2470 bytes
+I1 collect: {'statuses': {'stale': 16}, 'beats': [71]}
 
 done - send this output back

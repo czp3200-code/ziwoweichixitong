@@ -23,3 +23,10 @@ Windows 边界行为与 Linux 结论一致：I1 对损坏报 error、对伪造�
 - 长路径（>260 字符）：Windows 报 WinError 3 找不到路径，长路径支持未开启时深层 state 路径不可达。
 - 相对路径与正斜杠：读取正常（2470 字节）。
 - 驱动器相对路径（C:Users\...）：被拒，找不到文件。
+- Device path（\\?\ 前缀）：读取正常，2470 字节，与普通路径一致。原始输出见 i1-w2-raw.log（2026-12-12 19:26 目标机运行，真实 state 副本 beats=71）。
+
+## 轻量交叉核对（2026-12-12）
+
+- Windows 真实 state 三份清单逐字节一致（35 文件），与 evidence-windows.json 记录一致。
+- W2 原始日志与本报告结论逐项对应：Junction 静默接受、尾随变体 error、长路径拒绝、相对/正斜杠/Device path 正常、驱动器相对拒绝。
+- 冻结源码 Blob 未变（introspection.py 84a643d6…、tests 1dda8ee5…），main 未动，I2 未启动。
