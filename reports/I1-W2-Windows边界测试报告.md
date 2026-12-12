@@ -15,3 +15,11 @@
 ## 结论
 
 Windows 边界行为与 Linux 结论一致：I1 对损坏报 error、对伪造静默接受、无崩溃。新增确认两点：Junction 目录替换与 Linux 符号链接等效；尾随点/空格变体可覆盖快照本体（结果为可检测的 error）。ADS 与 UNC 不影响 I1 读数正确性。残余风险清单与 I1-F 一致，防御在部署层（state/ 目录权限与可信），不在 I1 内。
+
+## 补测（2026-12-12 晚，真实 state 副本 + 剩余路径）
+
+- 真实 state 审计：35 个真实文件，三份清单（before / after-tests / after-readpath）逐字节一致，测试与读路径均未改动任何文件。证据 reports/evidence-windows.json 与三份 state-manifest-*-windows.json（提交 0436eb0）。
+- Junction 替换（真实 state 副本）：静默读入伪造 beats=999999，与先前结论一致。
+- 长路径（>260 字符）：Windows 报 WinError 3 找不到路径，长路径支持未开启时深层 state 路径不可达。
+- 相对路径与正斜杠：读取正常（2470 字节）。
+- 驱动器相对路径（C:Users\...）：被拒，找不到文件。
