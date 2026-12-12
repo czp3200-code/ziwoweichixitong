@@ -191,4 +191,15 @@ def drive_relative_check(root, state):
 
 run("drive-relative path", drive_relative_check)
 
+
+
+def device_path_check(root, state):
+    target = os.path.join(state, "snapshot.json")
+    dev = "\\\\?\\" + target
+    data = open(dev, encoding="utf-8").read()
+    return f"device path {dev!r} read ok: {len(data)} bytes"
+
+
+run("device path (\\\\?\\ prefix) snapshot read", device_path_check)
+
 print("\ndone - send this output back")
