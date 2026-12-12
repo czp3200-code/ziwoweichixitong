@@ -1,0 +1,22 @@
+$ sha256sum audit_i1.py (archived original)
+faf10df991f462fdac7b3efa129144a6b0427a682de19e70015d8ec0e0e52494  audit_i1.py
+$ sha256sum supplement/zip-extract/audit_i1.py (copy inside evidence zip)
+faf10df991f462fdac7b3efa129144a6b0427a682de19e70015d8ec0e0e52494  supplement/zip-extract/audit_i1.py
+$ git -C repo hash-object src/core/introspection.py tests/test_introspection.py
+84a643d6a37dd8cd451be4892875d46eb327e81a
+1dda8ee52ce686c941ad0cfc399f73a02ed6f161
+$ sha256sum evidence files
+7e38b4f86a557f295c987b0bfdbb54c67fc07f5147d474b89cdb4bf12a3462ee  evidence.json
+829d406b2ebfcb4054371979fc0f4d76e36e6b2d61b3a630a6959634d9b4b5fd  test-log.txt
+75077cae9e9a20d0d9f79c0afeb4d59eb96282f132892375f453ec8cf361eb1c  state-manifest-before.json
+75077cae9e9a20d0d9f79c0afeb4d59eb96282f132892375f453ec8cf361eb1c  state-manifest-after-tests.json
+75077cae9e9a20d0d9f79c0afeb4d59eb96282f132892375f453ec8cf361eb1c  state-manifest-after-readpath.json
+$ ls -la --time-style=full-iso evidence files
+-rw-rw---- 1 root nogroup 4876 2026-12-12 09:16:12.080148425 +0800 audit_i1.py
+-rw-rw---- 1 root nogroup 1746 2026-12-12 09:16:14.598536537 +0800 evidence.json
+-rw-rw---- 1 root nogroup 7475 2026-12-12 09:16:14.597904298 +0800 state-manifest-after-readpath.json
+-rw-rw---- 1 root nogroup 7475 2026-12-12 09:16:14.568557317 +0800 state-manifest-after-tests.json
+-rw-rw---- 1 root nogroup 7475 2026-12-12 09:16:14.386148515 +0800 state-manifest-before.json
+-rw-rw---- 1 root nogroup 6597 2026-12-12 09:16:14.565213078 +0800 test-log.txt
+$ evidence.json audit window
+2026-12-12T01:16:14.365387+00:00 -> 2026-12-12T01:16:14.598227+00:00

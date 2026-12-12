@@ -1,0 +1,126 @@
+ROOT=/tmp/i1-hook-root-o097dqad
+OUTSIDE=/tmp/i1-hook-outside-l5wtnw71
+
+### open write mode 'w'
+result: ok (1)
+A (audit_i1 hook replica): [('a.txt', 'w', 524865)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/a.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### open append mode 'a'
+result: ok (1)
+A (audit_i1 hook replica): [('a.txt', 'a', 525377)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/a.txt', 'a', 525377))]
+blocked: no (hook is passive, records only)
+
+### open read-write 'r+' then write
+result: ok ((1, None))
+A (audit_i1 hook replica): [('a.txt', 'r+', 524290)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/a.txt', 'r+', 524290))]
+blocked: no (hook is passive, records only)
+
+### pathlib write_text
+result: ok (1)
+A (audit_i1 hook replica): [('b.txt', 'w', 524865)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/b.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### pathlib open('wb')
+result: ok (1)
+A (audit_i1 hook replica): [('c.bin', 'w', 524865)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/c.bin', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### os.open O_WRONLY|O_CREAT + os.write
+result: ok ((1, None))
+A (audit_i1 hook replica): [('d.txt', None, 524353)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/d.txt', None, 524353))]
+blocked: no (hook is passive, records only)
+
+### os.rename within ROOT
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.rename', ('/tmp/i1-hook-root-o097dqad/seed.txt', '/tmp/i1-hook-root-o097dqad/seed2.txt', -1, -1))]
+blocked: no (hook is passive, records only)
+
+### os.replace within ROOT
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.rename', ('/tmp/i1-hook-root-o097dqad/seed2.txt', '/tmp/i1-hook-root-o097dqad/seed3.txt', -1, -1))]
+blocked: no (hook is passive, records only)
+
+### pathlib rename
+result: ok (/tmp/i1-hook-root-o097dqad/seed4.txt)
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.rename', ('/tmp/i1-hook-root-o097dqad/seed3.txt', '/tmp/i1-hook-root-o097dqad/seed4.txt', -1, -1))]
+blocked: no (hook is passive, records only)
+
+### os.remove
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.remove', ('/tmp/i1-hook-root-o097dqad/victim.txt', -1))]
+blocked: no (hook is passive, records only)
+
+### os.unlink
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.remove', ('/tmp/i1-hook-root-o097dqad/victim2.txt', -1))]
+blocked: no (hook is passive, records only)
+
+### pathlib unlink
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.remove', ('/tmp/i1-hook-root-o097dqad/b.txt', -1))]
+blocked: no (hook is passive, records only)
+
+### truncate via open('r+').truncate(0)
+result: ok ((0, None))
+A (audit_i1 hook replica): [('trunc.txt', 'r+', 524290)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/trunc.txt', 'r+', 524290))]
+blocked: no (hook is passive, records only)
+
+### os.truncate(path, 0)
+result: ok
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('os.truncate', ('/tmp/i1-hook-root-o097dqad/trunc2.txt', 0))]
+blocked: no (hook is passive, records only)
+
+### subprocess child writes file inside ROOT
+result: ok (0)
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('open', (3, 'r', 524288)), ('open', (5, 'r', 524288)), ('subprocess.Popen', ('/usr/bin/python3', ['/usr/bin/python3', '-c', "open('/tmp/i1-hook-root-o097dqad/child.txt', 'w').write('child')"], None, None))]
+blocked: no (hook is passive, records only)
+
+### path with .. staying inside ROOT
+result: ok (1)
+A (audit_i1 hook replica): [('e.txt', 'w', 524865)]
+B (all events): [('os.mkdir', ('/tmp/i1-hook-root-o097dqad/sub', 511, -1)), ('open', ('/tmp/i1-hook-root-o097dqad/sub/../e.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### path with .. escaping ROOT
+result: ok (1)
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/../i1-hook-outside-l5wtnw71/escape.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### absolute path outside ROOT
+result: ok (1)
+A (audit_i1 hook replica): NOT DETECTED
+B (all events): [('open', ('/tmp/i1-hook-outside-l5wtnw71/abs.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### write through symlink to outside
+result: ok (1)
+A (audit_i1 hook replica): [('link-out/via-link.txt', 'w', 524865)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/link-out/via-link.txt', 'w', 524865))]
+blocked: no (hook is passive, records only)
+
+### write through symlink inside ROOT
+result: ok (3)
+A (audit_i1 hook replica): [('link-in', 'a', 525377)]
+B (all events): [('open', ('/tmp/i1-hook-root-o097dqad/link-in', 'a', 525377))]
+blocked: no (hook is passive, records only)
+
+### filesystem end state
+ROOT: ['a.txt', 'c.bin', 'child.txt', 'd.txt', 'e.txt', 'link-in', 'link-out', 'seed4.txt', 'sub', 'trunc.txt', 'trunc2.txt']
+OUTSIDE: ['abs.txt', 'escape.txt', 'via-link.txt']

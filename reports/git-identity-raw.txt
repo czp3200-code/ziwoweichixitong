@@ -1,0 +1,35 @@
+$ git -C repo rev-parse HEAD
+594ba28f20a21c5da94a7b78a564a70860351283
+$ git -C repo branch --show-current
+feature/v0.4-introspection-i1
+$ git -C repo rev-parse origin/main
+b5824845af09e03e2cc8178270068f2304c71693
+$ git -C repo rev-list --count origin/main..HEAD / HEAD..origin/main
+53
+0
+$ git -C repo log -1 --format=fuller
+commit 594ba28f20a21c5da94a7b78a564a70860351283
+Author:     czp3200-code <czp3200@gmail.com>
+AuthorDate: Sat Dec 12 08:51:53 2026 +0800
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Dec 12 08:51:53 2026 +0800
+
+    test(i1): align t01/t14 assertions with frozen contract (Nora runtime review)
+$ git -C repo show --stat HEAD
+commit 594ba28f20a21c5da94a7b78a564a70860351283
+Author: czp3200-code <czp3200@gmail.com>
+Date:   Sat Dec 12 08:51:53 2026 +0800
+
+    test(i1): align t01/t14 assertions with frozen contract (Nora runtime review)
+
+ tests/test_introspection.py | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+$ git -C repo rev-parse HEAD:src/core/introspection.py
+84a643d6a37dd8cd451be4892875d46eb327e81a
+$ git -C repo rev-parse HEAD:tests/test_introspection.py
+1dda8ee52ce686c941ad0cfc399f73a02ed6f161
+$ git -C repo status --porcelain
+?? src/core/__pycache__/
+?? state/
+?? tests/__pycache__/
+$ git -C repo diff HEAD --stat

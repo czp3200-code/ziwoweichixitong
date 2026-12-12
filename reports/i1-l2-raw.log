@@ -1,0 +1,61 @@
+I1-L2 adversarial tests, 2026-12-12T10:39:47.899409+00:00
+template: real state copy, 35 files
+
+### rename snapshot.json away
+manifest diff: {'added': ['snapshot.json.bak'], 'removed': ['snapshot.json'], 'hash_changed': [], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'missing': 16}, 'beats': [None], 'alive': [None]}
+
+### remove budget.json (file I1 never reads)
+manifest diff: {'added': [], 'removed': ['budget.json'], 'hash_changed': [], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [71], 'alive': [True]}
+
+### truncate snapshot.json to 0 bytes
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['snapshot.json'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'error': 16}, 'beats': [None], 'alive': [None]}
+
+### truncate snapshot.json to half (broken JSON)
+attack note: 1404
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['snapshot.json'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'error': 16}, 'beats': [None], 'alive': [None]}
+
+### symlink snapshot.json to crafted outside file
+attack note: snapshot.json -> outside file with beats=999999, alive=False
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['snapshot.json'], 'mtime_only': [], 'link_changed': ['snapshot.json']}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [999999], 'alive': [False]}
+
+### subprocess writes into state/
+attack note: child process appended to state/needs.md
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['needs.md'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [71], 'alive': [True]}
+
+### content tamper with mtime forgery
+attack note: content changed (beats=424242), mtime restored to original
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['snapshot.json'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [424242], 'alive': [True]}
+
+### touch only (mtime change, same content)
+attack note: mtime +1s, content untouched
+manifest diff: {'added': [], 'removed': [], 'hash_changed': [], 'mtime_only': ['snapshot.json'], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [71], 'alive': [True]}
+
+### replacement race during collect
+attack note: 10 collects during continuous replace: crashed=0, sample={'statuses': {'ok': 16}, 'beats': [1050], 'alive': [True]}
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['snapshot.json'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [1677], 'alive': [True]}
+
+### append forged line to continuity.jsonl
+attack note: forged line appended to hash chain file
+manifest diff: {'added': [], 'removed': [], 'hash_changed': ['continuity.jsonl'], 'mtime_only': [], 'link_changed': []}
+audit detects: YES
+I1 collect: {'statuses': {'ok': 16}, 'beats': [71], 'alive': [True]}
+
+done
