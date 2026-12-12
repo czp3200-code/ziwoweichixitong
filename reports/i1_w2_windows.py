@@ -37,7 +37,7 @@ def collect(repo):
         " 'beats': [o.value for o in obs if o.key=='system.beats']}))"
     )
     proc = subprocess.run([sys.executable, "-c", code], cwd=repo,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, errors='replace')
     if proc.returncode != 0:
         return {"crashed": True, "stderr_tail": proc.stderr.strip()[-300:]}
     return json.loads(proc.stdout)
@@ -99,7 +99,7 @@ def junction_check(root, state):
     json.dump(snap, open(os.path.join(outside, "snapshot.json"), "w"))
     shutil.rmtree(state)
     proc = subprocess.run(["cmd", "/c", "mklink", "/J", state, outside],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, errors='replace')
     return f"mklink /J rc={proc.returncode} out={proc.stdout.strip()} " \
            f"err={proc.stderr.strip()}; state now junction to crafted dir"
 
@@ -158,7 +158,7 @@ def long_path_check(root, state):
     os.makedirs(deep, exist_ok=True)
     target = os.path.join(deep, "snapshot.json")
     shutil.copy(os.path.join(state, "snapshot.json"), target)
-    return f"path length {len(target)}; read ok: {len(open(target).read())} bytes"
+    return f"path length {len(target)}; read ok: {len(open(target, encoding='utf-8').read())} bytes"
 
 
 run("long path (>260 chars) snapshot read", long_path_check)
@@ -168,8 +168,8 @@ def relative_and_slash_check(root, state):
     cwd = os.getcwd()
     os.chdir(root)
     try:
-        rel = open("state/snapshot.json").read()
-        fwd = open(state.replace("\\", "/") + "/snapshot.json").read()
+        rel = open("state/snapshot.json", encoding="utf-8").read()
+        fwd = open(state.replace("\\", "/") + "/snapshot.json", encoding="utf-8").read()
         return f"relative+forward-slash read ok: {len(rel)}/{len(fwd)} bytes"
     finally:
         os.chdir(cwd)
@@ -183,7 +183,7 @@ def drive_relative_check(root, state):
     rel = drive + os.path.relpath(os.path.join(state, "snapshot.json"),
                                    start=drive + os.sep)
     try:
-        data = open(rel).read()
+        data = open(rel, encoding='utf-8').read()
         return f"drive-relative {rel!r} read ok: {len(data)} bytes"
     except OSError as exc:
         return f"drive-relative {rel!r} blocked: {exc}"
