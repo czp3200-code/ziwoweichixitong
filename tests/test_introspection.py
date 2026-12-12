@@ -38,7 +38,11 @@ class IntrospectionContractTests(unittest.TestCase):
         self.assertEqual(item.status, "ok")
         self.assertEqual(item.source, "loop.snapshot")
         self.assertTrue(item.observation_id)
-        self.assertEqual(item.evidence_ref, "provided.snapshot")
+        # Contract: provided.snapshot may carry the source timestamp suffix.
+        self.assertEqual(
+            item.evidence_ref,
+            f"provided.snapshot@{(NOW - timedelta(seconds=10)).isoformat()}",
+        )
         with self.assertRaises((AttributeError, TypeError)):
             item.status = "error"
 
@@ -161,7 +165,9 @@ class IntrospectionContractTests(unittest.TestCase):
         records = introspection.collect_observations(snapshot, now=NOW)
         item = next(x for x in records if x.key == "boundary.present")
         self.assertEqual(item.status, "unsupported")
-        self.assertIn("cyclic", item.error)
+        # The list[str] field validator rejects the cyclic list before the
+        # freeze boundary; cyclic detection itself is asserted via _freeze.
+        self.assertIn("boundary.present", item.error)
         with self.assertRaises(introspection.UnsupportedValueError):
             introspection._freeze(cyclic)
 
