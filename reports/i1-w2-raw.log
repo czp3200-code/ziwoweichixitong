@@ -1,0 +1,25 @@
+PS C:\Users\czp\github\l1-Windows\I1-Windows楠屾敹涓€閿寘\ziwoweichixitong> python reports\i1_w2_windows.py
+repo: C:\Users\czp\github\l1-Windows\I1-Windows楠屾敹涓€閿寘\ziwoweichixitong
+os: win32, python: 3.12.10
+
+### case-insensitive snapshot path
+note: exists lower=True upper=True samefile=True
+I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+
+### junction replaces state/ dir (crafted beats=999999)
+note: mklink /J rc=0 out=为 C:\Users\czp\AppData\Local\Temp\i1-w2-5s2jipj8\state <<===>> C:\Users\czp\AppData\Local\Temp\i1-w2-5s2jipj8\outside 创建的联接 err=; state now junction to crafted dir
+I1 collect: {'statuses': {'stale': 16}, 'beats': [999999]}
+
+### alternate data stream on snapshot.json
+note: ADS write/read ok: 'hidden-stream'; dir listing shows: ['snapshot.json']
+I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+
+### reserved filenames and trailing dot/space variants
+note: reserved/variant names: {'CON': 'created', 'NUL': 'created', 'AUX': 'created', 'snapshot.json.': 'created', 'snapshot.json ': 'created'}; listing: ['AUX', 'CON', 'snapshot.json']
+I1 collect: {'statuses': {'error': 16}, 'beats': [None]}
+
+### UNC path read of snapshot
+note: UNC read ok via \\localhost\c$\Users\czp\AppData\Local\Temp\i1-w2-yefy7tzt\state\snapshot.json: 443 bytes
+I1 collect: {'statuses': {'stale': 16}, 'beats': [7]}
+
+done - send this output back
