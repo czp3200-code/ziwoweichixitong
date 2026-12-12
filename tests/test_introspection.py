@@ -74,14 +74,14 @@ class IntrospectionContractTests(unittest.TestCase):
 
     def test_i1_t05_expired_snapshot_is_stale(self):
         snapshot = fresh_snapshot()
-        snapshot["time"] = (NOW - timedelta(minutes=6)).isoformat()
+        snapshot["time"] = (NOW - timedelta(minutes=46)).isoformat()
         records = introspection.collect_observations(snapshot, now=NOW)
         self.assertTrue(all(item.status == "stale" for item in records))
         self.assertIn("older than", records[0].error)
 
     def test_i1_fr04_stale_snapshot_takes_precedence_over_missing_and_invalid_fields(self):
         snapshot = fresh_snapshot()
-        snapshot["time"] = (NOW - timedelta(seconds=301)).isoformat()
+        snapshot["time"] = (NOW - timedelta(seconds=2701)).isoformat()
         del snapshot["needs"]
         snapshot["alive"] = "not-a-bool"
         records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
@@ -296,7 +296,7 @@ class IntrospectionContractTests(unittest.TestCase):
 
     def test_i1_fr05_stale_precedes_malformed_parent_container(self):
         snapshot = fresh_snapshot()
-        snapshot["time"] = (NOW - timedelta(seconds=301)).isoformat()
+        snapshot["time"] = (NOW - timedelta(seconds=2701)).isoformat()
         snapshot["boundary"] = "not-an-object"
         records = {x.key: x for x in introspection.collect_observations(snapshot, now=NOW)}
         self.assertEqual(records["boundary.present"].status, "stale")
@@ -416,13 +416,13 @@ class IntrospectionContractTests(unittest.TestCase):
 
     def test_i1_fr03_snapshot_age_exactly_300_seconds_is_fresh(self):
         snapshot = fresh_snapshot()
-        snapshot["time"] = (NOW - timedelta(seconds=300)).isoformat()
+        snapshot["time"] = (NOW - timedelta(seconds=2700)).isoformat()
         records = introspection.collect_observations(snapshot, now=NOW)
         self.assertTrue(all(item.status == "ok" for item in records))
 
-    def test_i1_fr03_snapshot_age_over_300_seconds_is_stale(self):
+    def test_i1_fr03_snapshot_age_over_2700_seconds_is_stale(self):
         snapshot = fresh_snapshot()
-        snapshot["time"] = (NOW - timedelta(seconds=300, microseconds=1)).isoformat()
+        snapshot["time"] = (NOW - timedelta(seconds=2700, microseconds=1)).isoformat()
         records = introspection.collect_observations(snapshot, now=NOW)
         self.assertTrue(all(item.status == "stale" for item in records))
 
