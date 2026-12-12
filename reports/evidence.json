@@ -1,0 +1,89 @@
+{
+ "audit_started_utc": "2026-12-12T01:16:14.365387+00:00",
+ "environment": {
+  "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "note": "Linux sandbox; NOT the Windows target environment"
+ },
+ "state_files_before": 35,
+ "tests": {
+  "command": "python -m unittest discover -s tests -v",
+  "exit_code": 0,
+  "ran_line": [
+   "Ran 40 tests in 0.012s"
+  ],
+  "result_line": [
+   "OK"
+  ],
+  "pass": 40,
+  "fail": 0,
+  "error": 0,
+  "skip": 0
+ },
+ "diff_tests_phase": {
+  "added": [],
+  "removed": [],
+  "hash_changed": [],
+  "mtime_only_changed": []
+ },
+ "real_read_path": {
+  "collect_statuses": {
+   "stale": 16
+  },
+  "collect_count": 16,
+  "dicts_count": 16,
+  "opens_under_repo": [
+   {
+    "path": "src/core/__pycache__/__init__.cpython-312.pyc",
+    "mode": "r",
+    "flags": 524288
+   },
+   {
+    "path": "src/core/__pycache__/introspection.cpython-312.pyc",
+    "mode": "r",
+    "flags": 524288
+   },
+   {
+    "path": "src/core/__pycache__/state.cpython-312.pyc",
+    "mode": "r",
+    "flags": 524288
+   },
+   {
+    "path": "state/snapshot.json",
+    "mode": "r",
+    "flags": 524288
+   },
+   {
+    "path": "state/snapshot.json",
+    "mode": "r",
+    "flags": 524288
+   }
+  ],
+  "state_opens": [
+   {
+    "path": "state/snapshot.json",
+    "mode": "r",
+    "flags": 524288
+   },
+   {
+    "path": "state/snapshot.json",
+    "mode": "r",
+    "flags": 524288
+   }
+  ],
+  "write_mode_opens": []
+ },
+ "diff_readpath_phase": {
+  "added": [],
+  "removed": [],
+  "hash_changed": [],
+  "mtime_only_changed": []
+ },
+ "diff_total": {
+  "added": [],
+  "removed": [],
+  "hash_changed": [],
+  "mtime_only_changed": []
+ },
+ "audit_finished_utc": "2026-12-12T01:16:14.598227+00:00"
+}
