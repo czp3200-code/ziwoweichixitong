@@ -15,7 +15,7 @@ from typing import Any, Callable, Mapping
 from .state import SNAPSHOT_FILE, load_json
 
 SCHEMA_VERSION = "1.0"
-SNAPSHOT_MAX_AGE = timedelta(minutes=5)
+SNAPSHOT_MAX_AGE = timedelta(minutes=45)  # heartbeat is 30 min; 1.5 cycles (志鹏 2026-12-12)
 
 
 # (source key, snapshot path). Paths are frozen against loop.cycle()'s schema.
