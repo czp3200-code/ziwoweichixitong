@@ -1,5 +1,5 @@
 {
- "audit_started_utc": "2026-12-12T10:20:51.589279+00:00",
+ "audit_started_utc": "2026-12-12T11:00:16.701908+00:00",
  "environment": {
   "os": "Windows-11-10.0.22621-SP0",
   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
@@ -7,9 +7,9 @@
  },
  "linux_baseline_head": "594ba28f20a21c5da94a7b78a564a70860351283",
  "git": {
-  "head": "3595ab2842e6c27573a9bbc4ea08f837965c8ef9",
+  "head": "ab1de03795b9a0daa549f0e66a94ff058aefcf6f",
   "branch": "feature/v0.4-introspection-i1",
-  "worktree_clean": true,
+  "worktree_clean": false,
   "blobs": {
    "src/core/introspection.py": "84a643d6a37dd8cd451be4892875d46eb327e81a",
    "tests/test_introspection.py": "1dda8ee52ce686c941ad0cfc399f73a02ed6f161"
@@ -17,7 +17,7 @@
   "blobs_match_linux_baseline": true,
   "head_note": "HEAD may differ from the Linux baseline because evidence reports were pushed to reports/ (3595ab2); blob equality is the identity proof."
  },
- "state_files_before": 0,
+ "state_files_before": 35,
  "tests": {
   "exit_code": 0,
   "ran_line": [
@@ -45,6 +45,10 @@
   {
    "path": "C:\\Users\\czp\\github\\l1-Windows\\I1-Windows楠屾敹涓€閿寘\\ziwoweichixitong\\src\\core\\__pycache__\\state.cpython-312.pyc",
    "mode": "r"
+  },
+  {
+   "path": "C:\\Users\\czp\\github\\l1-Windows\\I1-Windows楠屾敹涓€閿寘\\ziwoweichixitong\\state\\snapshot.json",
+   "mode": "r"
   }
  ],
  "readpath_write_opens": [],
@@ -54,7 +58,7 @@
   "hash_changed": [],
   "mtime_only_changed": []
  },
- "audit_finished_utc": "2026-12-12T10:20:52.192772+00:00",
+ "audit_finished_utc": "2026-12-12T11:00:17.099386+00:00",
  "matches_linux_baseline": true,
  "conclusion_note": "Evidence matches the Linux baseline; reviewer may upgrade BLOCKED to PASS. This script does not declare PASS itself."
 }
