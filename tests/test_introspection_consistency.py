@@ -240,6 +240,29 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(any(x["field"] == "fact.key" for x in fact_result.unsupported_claims))
         self._assert_result_groups_are_well_formed(fact_result)
 
+    def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
+        class InfiniteMapping(Mapping):
+            def __iter__(self):
+                index = 0
+                while True:
+                    yield f"key-{index}"
+                    index += 1
+
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, key):
+                return None
+
+        corrupted = replace(self.observations[0])
+        object.__setattr__(corrupted, "value", InfiniteMapping())
+        result = check_report((corrupted,) + self.observations[1:], self.report)
+        self.assertTrue(any(
+            item["field"] == "observation.input" and "JSON value" in item["reason"]
+            for item in result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_exception_mapping_nested_value_is_a_mismatch_not_a_crash(self):
         hostile_fact = replace(self.report.facts[0], value=ExplodingMapping())
         hostile_report = replace(self.report, facts=(hostile_fact,) + self.report.facts[1:])
