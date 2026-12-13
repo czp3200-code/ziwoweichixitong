@@ -254,6 +254,19 @@ class CheckerTests(unittest.TestCase):
         ))
         self._assert_result_groups_are_well_formed(result)
 
+    def test_oversized_json_array_is_rejected_by_container_limit(self):
+        corrupted = replace(self.observations[2])
+        object.__setattr__(corrupted, "value", ["disk"] * 4097)
+        result = check_report(
+            self.observations[:2] + (corrupted,) + self.observations[3:],
+            self.report,
+        )
+        self.assertTrue(any(
+            item["field"] == "observation.input" and "JSON value" in item["reason"]
+            for item in result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
         class InfiniteMapping(Mapping):
             def __iter__(self):
