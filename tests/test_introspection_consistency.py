@@ -380,6 +380,40 @@ class CheckerTests(unittest.TestCase):
                 self.assertEqual(result.mismatches, ())
                 self._assert_result_groups_are_well_formed(result)
 
+    def test_corrupted_observation_status_schema_and_values_make_batch_invalid(self):
+        corruptions = []
+
+        invalid_status = replace(self.observations[0])
+        object.__setattr__(invalid_status, "status", [])
+        corruptions.append(("status", invalid_status))
+
+        invalid_schema = replace(self.observations[0])
+        object.__setattr__(invalid_schema, "schema_version", "9.9")
+        corruptions.append(("schema_version", invalid_schema))
+
+        cyclic_value = replace(self.observations[0])
+        cycle = []
+        cycle.append(cycle)
+        object.__setattr__(cyclic_value, "value", cycle)
+        corruptions.append(("cyclic_value", cyclic_value))
+
+        hostile_value = replace(self.observations[0])
+        object.__setattr__(hostile_value, "value", ExplodingMapping())
+        corruptions.append(("exception_mapping_value", hostile_value))
+
+        for name, corrupted in corruptions:
+            with self.subTest(corruption=name):
+                records = (corrupted,) + self.observations[1:]
+                report = build_report(records, generated_at=NOW)
+                result = check_report(records, report)
+                self.assertTrue(any(
+                    x["field"] == "batch_status" and x["expected"] == "invalid"
+                    for x in result.mismatches
+                ))
+                self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
+                self.assertTrue(result.unsupported_claims)
+                self._assert_result_groups_are_well_formed(result)
+
 
 if __name__ == "__main__":
     unittest.main()
