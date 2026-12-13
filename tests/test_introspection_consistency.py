@@ -1,4 +1,6 @@
 """Adversarial tests for the independent I2 consistency checker."""
+import io
+import os
 import unittest
 import uuid
 from dataclasses import replace
@@ -147,6 +149,9 @@ class CheckerTests(unittest.TestCase):
             before_files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
             with (
                 patch("builtins.open", side_effect=AssertionError("file access forbidden")),
+                patch("io.open", side_effect=AssertionError("file access forbidden")),
+                patch("os.open", side_effect=AssertionError("file access forbidden")),
+                patch.object(Path, "open", side_effect=AssertionError("file access forbidden")),
                 patch.object(introspection, "collect_observations",
                              side_effect=AssertionError("recollection forbidden")),
                 patch.object(introspection, "load_json",
