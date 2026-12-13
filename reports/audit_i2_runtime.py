@@ -259,11 +259,13 @@ def run() -> int:
     except Exception as exc:
         read_path_error = f"{type(exc).__name__}: {exc}"
 
+    # Freeze runtime opens before manifest() reads state files for hashing.
+    readpath_open_events = list(repo_open_events)
     after_readpath = manifest(STATE)
     evidence["diff_after_readpath"] = diff_manifests(after_tests, after_readpath)
     evidence["diff_total"] = diff_manifests(before, after_readpath)
     snapshot_read_events = [
-        event for event in repo_open_events
+        event for event in readpath_open_events
         if os.path.normcase(event["path"]) == os.path.normcase(os.path.abspath(snapshot_path))
         and not (
             isinstance(event.get("mode"), str)
@@ -286,7 +288,7 @@ def run() -> int:
         ),
         "input_observations_unchanged": input_unchanged,
         "state_write_or_mutation_events": state_events,
-        "repo_open_events": repo_open_events,
+        "repo_open_events": readpath_open_events,
     }
     for item in observations:
         status = item.status
