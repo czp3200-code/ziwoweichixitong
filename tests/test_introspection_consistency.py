@@ -1,6 +1,7 @@
 """Adversarial tests for the independent I2 consistency checker."""
 import io
 import os
+import sys
 import unittest
 import uuid
 from dataclasses import replace
@@ -404,7 +405,12 @@ class CheckerTests(unittest.TestCase):
         for _ in range(1200):
             deeply_nested = {"nested": deeply_nested}
         object.__setattr__(corrupted, "value", deeply_nested)
-        result = check_report((corrupted,) + self.observations[1:], self.report)
+        previous_limit = sys.getrecursionlimit()
+        try:
+            sys.setrecursionlimit(150)
+            result = check_report((corrupted,) + self.observations[1:], self.report)
+        finally:
+            sys.setrecursionlimit(previous_limit)
         self.assertTrue(any(
             x["field"] == "observation.input" and "JSON value" in x["reason"]
             for x in result.unknowns
