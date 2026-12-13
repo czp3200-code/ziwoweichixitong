@@ -97,6 +97,31 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.facts, ())
         self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
 
+    def test_duplicate_non_ok_key_emits_only_one_unknown(self):
+        records = list(batch())
+        first = records[0]
+        duplicate = Observation(
+            schema_version=first.schema_version,
+            observation_id=str(uuid.UUID(int=100, version=4)),
+            observed_at=first.observed_at,
+            cycle=first.cycle,
+            source=first.source,
+            key=first.key,
+            value=None,
+            status="stale",
+            error="duplicate stale evidence",
+            evidence_ref="duplicate-evidence",
+        )
+        object.__setattr__(first, "status", "stale")
+        object.__setattr__(first, "error", "original stale evidence")
+        object.__setattr__(first, "value", VALUES[KEYS[0]])
+        report = build_report(tuple(records) + (duplicate,), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].reason, "original stale evidence")
+
     def test_unknown_key_invalid_and_suppresses_all_facts(self):
         records = list(batch())
         object.__setattr__(records[0], "key", "invented.fact")
