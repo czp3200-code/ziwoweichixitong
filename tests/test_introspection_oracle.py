@@ -608,6 +608,24 @@ class OracleTests(unittest.TestCase):
                     expected_reason in item["reason"] for item in result.unknowns
                 ))
 
+    def test_i3_t49_verifier_mutation_cannot_change_compared_evidence(self):
+        candidate = evidence(True)
+
+        def mutating_verifier(item):
+            object.__setattr__(item, "value", False)
+            return True
+
+        result = self.evaluate(
+            records=[candidate],
+            evidence_verifier=mutating_verifier,
+        )
+        self.assertFalse(result.matches)
+        self.assertFalse(result.mismatches)
+        self.assertTrue(any(
+            item["reason"] == "evidence changed during authenticity verification"
+            for item in result.unknowns
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
