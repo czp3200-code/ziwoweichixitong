@@ -66,6 +66,30 @@
       "canonical_utf8_hex": "7b226e223a307d",
       "signing_input_sha256": "REQUIRES_INDEPENDENT_JCS_REFERENCE",
       "notes": "Expected JCS negative-zero serialization is 0. Digest deliberately withheld until independently verified."
+    },
+    {
+      "id": "G-008-negative-zero-profile-normalization",
+      "input_utf8": "{\"n\":-0}",
+      "canonical_utf8": "{\"n\":0}",
+      "canonical_utf8_hex": "7b226e223a307d",
+      "signing_input_sha256": "8a75b271de1bd650f6502a8dff5505cdf347d2611cf462df9e658b7ffd813fd6",
+      "notes": "Digest independently recomputed from the JCS-required canonical bytes using Node.js crypto SHA-256; V8 JSON.stringify serializes negative zero as 0. This is a bounded reference check, not cross-language conformance."
+    },
+    {
+      "id": "G-009-utf16-property-sort-boundary",
+      "input_utf8": "{\"\\uE000\":\"bmp\",\"\\uD800\\uDC00\":\"supplementary\"}",
+      "canonical_utf8": "{\"𐀀\":\"supplementary\",\"\":\"bmp\"}",
+      "canonical_utf8_hex": "7b22f0908080223a22737570706c656d656e74617279222c22ee8080223a22626d70227d",
+      "signing_input_sha256": "907dd892cc96f82cda0cf7d79693f4601def027e0a438fdba56d47d0349215d7",
+      "notes": "UTF-16 code-unit ordering: U+10000 begins with D800 and sorts before U+E000. Confirmed with JavaScript UTF-16 string ordering; canonical bytes and digest recomputed with Node.js."
+    },
+    {
+      "id": "G-010-rfc8785-number-serialization-sample",
+      "input_utf8": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001]}",
+      "canonical_utf8": "{\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27]}",
+      "canonical_utf8_hex": "7b226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d7d",
+      "signing_input_sha256": "19860dd44c19e969da32dac5c60ee3854bc235ec1f1c7aed69d3c296526b8831",
+      "notes": "Canonical numeric spellings match RFC 8785 Section 3.2.2.3 worked example; bytes and domain-separated digest recomputed with Node.js."
     }
   ],
   "negative_vectors": [
@@ -116,6 +140,8 @@
     "G-008 intentionally withholds its digest pending a separately checked JCS reference implementation.",
     "No float formatting vectors are included: host-language JSON encoders are not assumed to implement ECMAScript/JCS number serialization.",
     "Negative vectors describe profile-level rejection. In particular, duplicate-member rejection must occur in the raw JSON parser before conversion to a normal map.",
-    "No runtime canonicalizer, signature verifier, key, or trust registry is implemented by this corpus."
+    "No runtime canonicalizer, signature verifier, key, or trust registry is implemented by this corpus.",
+    "G-008 through G-010 were boundedly checked using Node.js V8 ECMAScript JSON.stringify behavior plus UTF-16 property-name sorting and Node.js crypto SHA-256. The harness is not a full JCS library and does not establish cross-language conformance.",
+    "The RFC 8785 worked numeric sample is reproduced as a golden case; it does not prove every binary64 boundary."
   ]
 }
