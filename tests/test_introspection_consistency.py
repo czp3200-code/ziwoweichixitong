@@ -444,7 +444,7 @@ class CheckerTests(unittest.TestCase):
             item = records[index]
             object.__setattr__(item, "status", "stale")
             object.__setattr__(item, "error", f"stale evidence for {key}")
-        unknown_key = replace(records[-1], observation_id=str(uuid.UUID(int=202, version=4)))
+        unknown_key = replace(records[0], observation_id=str(uuid.UUID(int=202, version=4)))
         object.__setattr__(unknown_key, "key", "invented.order")
         first_batch = tuple(records) + (unknown_key,)
         second_batch = tuple(reversed(first_batch))
