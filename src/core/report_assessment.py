@@ -47,9 +47,11 @@ class ReportAssessment:
     status: AssessmentStatus
 
 
-def _valid_ids(values: Any) -> tuple[str, ...] | None:
-    if type(values) not in (tuple, list) or not values:
+def _valid_ids(values: Any, *, allow_empty: bool = False) -> tuple[str, ...] | None:
+    if type(values) not in (tuple, list):
         return None
+    if not values:
+        return () if allow_empty else None
     if any(type(item) is not str or not item.strip() for item in values):
         return None
     result = tuple(item.strip() for item in values)
@@ -233,9 +235,9 @@ def assessment_loads(payload: str) -> ReportAssessment:
     ):
         raise ValueError("invalid report_id")
     expected = _valid_ids(raw["expected_claim_ids"])
-    observed = _valid_ids(raw["observed_claim_ids"])
+    observed = _valid_ids(raw["observed_claim_ids"], allow_empty=True)
     if expected is None or observed is None:
-        raise ValueError("claim ID manifests must be non-empty and unique")
+        raise ValueError("expected claim IDs must be non-empty and manifests unique")
     if type(raw["outcomes"]) is not list:
         raise ValueError("outcomes must be an array")
     outcomes = []
@@ -262,11 +264,13 @@ def assessment_loads(payload: str) -> ReportAssessment:
         raise ValueError("unknown assessment status") from None
     if tuple(item.claim_id for item in outcomes) != observed:
         raise ValueError("observed IDs do not match outcome sequence")
-    if len(set(observed)) != len(observed) or set(observed) != set(expected):
-        raise ValueError("claim manifests are incomplete, duplicated or unexpected")
+    if len(set(observed)) != len(observed) or not set(observed).issubset(set(expected)):
+        raise ValueError("claim manifests are duplicated or contain unexpected IDs")
     recomputed = (
         AssessmentStatus.UNKNOWN
-        if any(item.status in (ClaimStatus.UNKNOWN, ClaimStatus.UNSUPPORTED) for item in outcomes)
+        if len(observed) != len(expected) or any(
+            item.status in (ClaimStatus.UNKNOWN, ClaimStatus.UNSUPPORTED) for item in outcomes
+        )
         else AssessmentStatus.MISMATCH
         if any(item.status is ClaimStatus.MISMATCH for item in outcomes)
         else AssessmentStatus.MATCH
