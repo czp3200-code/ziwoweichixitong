@@ -461,9 +461,33 @@ def evaluate_oracle(
                                    "no independent evidence for report fact"))
             continue
 
+        # Snapshot the entire candidate batch before the first callback.
+        # Otherwise verifier A could mutate the caller-owned object for
+        # candidate B before B's per-item snapshot is taken.
+        isolated_candidates: list[Any] = []
+        snapshot_errors: list[tuple[Any, str]] = []
+        for candidate in candidates:
+            if not isinstance(candidate, OracleEvidence):
+                isolated_candidates.append(candidate)
+                continue
+            try:
+                isolated_candidates.append(OracleEvidence(
+                    evidence_id=candidate.evidence_id,
+                    source_id=candidate.source_id,
+                    observed_at=candidate.observed_at,
+                    key=candidate.key,
+                    value=_thaw_json(candidate.value),
+                    evidence_ref=candidate.evidence_ref,
+                ))
+            except Exception:
+                snapshot_errors.append((
+                    candidate,
+                    "evidence could not be snapshotted before authenticity verification",
+                ))
+
         valid: list[Any] = []
-        invalid_reasons: list[tuple[Any, str]] = []
-        for item in candidates:
+        invalid_reasons: list[tuple[Any, str]] = list(snapshot_errors)
+        for item in isolated_candidates:
             if not isinstance(item, OracleEvidence):
                 invalid_reasons.append((item, "evidence is not a validated OracleEvidence record"))
                 continue
