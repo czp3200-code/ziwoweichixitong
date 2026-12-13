@@ -438,6 +438,40 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
 
+    def test_invalid_batch_unknowns_are_stable_under_input_reordering(self):
+        records = list(self.observations)
+        for index, key in ((0, KEYS[0]), (5, KEYS[5])):
+            item = records[index]
+            object.__setattr__(item, "status", "stale")
+            object.__setattr__(item, "error", f"stale evidence for {key}")
+        unknown_key = replace(records[-1], observation_id=str(uuid.UUID(int=202, version=4)))
+        object.__setattr__(unknown_key, "key", "invented.order")
+        first_batch = tuple(records) + (unknown_key,)
+        second_batch = tuple(reversed(first_batch))
+        first_report = build_report(first_batch, generated_at=NOW)
+        second_report = build_report(second_batch, generated_at=NOW)
+        self.assertEqual(first_report.unknowns, second_report.unknowns)
+        self.assertEqual(
+            [item.key for item in first_report.unknowns],
+            [KEYS[0], KEYS[5]],
+        )
+        first_result = check_report(first_batch, first_report)
+        second_result = check_report(second_batch, second_report)
+        first_status_keys = [
+            item["key"] for item in first_result.unknowns
+            if item["field"] == "source_status"
+        ]
+        second_status_keys = [
+            item["key"] for item in second_result.unknowns
+            if item["field"] == "source_status"
+        ]
+        self.assertEqual(first_status_keys, [KEYS[0], KEYS[5]])
+        self.assertEqual(first_status_keys, second_status_keys)
+        self.assertEqual(first_result.mismatches, ())
+        self.assertEqual(second_result.mismatches, ())
+        self._assert_result_groups_are_well_formed(first_result)
+        self._assert_result_groups_are_well_formed(second_result)
+
     def test_duplicate_key_ok_then_non_ok_keeps_first_non_ok_evidence(self):
         duplicate = replace(
             self.observations[0],
