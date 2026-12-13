@@ -11,6 +11,7 @@ class RunEvidenceBindingTests(unittest.TestCase):
             "identity": {
                 "repository": "czp3200-code/ziwoweichixitong",
                 "workflow_path": ".github/workflows/i3-oracle-tests.yml",
+                "workflow_id": 452193997,
                 "run_id": 12345,
                 "run_attempt": 2,
                 "run_number": 97,
@@ -27,14 +28,15 @@ class RunEvidenceBindingTests(unittest.TestCase):
             "id": 12345, "run_attempt": 2, "run_number": 97,
             "head_sha": "a" * 40,
             "path": ".github/workflows/i3-oracle-tests.yml",
-            "repository": {"full_name": "czp3200-code/ziwoweichixitong"},
+            "workflow_id": 452193997,
+            "repository": {"id": 1492067656, "full_name": "czp3200-code/ziwoweichixitong"},
         }
         self.artifact = {
             "id": 555, "name": "i3-evidence-payload-ubuntu-latest",
             "digest": "sha256:" + "b" * 64,
             "workflow_run": {
                 "id": 12345, "head_sha": "a" * 40,
-                "head_repository": {"full_name": "czp3200-code/ziwoweichixitong"},
+                "repository_id": 1492067656, "head_repository_id": 1492067656,
             },
         }
 
