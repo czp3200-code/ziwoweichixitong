@@ -45,6 +45,51 @@ def make_batch(statuses=None):
     return tuple(result)
 
 
+from collections.abc import Mapping
+
+class ExplodingMapping(Mapping):
+    def __iter__(self):
+        return iter(("facts", "unknowns"))
+
+    def __len__(self):
+        return 2
+
+    def __getitem__(self, key):
+        raise RuntimeError("mapping item access failed")
+
+    def get(self, key, default=None):
+        raise RuntimeError("mapping get failed")
+
+
+class ExplodingIterator:
+    def __init__(self, items=(), fail_after=0):
+        self.items = tuple(items)
+        self.index = 0
+        self.fail_after = fail_after
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.index < self.fail_after:
+            item = self.items[self.index]
+            self.index += 1
+            return item
+        raise RuntimeError("iterator failed")
+
+
+class ExplodingIterable:
+    def __iter__(self):
+        raise RuntimeError("iter failed")
+
+
+class ExplodingObservation(Observation):
+    def __getattribute__(self, name):
+        if name == "key":
+            raise RuntimeError("key accessor failed")
+        return super().__getattribute__(name)
+
+
 class CheckerTests(unittest.TestCase):
     def setUp(self):
         self.observations = make_batch()
@@ -164,6 +209,150 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertEqual(before_files, after_files)
         self.assertFalse(result.mismatches)
+
+    def _assert_result_groups_are_well_formed(self, result):
+        for group_name, expected_kind in (
+            ("matches", "match"),
+            ("mismatches", "mismatch"),
+            ("unknowns", "unknown"),
+            ("unsupported_claims", "unsupported_claim"),
+        ):
+            for entry in getattr(result, group_name):
+                self.assertEqual(entry["kind"], expected_kind)
+
+    def test_exception_mapping_report_and_entries_never_escape(self):
+        report_result = check_report(self.observations, ExplodingMapping())
+        self.assertTrue(report_result.mismatches)
+        self._assert_result_groups_are_well_formed(report_result)
+
+        hostile_fact_report = replace(
+            self.report, facts=(ExplodingMapping(),) + self.report.facts[1:]
+        )
+        fact_result = check_report(self.observations, hostile_fact_report)
+        self.assertTrue(any(x["field"] == "fact.key" for x in fact_result.unsupported_claims))
+        self._assert_result_groups_are_well_formed(fact_result)
+
+    def test_exception_mapping_nested_value_is_a_mismatch_not_a_crash(self):
+        hostile_fact = replace(self.report.facts[0], value=ExplodingMapping())
+        hostile_report = replace(self.report, facts=(hostile_fact,) + self.report.facts[1:])
+        result = check_report(self.observations, hostile_report)
+        self.assertTrue(any(
+            x["key"] == self.report.facts[0].key and x["field"] == "value"
+            for x in result.mismatches
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_iterator_failure_after_partial_batch_is_invalid_and_preserves_partial_evidence(self):
+        iterator = ExplodingIterator(self.observations, fail_after=1)
+        result = check_report(iterator, self.report)
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in result.mismatches
+        ))
+        self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
+        self.assertTrue(result.unsupported_claims)
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_iter_creation_failure_is_classified_without_raising(self):
+        result = check_report(ExplodingIterable(), self.report)
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in result.mismatches
+        ))
+        self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_observation_attribute_failure_is_classified_without_raising(self):
+        source = self.observations[0]
+        hostile = ExplodingObservation(**{
+            "schema_version": source.schema_version,
+            "observation_id": source.observation_id,
+            "observed_at": source.observed_at,
+            "cycle": source.cycle,
+            "source": source.source,
+            "key": source.key,
+            "value": source.value,
+            "status": source.status,
+            "error": source.error,
+            "evidence_ref": source.evidence_ref,
+        })
+        result = check_report((hostile,) + self.observations[1:], self.report)
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in result.mismatches
+        ))
+        self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_corrupted_unhashable_observation_key_is_invalid_not_an_exception(self):
+        corrupted = replace(self.observations[0])
+        object.__setattr__(corrupted, "key", [])
+        records = (corrupted,) + self.observations[1:]
+        result = check_report(records, self.report)
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in result.mismatches
+        ))
+        self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_duplicate_observation_key_is_invalid_and_missing_key_is_recorded(self):
+        duplicate_batch = self.observations[:-1] + (
+            replace(self.observations[-1], key=self.observations[0].key),
+        )
+        duplicate_report = build_report(duplicate_batch, generated_at=NOW)
+        duplicate_result = check_report(duplicate_batch, duplicate_report)
+        self.assertEqual(duplicate_result.mismatches, ())
+        self.assertEqual(duplicate_result.unsupported_claims, ())
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in duplicate_result.matches
+        ))
+        self.assertTrue(any(
+            x["field"] == "batch_issues" and "duplicate keys" in x["expected"][0]
+            for x in duplicate_result.matches
+        ))
+        self._assert_result_groups_are_well_formed(duplicate_result)
+
+        incomplete_batch = self.observations[:-1]
+        incomplete_report = build_report(incomplete_batch, generated_at=NOW)
+        incomplete_result = check_report(incomplete_batch, incomplete_report)
+        self.assertEqual(incomplete_result.mismatches, ())
+        self.assertEqual(incomplete_result.unsupported_claims, ())
+        self.assertEqual(
+            sum(x["key"] == self.observations[-1].key for x in incomplete_result.unknowns),
+            1,
+        )
+        self._assert_result_groups_are_well_formed(incomplete_result)
+
+    def test_duplicate_report_claim_is_not_double_classified(self):
+        duplicated = self.report.facts + (self.report.facts[0],)
+        result = check_report(self.observations, replace(self.report, facts=duplicated))
+        duplicate_entries = [
+            x for x in result.mismatches
+            if x["key"] == self.report.facts[0].key and x["field"] == "fact.key"
+        ]
+        self.assertEqual(len(duplicate_entries), 1)
+        self.assertFalse(any(
+            x["key"] == self.report.facts[0].key and x["field"] == "fact.key"
+            for x in result.unsupported_claims
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
+    def test_all_four_result_groups_keep_their_distinct_contracts(self):
+        records = make_batch({KEYS[0]: ("stale", "expired")})
+        report = build_report(records, generated_at=NOW)
+        forged_unknown = {"key": "invented.key", "status": "stale",
+                          "reason": "forged", "evidence_ref": None}
+        tampered_unknown = replace(
+            report, unknowns=report.unknowns + (forged_unknown,)
+        )
+        result = check_report(records, tampered_unknown)
+        self.assertTrue(result.matches)
+        self.assertTrue(result.mismatches)
+        self.assertTrue(result.unknowns)
+        self.assertTrue(result.unsupported_claims)
+        self._assert_result_groups_are_well_formed(result)
 
 
 if __name__ == "__main__":
