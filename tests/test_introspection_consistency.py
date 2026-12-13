@@ -540,6 +540,25 @@ class CheckerTests(unittest.TestCase):
         ))
         self._assert_result_groups_are_well_formed(result)
 
+    def test_error_and_evidence_ref_type_corruption_matches_report_builder(self):
+        for field, value in (("error", 123), ("evidence_ref", [])):
+            with self.subTest(field=field):
+                corrupted = replace(self.observations[0])
+                object.__setattr__(corrupted, field, value)
+                records = (corrupted,) + self.observations[1:]
+                report = build_report(records, generated_at=NOW)
+                result = check_report(records, report)
+                self.assertTrue(any(
+                    item["field"] == "observation.input" for item in result.unknowns
+                ))
+                self.assertTrue(any(
+                    item["field"] == "batch_status" and item["expected"] == "invalid"
+                    for item in result.matches
+                ))
+                self.assertEqual(result.mismatches, ())
+                self.assertEqual(result.unsupported_claims, ())
+                self._assert_result_groups_are_well_formed(result)
+
     def test_corrupted_observation_status_schema_and_values_make_batch_invalid(self):
         corruptions = []
 
