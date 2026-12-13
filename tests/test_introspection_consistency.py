@@ -406,6 +406,10 @@ class CheckerTests(unittest.TestCase):
         object.__setattr__(hostile_value, "value", ExplodingMapping())
         corruptions.append(("exception_mapping_value", hostile_value))
 
+        wrong_field_type = replace(self.observations[0])
+        object.__setattr__(wrong_field_type, "value", "true")
+        corruptions.append(("wrong_field_type", wrong_field_type))
+
         for name, corrupted in corruptions:
             with self.subTest(corruption=name):
                 records = (corrupted,) + self.observations[1:]
