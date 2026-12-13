@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from types import MappingProxyType
 from typing import Any
+import uuid
 
 from .introspection import FIELD_VALIDATORS, SCHEMA_VERSION
 from .introspection_report import IntrospectionReport, REPORT_SCHEMA_VERSION
@@ -90,6 +91,14 @@ def _get(value: Any, name: str, default: Any = None) -> Any:
         return getattr(value, name, default)
     except Exception:
         return default
+
+
+def _is_uuid(value: str) -> bool:
+    try:
+        uuid.UUID(value)
+        return True
+    except (ValueError, TypeError, AttributeError):
+        return False
 
 
 def _parse_aware_time(value: Any) -> datetime | None:
@@ -183,6 +192,8 @@ def evaluate_oracle(
 
     report_id = report.report_id
     if type(report_id) is not str or not report_id.strip():
+        report_id = None
+    elif not _is_uuid(report_id):
         report_id = None
 
     matches: list[dict[str, Any]] = []
@@ -332,9 +343,22 @@ def evaluate_oracle(
                                    "report fact value could not be validated"))
             continue
 
-        if not _get(fact, "evidence_ref"):
+        fact_evidence_ref = _get(fact, "evidence_ref")
+        if type(fact_evidence_ref) is not str or not fact_evidence_ref.strip():
             unknowns.append(_entry("unknown", report_id, key,
-                                   "report fact has no evidence reference"))
+                                   "report fact has no valid evidence reference"))
+            continue
+        if fact_evidence_ref not in report.source_evidence:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact evidence reference is absent from report source_evidence"))
+            continue
+        if _get(fact, "cycle") != report.source_cycle:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact cycle differs from report source_cycle"))
+            continue
+        if _get(fact, "observed_at") != report.source_observed_at:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact observed_at differs from report source_observed_at"))
             continue
 
         candidates = by_key.get(key, [])
