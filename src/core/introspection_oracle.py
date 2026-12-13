@@ -482,13 +482,15 @@ def evaluate_oracle(
             if id_counts.get(item.evidence_id, 0) != 1:
                 invalid_reasons.append((item, "duplicate evidence_id"))
                 continue
-            if _normalize_source_id(item.source_id) not in trusted:
-                invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
-                continue
-            # Reject supervised/self-referential inputs before invoking a verifier
-            # callback, which may have external side effects.
+            # Reject supervised/self-referential inputs before registry lookup
+            # and before invoking a verifier callback, which may have side effects.
+            # Forbidden sources are intentionally excluded from the trusted set;
+            # check this boundary first so they receive the precise rejection reason.
             if _is_forbidden_source_id(item.source_id) or _is_supervised_snapshot_ref(item.evidence_ref):
                 invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
+                continue
+            if _normalize_source_id(item.source_id) not in trusted:
+                invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
                 continue
             try:
                 authenticated = evidence_verifier(item)
