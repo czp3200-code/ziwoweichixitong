@@ -261,6 +261,23 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
 
+    def test_unbounded_observation_iterable_is_stopped_at_contract_limit(self):
+        def endless():
+            while True:
+                yield self.observations[0]
+
+        report = build_report(endless(), generated_at=NOW)
+        result = check_report(endless(), report)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertTrue(any("maximum size" in issue for issue in report.batch_issues))
+        self.assertEqual(result.mismatches, ())
+        self.assertEqual(result.unsupported_claims, ())
+        self.assertTrue(any(
+            item["field"] == "observation.input" and "maximum size" in item["reason"]
+            for item in result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_iter_creation_failure_is_classified_without_raising(self):
         result = check_report(ExplodingIterable(), self.report)
         self.assertTrue(any(
