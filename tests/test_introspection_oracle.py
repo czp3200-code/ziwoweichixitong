@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T35: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T36: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -408,7 +408,16 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertTrue(result.unknowns)
 
-    def test_i3_t35_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t35_embedded_snapshot_source_alias_is_rejected(self):
+        alias = evidence(source_id="vendor.loop.snapshot.mirror")
+        result = self.evaluate(
+            records=[alias],
+            trusted_source_ids={"vendor.loop.snapshot.mirror", "independent.sensor"},
+        )
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t36_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
