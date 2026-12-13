@@ -204,6 +204,11 @@
       "id": "N-008-unpaired-surrogate",
       "input_utf8": "{\"s\":\"\\ud800\"}",
       "expected": "REJECT_INVALID_UNICODE_SCALAR"
+    },
+    {
+      "id": "N-009-duplicate-key-escaped-equivalent",
+      "input_utf8": "{\"a\":1,\"\\u0061\":2}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
     }
   ],
   "verification_notes": [
