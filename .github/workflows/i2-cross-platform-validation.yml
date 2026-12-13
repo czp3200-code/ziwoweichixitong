@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.11"]
+        python: ["3.11.18"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -64,7 +64,8 @@ jobs:
               stat = path.stat()
               lines.extend([
                   "FILE=" + name,
-                  hashlib.sha256(data).hexdigest(),
+                  "SHA256_RAW=" + hashlib.sha256(data).hexdigest(),
+                  "SHA256_LF=" + hashlib.sha256(data.replace(b"\\r\\n", b"\\n")).hexdigest(),
                   f"MTIME_NS={stat.st_mtime_ns} SIZE={stat.st_size}",
               ])
           state = root / "state"
