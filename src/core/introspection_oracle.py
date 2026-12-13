@@ -497,6 +497,20 @@ def evaluate_oracle(
             if _normalize_source_id(item.source_id) not in trusted:
                 invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
                 continue
+            # Reject malformed, future, or stale evidence before invoking the
+            # caller-supplied verifier. Verifiers are not sandboxed and may have
+            # side effects; unactionable evidence must not reach that boundary.
+            observed = _parse_aware_time(item.observed_at)
+            if observed is None:
+                invalid_reasons.append((item, "evidence timestamp is missing or timezone-naive"))
+                continue
+            age = now.astimezone(observed.tzinfo) - observed
+            if age < timedelta(0):
+                invalid_reasons.append((item, "evidence timestamp is in the future"))
+                continue
+            if age > max_age:
+                invalid_reasons.append((item, "evidence is expired under the supplied max_age policy"))
+                continue
             try:
                 authenticated = evidence_verifier(item)
             except Exception:
@@ -504,18 +518,6 @@ def evaluate_oracle(
                 continue
             if authenticated is not True:
                 invalid_reasons.append((item, "independent evidence authenticity was not verified"))
-                continue
-            observed = _parse_aware_time(item.observed_at)
-            evaluated_at = now
-            if observed is None:
-                invalid_reasons.append((item, "evidence timestamp is missing or timezone-naive"))
-                continue
-            age = evaluated_at.astimezone(observed.tzinfo) - observed
-            if age < timedelta(0):
-                invalid_reasons.append((item, "evidence timestamp is in the future"))
-                continue
-            if age > max_age:
-                invalid_reasons.append((item, "evidence is expired under the supplied max_age policy"))
                 continue
             valid.append(item)
 
