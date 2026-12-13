@@ -712,6 +712,38 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.mismatches)
         self.assertFalse(result.unknowns)
 
+    def test_i3_t53_verifier_cannot_mutate_report_metadata(self):
+        first = report().facts[0]
+        later = Fact(
+            key="identity.anchors_ok", value=True, cycle=1,
+            schema_version=SCHEMA_VERSION, observed_at=STAMP,
+            evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00",
+        )
+        target = report(facts=(first, later))
+        records = [
+            evidence(True),
+            evidence(True, key="identity.anchors_ok", evidence_id="e-identity",
+                     evidence_ref="sensor://identity/reading/1"),
+        ]
+
+        def mutating_verifier(item):
+            if item.key == "system.alive":
+                object.__setattr__(target, "source_evidence", ())
+                object.__setattr__(target, "source_cycle", 99)
+                object.__setattr__(target, "source_observed_at", "invalid")
+            return True
+
+        result = self.evaluate(
+            target=target, records=records,
+            evidence_verifier=mutating_verifier,
+        )
+        self.assertEqual(
+            [item["key"] for item in result.matches],
+            ["system.alive", "identity.anchors_ok"],
+        )
+        self.assertFalse(result.mismatches)
+        self.assertFalse(result.unknowns)
+
 
 if __name__ == "__main__":
     unittest.main()
