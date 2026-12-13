@@ -5,7 +5,7 @@ system state, invokes the supervisor loop, calls I1 collection, or writes files.
 """
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from types import MappingProxyType
@@ -171,6 +171,7 @@ def evaluate_oracle(
     evidence: Iterable[OracleEvidence] | None,
     *,
     trusted_source_ids: Iterable[str] | None = None,
+    evidence_verifier: Callable[[OracleEvidence], bool] | None = None,
     now: datetime | None = None,
     max_age: timedelta | None = None,
 ) -> OracleResult:
@@ -266,6 +267,9 @@ def evaluate_oracle(
                 policy_error = "report is expired under the supplied max_age policy"
 
     trusted: set[str] = set()
+    if policy_error is None and not callable(evidence_verifier):
+        policy_error = "independent evidence authenticity verifier is unavailable"
+
     if policy_error is None:
         try:
             supplied_sources = tuple(trusted_source_ids or ())
@@ -406,6 +410,14 @@ def evaluate_oracle(
                 continue
             if item.source_id not in trusted:
                 invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
+                continue
+            try:
+                authenticated = evidence_verifier(item)
+            except Exception:
+                invalid_reasons.append((item, "independent evidence authenticity verification failed"))
+                continue
+            if authenticated is not True:
+                invalid_reasons.append((item, "independent evidence authenticity was not verified"))
                 continue
             if item.source_id in _FORBIDDEN_SOURCE_IDS or _is_supervised_snapshot_ref(item.evidence_ref):
                 invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
