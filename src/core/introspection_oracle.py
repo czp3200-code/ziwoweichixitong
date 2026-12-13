@@ -511,6 +511,22 @@ def evaluate_oracle(
             if age > max_age:
                 invalid_reasons.append((item, "evidence is expired under the supplied max_age policy"))
                 continue
+            # Detach the exact payload that is about to be authenticated.
+            # A frozen dataclass can still be mutated with object.__setattr__;
+            # never compare a post-callback object without checking that the
+            # callback left every signed field unchanged.
+            try:
+                authenticated_snapshot = OracleEvidence(
+                    evidence_id=item.evidence_id,
+                    source_id=item.source_id,
+                    observed_at=item.observed_at,
+                    key=item.key,
+                    value=_thaw_json(item.value),
+                    evidence_ref=item.evidence_ref,
+                )
+            except Exception:
+                invalid_reasons.append((item, "evidence could not be snapshotted before authenticity verification"))
+                continue
             try:
                 authenticated = evidence_verifier(item)
             except Exception:
@@ -519,7 +535,18 @@ def evaluate_oracle(
             if authenticated is not True:
                 invalid_reasons.append((item, "independent evidence authenticity was not verified"))
                 continue
-            valid.append(item)
+            if (
+                item.evidence_id != authenticated_snapshot.evidence_id
+                or item.source_id != authenticated_snapshot.source_id
+                or item.observed_at != authenticated_snapshot.observed_at
+                or item.key != authenticated_snapshot.key
+                or item.evidence_ref != authenticated_snapshot.evidence_ref
+                or not _strict_equal(item.value, authenticated_snapshot.value)
+            ):
+                invalid_reasons.append((authenticated_snapshot, "evidence changed during authenticity verification"))
+                continue
+            # Keep and compare only the detached value that the verifier saw.
+            valid.append(authenticated_snapshot)
 
         if invalid_reasons:
             for item, reason in invalid_reasons:
