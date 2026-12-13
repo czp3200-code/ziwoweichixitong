@@ -372,8 +372,8 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     for item in items:
         by_key.setdefault(item["key"], item)
     for key in sorted({item["key"] for item in items if item["key"] not in EXPECTED_KEY_SET}):
-        unsupported.append(_entry(
-            "unsupported_claim", key, "observation.key", None, key,
+        unknowns.append(_entry(
+            "unknown", key, "observation.key", None, key,
             "Observation key has no I1 field contract",
         ))
 
