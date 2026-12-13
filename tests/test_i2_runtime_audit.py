@@ -12,7 +12,6 @@ class I2RuntimeAuditHelperTests(unittest.TestCase):
         self.assertEqual(_decode_output("text"), "text")
         self.assertEqual(_decode_output(b"\xff"), "\ufffd")
         self.assertEqual(_decode_output(None), "")
-        self.assertEqual(_decode_output(b"\\xff"), "\\ufffd")
 
     def test_manifest_hashes_files_and_uses_relative_posix_paths(self):
         with tempfile.TemporaryDirectory() as temporary:
