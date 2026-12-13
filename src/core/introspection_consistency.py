@@ -69,8 +69,13 @@ def _mapping_snapshot(value: Mapping) -> dict[str, Any] | None:
 
 
 
-def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
-    """Reject non-JSON, non-finite, cyclic, or exception-raising Observation values."""
+def _valid_json_value(
+    value: Any, active: set[int] | None = None, depth: int = 0
+) -> bool:
+    """Reject non-JSON, non-finite, cyclic, over-deep, or hostile Observation values."""
+    # Bound recursion independently of the interpreter's recursion limit.
+    if depth > 128:
+        return False
     if value is None or type(value) in (bool, int, str):
         return True
     if type(value) is float:
@@ -86,7 +91,7 @@ def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
         try:
             snapshot = _mapping_snapshot(value)
             return snapshot is not None and all(
-                _valid_json_value(item, active) for item in snapshot.values()
+                _valid_json_value(item, active, depth + 1) for item in snapshot.values()
             )
         finally:
             active.remove(identity)
@@ -97,7 +102,7 @@ def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
             return False
         active.add(identity)
         try:
-            return all(_valid_json_value(item, active) for item in value)
+            return all(_valid_json_value(item, active, depth + 1) for item in value)
         except Exception:
             return False
         finally:
