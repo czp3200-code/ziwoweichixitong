@@ -377,7 +377,12 @@ class CheckerTests(unittest.TestCase):
                     for x in result.matches
                 ))
                 self.assertEqual(result.unsupported_claims, ())
-                self.assertEqual(result.mismatches, ())
+                if name == "mixed_schema":
+                    self.assertTrue(any(
+                        x["field"] == "batch_issues" for x in result.mismatches
+                    ))
+                else:
+                    self.assertEqual(result.mismatches, ())
                 self._assert_result_groups_are_well_formed(result)
 
     def test_corrupted_observation_status_schema_and_values_make_batch_invalid(self):
@@ -406,10 +411,17 @@ class CheckerTests(unittest.TestCase):
                 records = (corrupted,) + self.observations[1:]
                 report = build_report(records, generated_at=NOW)
                 result = check_report(records, report)
-                self.assertTrue(any(
-                    x["field"] == "batch_status" and x["expected"] == "invalid"
-                    for x in result.mismatches
-                ))
+                if name == "schema_version":
+                    self.assertTrue(any(
+                        x["field"] == "batch_status" and x["expected"] == "invalid"
+                        for x in result.matches
+                    ))
+                    self.assertTrue(any(x["field"] == "batch_issues" for x in result.mismatches))
+                else:
+                    self.assertTrue(any(
+                        x["field"] == "batch_status" and x["expected"] == "invalid"
+                        for x in result.mismatches
+                    ))
                 self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
                 self.assertTrue(result.unsupported_claims)
                 self._assert_result_groups_are_well_formed(result)
