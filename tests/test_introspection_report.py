@@ -97,6 +97,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.facts, ())
         self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
 
+    def test_unbounded_observation_iterable_is_stopped_at_contract_limit(self):
+        first = batch()[0]
+
+        def endless():
+            while True:
+                yield first
+
+        report = build_report(endless(), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("maximum size" in issue for issue in report.batch_issues))
+
     def test_deeply_nested_mapping_value_is_rejected_as_invalid_batch(self):
         records = batch()
         corrupted = records[0]
