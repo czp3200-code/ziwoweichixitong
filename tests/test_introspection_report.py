@@ -98,12 +98,13 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
 
     def test_deeply_nested_mapping_value_is_rejected_as_invalid_batch(self):
-        corrupted = replace(self.observations[0])
+        records = batch()
+        corrupted = records[0]
         deeply_nested = {}
         for _ in range(1200):
             deeply_nested = {"nested": deeply_nested}
         object.__setattr__(corrupted, "value", deeply_nested)
-        report = build_report((corrupted,) + self.observations[1:], generated_at=NOW)
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
         self.assertEqual(report.batch_status, "invalid")
         self.assertEqual(report.facts, ())
         self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
