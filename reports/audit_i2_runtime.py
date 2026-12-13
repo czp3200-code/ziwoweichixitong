@@ -32,9 +32,16 @@ _MUTATION_EVENTS = {
 def _is_junction(path: Path) -> bool:
     checker = getattr(path, "is_junction", None)
     try:
-        return bool(checker()) if checker is not None else False
+        if checker is not None and checker():
+            return True
+        info = path.lstat()
     except OSError:
         return False
+    # Python versions before 3.12 lack Path.is_junction(). On Windows,
+    # conservatively reject reparse points that are not ordinary symlinks.
+    reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    attributes = getattr(info, "st_file_attributes", 0)
+    return bool(attributes & reparse_flag) and not path.is_symlink()
 
 
 def _inside(path: str | os.PathLike[str], root: Path) -> bool:
