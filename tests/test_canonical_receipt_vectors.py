@@ -140,6 +140,10 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
     def test_maximum_allowed_nesting_depth_is_accepted(self):
         value = strict_profile_loads("[" * 256 + "0" + "]" * 256)
         self.assertEqual(len(value), 1)
+    def test_nesting_scanner_ignores_brackets_inside_escaped_strings(self):
+        raw = '{"s":"' + "[" * 300 + '\\\\\\" ] { }"}',
+        parsed = strict_profile_loads(raw)
+        self.assertEqual(len(parsed["s"]), 307)
     def test_invalid_utf8_vector_rejects_before_json_parse(self):
         item = next(
             item for item in self.vectors["negative_vectors"]
