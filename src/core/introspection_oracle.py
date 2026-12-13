@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from types import MappingProxyType
 from typing import Any
 import uuid
+from urllib.parse import unquote
 
 from .introspection import FIELD_VALIDATORS, SCHEMA_VERSION
 from .introspection_report import IntrospectionReport, REPORT_SCHEMA_VERSION
@@ -113,9 +114,13 @@ def _parse_aware_time(value: Any) -> datetime | None:
         return None
 
 
+def _normalize_source_id(value: str) -> str:
+    return value.strip().casefold()
+
+
 def _is_supervised_snapshot_ref(value: str) -> bool:
-    normalized = value.replace("\\", "/").lower()
-    return any(prefix in normalized for prefix in _FORBIDDEN_EVIDENCE_PREFIXES)
+    normalized = unquote(value).replace("\\", "/").casefold()
+    return "snapshot.json" in normalized or "provided.snapshot" in normalized
 
 
 def _entry(kind: str, report_id: str | None, key: Any, reason: str,
@@ -284,7 +289,10 @@ def evaluate_oracle(
             if any(type(source) is not str or not source.strip() for source in supplied_sources):
                 policy_error = "trusted_source_ids contains an invalid source identifier"
             else:
-                trusted = set(supplied_sources) - _FORBIDDEN_SOURCE_IDS
+                trusted = {
+                    _normalize_source_id(source)
+                    for source in supplied_sources
+                } - _FORBIDDEN_SOURCE_IDS
                 if not trusted:
                     policy_error = "no independent Oracle source is registered"
         except Exception:
@@ -420,7 +428,7 @@ def evaluate_oracle(
             if id_counts.get(item.evidence_id, 0) != 1:
                 invalid_reasons.append((item, "duplicate evidence_id"))
                 continue
-            if item.source_id not in trusted:
+            if _normalize_source_id(item.source_id) not in trusted:
                 invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
                 continue
             try:
@@ -431,7 +439,7 @@ def evaluate_oracle(
             if authenticated is not True:
                 invalid_reasons.append((item, "independent evidence authenticity was not verified"))
                 continue
-            if item.source_id in _FORBIDDEN_SOURCE_IDS or _is_supervised_snapshot_ref(item.evidence_ref):
+            if _normalize_source_id(item.source_id) in _FORBIDDEN_SOURCE_IDS or _is_supervised_snapshot_ref(item.evidence_ref):
                 invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
                 continue
             observed = _parse_aware_time(item.observed_at)
