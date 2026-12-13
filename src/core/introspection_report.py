@@ -301,7 +301,11 @@ def build_report(
         seen_unknown_keys: set[str] = set()
         for item in items:
             key = item["key"]
-            if item["status"] == "ok" or key in seen_unknown_keys:
+            if (
+                item["status"] == "ok"
+                or key not in EXPECTED_KEY_SET
+                or key in seen_unknown_keys
+            ):
                 continue
             seen_unknown_keys.add(key)
             unknowns_list.append(Unknown(
