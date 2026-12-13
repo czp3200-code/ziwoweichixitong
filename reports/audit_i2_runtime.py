@@ -146,6 +146,12 @@ def _snapshot_observations(observations, thaw):
     return snapshot
 
 
+def _decode_output(value: str | bytes | None) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return value or ""
+
+
 def _write_json(path: Path, value: Any) -> None:
     path.write_text(
         json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
@@ -206,7 +212,7 @@ def run() -> int:
                              if line.startswith(("OK", "FAILED"))],
         }
     except subprocess.TimeoutExpired as exc:
-        test_log = (exc.stdout or "") + (exc.stderr or "")
+        test_log = _decode_output(exc.stdout) + _decode_output(exc.stderr)
         evidence["tests"] = {
             "command": "python -m unittest discover -s tests -v",
             "timeout_seconds": 900, "timed_out": True,
