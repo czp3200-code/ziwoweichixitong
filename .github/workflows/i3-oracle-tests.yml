@@ -25,9 +25,30 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out pinned upstream Python JCS reference
+        uses: actions/checkout@v4
+        with:
+          repository: cyberphone/json-canonicalization
+          ref: 32a48195b9b20fe67b1795e39e4509f14d860b45
+          path: .ci/jcs-reference
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install pinned independent Node JCS implementation
+        run: npm install --prefix .ci/jcs-node --no-save --package-lock=false --ignore-scripts canonicalize@5.1.0
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
+      - name: Verify vectors with upstream Python JCS
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.ci/jcs-reference/python3/src
+        run: python scripts/verify_jcs_vectors_python.py
+      - name: Verify vectors with Node canonicalize
+        run: node scripts/verify_jcs_vectors_node.js
