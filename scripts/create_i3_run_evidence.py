@@ -20,6 +20,7 @@ from typing import Any
 SCHEMA_VERSION = "1.0"
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+COMMIT_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 
 
 class BindingStatus(str, Enum):
@@ -64,7 +65,7 @@ def _identity_from_env() -> dict[str, Any]:
         if not values[key].isdigit() or int(values[key]) < 1:
             raise ValueError(f"invalid {key}")
         values[key] = int(values[key])
-    if not HEX_RE.fullmatch(values["head_sha"]) or not HEX_RE.fullmatch(values["workflow_sha"]):
+    if not COMMIT_RE.fullmatch(values["head_sha"]) or not COMMIT_RE.fullmatch(values["workflow_sha"]):
         raise ValueError("commit SHA fields must be full lowercase hexadecimal SHA-1/SHA-256 values")
     return values
 
