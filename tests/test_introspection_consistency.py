@@ -196,6 +196,19 @@ class CheckerTests(unittest.TestCase):
                             for x in result.unknowns))
         self.assertFalse(any(x["key"] == KEYS[0] for x in result.unsupported_claims))
 
+    def test_report_id_must_be_uuid_v4_not_merely_a_valid_uuid(self):
+        non_v4 = str(uuid.uuid5(uuid.NAMESPACE_DNS, "report-id-not-v4"))
+        result = check_report(
+            self.observations,
+            replace(self.report, report_id=non_v4),
+        )
+        self.assertTrue(any(
+            item["field"] == "report_id.format"
+            and item["expected"] == "UUIDv4"
+            for item in result.mismatches
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_invalid_report_id_and_generated_at_formats_are_detected(self):
         result = check_report(self.observations,
                               replace(self.report, report_id="not-a-uuid",
