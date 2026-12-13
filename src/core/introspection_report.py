@@ -147,7 +147,7 @@ def _json_snapshot(
         try:
             result = []
             for child in value:
-                valid, copied = _json_snapshot(child, active)
+                valid, copied = _json_snapshot(child, active, depth + 1)
                 if not valid:
                     return False, None
                 result.append(copied)
