@@ -507,10 +507,15 @@ class CheckerTests(unittest.TestCase):
                     for x in result.matches
                 ))
                 if name == "unknown_key":
-                    self.assertTrue(any(
-                        item["field"] == "observation.key"
-                        for item in result.unknowns
-                    ))
+                    source_key_unknowns = [
+                        item for item in result.unknowns
+                        if item["field"] == "observation.key"
+                    ]
+                    self.assertEqual(len(source_key_unknowns), 1)
+                    self.assertEqual(
+                        source_key_unknowns[0]["evidence_ref"],
+                        self.observations[-1].evidence_ref,
+                    )
                     self.assertEqual(result.unsupported_claims, ())
                 else:
                     self.assertEqual(result.unsupported_claims, ())
