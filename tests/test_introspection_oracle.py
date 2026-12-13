@@ -1,23 +1,42 @@
 """I3-T01 .. I3-T18: independent Oracle provenance, comparison, and isolation."""
 import unittest
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from src.core import introspection, loop
+from src.core.introspection import SCHEMA_VERSION
 from src.core.introspection_oracle import OracleEvidence, evaluate_oracle
+from src.core.introspection_report import (
+    Fact, IntrospectionReport, REPORT_SCHEMA_VERSION, Unknown,
+)
 
 
 NOW = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
 STAMP = "2026-12-13T11:59:00+00:00"
 
 
-def report(value=True, *, key="system.alive", batch_status="complete"):
-    return SimpleNamespace(
-        report_id="report-i3-test",
-        batch_status=batch_status,
-        facts=(SimpleNamespace(key=key, value=value),),
+def report(value=True, *, key="system.alive", batch_status="complete", facts=None):
+    if facts is None:
+        facts = (
+            Fact(
+                key=key, value=value, cycle=1, schema_version=SCHEMA_VERSION,
+                observed_at=STAMP, evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00",
+            ),
+        )
+    return IntrospectionReport(
+        report_schema_version=REPORT_SCHEMA_VERSION,
+        report_id="00000000-0000-4000-8000-000000000003",
+        generated_at=STAMP,
+        source_cycle=1,
+        source_observed_at=STAMP,
+        source_evidence=("state/snapshot.json@2026-12-13T11:59:00+00:00",),
+        facts=tuple(facts),
         unknowns=(),
+        inferences=(),
+        model_status="not_requested",
+        batch_status=batch_status,
+        batch_issues=(),
     )
 
 
@@ -139,9 +158,12 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(len(result.mismatches), 1)
 
     def test_i3_t12_array_order_is_significant(self):
-        fact = SimpleNamespace(key="boundary.present", value=["disk", "memory"])
-        target = SimpleNamespace(report_id="report-i3-test",
-                                 batch_status="complete", facts=(fact,))
+        fact = Fact(
+            key="boundary.present", value=["disk", "memory"], cycle=1,
+            schema_version=SCHEMA_VERSION, observed_at=STAMP,
+            evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00",
+        )
+        target = report(facts=(fact,))
         record = evidence(
             ["memory", "disk"], key="boundary.present",
             evidence_ref="sensor://inventory/reading/1",
@@ -189,10 +211,14 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(len(result.matches), 1)
 
     def test_i3_t17_report_unknowns_remain_unknown(self):
-        target = report()
-        target.unknowns = (
-            SimpleNamespace(key="metabolism.mem_available_mb", status="stale",
-                            reason="source snapshot expired", evidence_ref="state/snapshot.json"),
+        target = replace(
+            report(),
+            unknowns=(
+                Unknown(
+                    key="metabolism.mem_available_mb", status="stale",
+                    reason="source snapshot expired", evidence_ref="state/snapshot.json",
+                ),
+            ),
         )
         result = self.evaluate(target=target)
         self.assertEqual(len(result.matches), 1)
