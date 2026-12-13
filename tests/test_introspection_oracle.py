@@ -1,0 +1,201 @@
+"""I3-T01 .. I3-T15: independent Oracle provenance, comparison, and isolation."""
+import unittest
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from src.core.introspection_oracle import OracleEvidence, evaluate_oracle
+
+
+NOW = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+STAMP = "2026-12-13T11:59:00+00:00"
+
+
+def report(value=True, *, key="system.alive", batch_status="complete"):
+    return SimpleNamespace(
+        report_id="report-i3-test",
+        batch_status=batch_status,
+        facts=(SimpleNamespace(key=key, value=value),),
+    )
+
+
+def evidence(value=True, *, key="system.alive", evidence_id="e-1",
+             source_id="independent.sensor", observed_at=STAMP,
+             evidence_ref="sensor://device-a/reading/1"):
+    return OracleEvidence(
+        evidence_id=evidence_id,
+        source_id=source_id,
+        observed_at=observed_at,
+        key=key,
+        value=value,
+        evidence_ref=evidence_ref,
+    )
+
+
+class ExplodingIterable:
+    def __iter__(self):
+        raise RuntimeError("evidence source unavailable")
+
+
+class OracleTests(unittest.TestCase):
+    def evaluate(self, target=None, records=None, **kwargs):
+        policy = {
+            "trusted_source_ids": {"independent.sensor"},
+            "now": NOW,
+            "max_age": timedelta(minutes=5),
+        }
+        policy.update(kwargs)
+        return evaluate_oracle(
+            target or report(),
+            [evidence()] if records is None else records,
+            **policy,
+        )
+
+    def test_i3_t01_independent_matching_evidence_matches(self):
+        result = self.evaluate()
+        self.assertEqual(len(result.matches), 1)
+        self.assertEqual(result.matches[0]["kind"], "match")
+        self.assertEqual(result.matches[0]["report_id"], "report-i3-test")
+        self.assertFalse(result.mismatches)
+        self.assertFalse(result.unknowns)
+
+    def test_i3_t02_independent_conflicting_evidence_mismatches(self):
+        result = self.evaluate(records=[evidence(False)])
+        self.assertEqual(len(result.mismatches), 1)
+        self.assertEqual(result.mismatches[0]["kind"], "mismatch")
+        self.assertFalse(result.matches)
+
+    def test_i3_t03_snapshot_sources_never_become_independent(self):
+        records = [
+            evidence(source_id="loop.snapshot"),
+        ]
+        result = self.evaluate(records=records,
+                               trusted_source_ids={"loop.snapshot"})
+        self.assertFalse(result.matches)
+        self.assertTrue(any("trusted independent-source" in item["reason"]
+                            for item in result.unknowns))
+
+        copied = evidence(evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00")
+        result = self.evaluate(records=[copied])
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t04_unregistered_source_is_unknown(self):
+        result = self.evaluate(records=[evidence(source_id="unregistered.sensor")])
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t05_missing_or_empty_source_registry_fails_closed(self):
+        for registry in (None, set()):
+            with self.subTest(registry=registry):
+                result = self.evaluate(trusted_source_ids=registry)
+                self.assertFalse(result.matches)
+                self.assertTrue(result.unknowns)
+
+    def test_i3_t06_expired_evidence_is_unknown(self):
+        old = (NOW - timedelta(minutes=6)).isoformat()
+        result = self.evaluate(records=[evidence(observed_at=old)])
+        self.assertFalse(result.matches)
+        self.assertTrue(any("expired" in item["reason"] for item in result.unknowns))
+
+    def test_i3_t07_future_evidence_is_unknown(self):
+        future = (NOW + timedelta(seconds=1)).isoformat()
+        result = self.evaluate(records=[evidence(observed_at=future)])
+        self.assertFalse(result.matches)
+        self.assertTrue(any("future" in item["reason"] for item in result.unknowns))
+
+    def test_i3_t08_naive_evidence_timestamp_is_rejected(self):
+        with self.assertRaises(ValueError):
+            evidence(observed_at="2026-12-13T11:59:00")
+
+    def test_i3_t09_duplicate_evidence_ids_are_unknown(self):
+        records = [
+            evidence(evidence_id="duplicate"),
+            evidence(False, evidence_id="duplicate"),
+        ]
+        result = self.evaluate(records=records)
+        self.assertFalse(result.matches)
+        self.assertFalse(result.mismatches)
+        self.assertEqual(len(result.unknowns), 2)
+        self.assertTrue(all("duplicate evidence_id" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t10_conflicting_independent_sources_are_unknown(self):
+        records = [
+            evidence(True, evidence_id="e-1", source_id="independent.sensor"),
+            evidence(False, evidence_id="e-2", source_id="independent.sensor"),
+        ]
+        result = self.evaluate(records=records)
+        self.assertFalse(result.matches)
+        self.assertFalse(result.mismatches)
+        self.assertEqual(len(result.unknowns), 2)
+        self.assertTrue(all("conflicts" in item["reason"] for item in result.unknowns))
+
+    def test_i3_t11_bool_and_int_are_not_equal(self):
+        result = self.evaluate(target=report(1), records=[evidence(True)])
+        self.assertFalse(result.matches)
+        self.assertEqual(len(result.mismatches), 1)
+
+    def test_i3_t12_array_order_is_significant(self):
+        fact = SimpleNamespace(key="boundary.present", value=["disk", "memory"])
+        target = SimpleNamespace(report_id="report-i3-test",
+                                 batch_status="complete", facts=(fact,))
+        record = evidence(
+            ["memory", "disk"], key="boundary.present",
+            evidence_ref="sensor://inventory/reading/1",
+        )
+        result = self.evaluate(target=target, records=[record])
+        self.assertFalse(result.matches)
+        self.assertEqual(len(result.mismatches), 1)
+
+    def test_i3_t13_incomplete_report_never_matches(self):
+        result = self.evaluate(target=report(batch_status="incomplete"))
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t14_unsupported_report_claim_is_separated(self):
+        target = report(key="invented.fact")
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertEqual(len(result.unsupported_claims), 1)
+        self.assertEqual(result.unsupported_claims[0]["kind"], "unsupported_claim")
+
+    def test_i3_t15_missing_policy_or_unavailable_evidence_fails_closed(self):
+        result = evaluate_oracle(report(), [evidence()])
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+        result = evaluate_oracle(
+            report(), ExplodingIterable(),
+            trusted_source_ids={"independent.sensor"},
+            now=NOW, max_age=timedelta(minutes=5),
+        )
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t16_oracle_does_not_read_files_collect_observations_or_run_cycle(self):
+        from src.core import introspection, loop
+        with (
+            patch("builtins.open", side_effect=AssertionError("file access forbidden")),
+            patch("io.open", side_effect=AssertionError("file access forbidden")),
+            patch("os.open", side_effect=AssertionError("file access forbidden")),
+            patch.object(introspection, "collect_observations",
+                         side_effect=AssertionError("I1 recollection forbidden")),
+            patch.object(loop, "cycle",
+                         side_effect=AssertionError("supervisor cycle forbidden")),
+        ):
+            result = self.evaluate()
+        self.assertEqual(len(result.matches), 1)
+
+    def test_i3_t17_evidence_value_is_detached_and_immutable(self):
+        source = ["disk", "memory"]
+        item = evidence(source, key="boundary.present",
+                        evidence_ref="sensor://inventory/reading/2")
+        source.append("mutated")
+        self.assertEqual(item.value, ("disk", "memory"))
+        with self.assertRaises(AttributeError):
+            item.value.append("forbidden")
+
+
+if __name__ == "__main__":
+    unittest.main()
