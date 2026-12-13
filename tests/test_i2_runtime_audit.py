@@ -10,7 +10,7 @@ from reports.audit_i2_runtime import _decode_output, diff_manifests, manifest
 class I2RuntimeAuditHelperTests(unittest.TestCase):
     def test_timeout_output_accepts_text_bytes_and_missing_streams(self):
         self.assertEqual(_decode_output("text"), "text")
-        self.assertEqual(_decode_output(b"bytes"), "bytes")
+        self.assertEqual(_decode_output(b"\xff"), "\ufffd")
         self.assertEqual(_decode_output(None), "")
         self.assertEqual(_decode_output(b"\\xff"), "\\ufffd")
 
