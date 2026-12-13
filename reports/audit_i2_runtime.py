@@ -35,8 +35,10 @@ def _is_junction(path: Path) -> bool:
         if checker is not None and checker():
             return True
         info = path.lstat()
-    except OSError:
-        return False
+    except OSError as exc:
+        raise RuntimeError(
+            f"Cannot determine whether path is a junction: {path}"
+        ) from exc
     # Python versions before 3.12 lack Path.is_junction(). On Windows,
     # conservatively reject reparse points that are not ordinary symlinks.
     reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
@@ -84,7 +86,14 @@ def _entry(path: Path) -> dict[str, Any]:
 def manifest(root: Path) -> dict[str, dict[str, Any]]:
     """Hash regular files without following symlinks or directory junctions."""
     result: dict[str, dict[str, Any]] = {}
-    for current, directories, filenames in os.walk(root, topdown=True, followlinks=False):
+    def raise_walk_error(error: OSError) -> None:
+        raise RuntimeError(
+            f"Cannot completely inventory state directory: {error}"
+        ) from error
+
+    for current, directories, filenames in os.walk(
+        root, topdown=True, followlinks=False, onerror=raise_walk_error
+    ):
         current_path = Path(current)
         kept_directories = []
         for name in sorted(directories):
