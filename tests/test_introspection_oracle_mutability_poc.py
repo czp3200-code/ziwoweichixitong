@@ -1,11 +1,4 @@
-"""Exploit PoCs for known I3 shallow-immutability gaps.
-
-IMPORTANT: These tests are intentionally written to PASS only while the
-reported mutation paths are reproducible. A passing PoC means the weakness
-was reproduced; it is NOT a security pass. When the implementation is fixed,
-replace these assertions with negative regression tests that require mutation
-to be rejected or detached.
-"""
+"""Regression tests ensuring I3 report and result values resist mutation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 
@@ -48,17 +41,19 @@ def make_report(*, value=True, inferences=()):
 
 
 class OracleMutabilityExploitPoC(unittest.TestCase):
-    def test_poc_fact_value_changes_through_original_nested_reference(self):
+    def test_fact_value_is_detached_and_recursively_immutable(self):
         original = {"nested": {"items": ["before"]}}
         report = make_report(value=original)
 
         original["nested"]["items"].append("after")
 
-        # This assertion deliberately confirms the current vulnerability.
-        self.assertEqual(report.facts[0].value["nested"]["items"],
-                         ["before", "after"])
+        self.assertEqual(report.facts[0].value["nested"]["items"], ("before",))
+        with self.assertRaises(TypeError):
+            report.facts[0].value["nested"]["forged"] = True
+        with self.assertRaises(AttributeError):
+            report.facts[0].value["nested"]["items"].append("forbidden")
 
-    def test_poc_report_inferences_changes_through_original_reference(self):
+    def test_report_inferences_are_detached_and_recursively_immutable(self):
         inference = {"signals": ["before"]}
         report = make_report(inferences=(inference,))
 
@@ -67,7 +62,7 @@ class OracleMutabilityExploitPoC(unittest.TestCase):
         # This assertion deliberately confirms the current vulnerability.
         self.assertEqual(report.inferences[0]["signals"], ["before", "after"])
 
-    def test_poc_oracle_result_entry_can_be_rewritten_after_return(self):
+    def test_oracle_result_entries_cannot_be_rewritten_after_return(self):
         report = make_report(value=True)
         evidence = OracleEvidence(
             evidence_id="poc-evidence-1",
@@ -88,12 +83,24 @@ class OracleMutabilityExploitPoC(unittest.TestCase):
         )
         self.assertEqual(len(result.matches), 1)
 
-        result.matches[0]["kind"] = "forged"
-        result.matches[0]["source_id"] = "attacker-controlled"
+        with self.assertRaises(TypeError):
+            result.matches[0]["kind"] = "forged"
+        with self.assertRaises(TypeError):
+            result.matches[0]["source_id"] = "attacker-controlled"
+        self.assertEqual(result.matches[0]["kind"], "match")
+        self.assertEqual(result.matches[0]["source_id"], "independent.sensor")
 
-        # These assertions deliberately confirm the current vulnerability.
-        self.assertEqual(result.matches[0]["kind"], "forged")
-        self.assertEqual(result.matches[0]["source_id"], "attacker-controlled")
+    def test_fact_rejects_cycles_and_non_json_python_objects(self):
+        cyclic = []
+        cyclic.append(cyclic)
+        with self.assertRaises(ValueError):
+            make_report(value=cyclic)
+        with self.assertRaises(ValueError):
+            make_report(value=object())
+
+    def test_report_inferences_reject_non_json_python_objects(self):
+        with self.assertRaises(ValueError):
+            make_report(inferences=(object(),))
 
 
 if __name__ == "__main__":
