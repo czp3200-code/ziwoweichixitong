@@ -1,0 +1,193 @@
+"""Targeted I2 report-builder contract and side-effect tests."""
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import uuid
+
+from src.core import introspection
+from src.core.introspection import FIELD_MAP, Observation
+from src.core.introspection_report import build_report
+
+NOW = datetime(2026, 12, 13, 0, 0, tzinfo=timezone.utc)
+KEYS = [key for key, _ in FIELD_MAP]
+VALUES = {
+    "system.alive": True, "system.beats": 9,
+    "boundary.present": ["disk"], "boundary.missing": [],
+    "metabolism.disk_free_gb": 12.5, "metabolism.mem_available_mb": None,
+    "metabolism.hungry": False, "drives.survival.level": 0.8,
+    "drives.curiosity.level": 0.7, "drives.connection.level": 0.6,
+    "needs": [], "pacemaker.interval_seconds": 1800,
+    "pacemaker.load": "normal", "pacemaker.action": "cycle",
+    "dependencies.solo": True, "identity.anchors_ok": True,
+}
+
+
+def batch(statuses=None):
+    statuses = statuses or {}
+    records = []
+    for i, key in enumerate(KEYS):
+        status, error = statuses.get(key, ("ok", None))
+        value = VALUES[key] if status in {"ok", "stale"} else None
+        records.append(Observation(
+            schema_version="1.0",
+            observation_id=str(uuid.UUID(int=i + 1, version=4)),
+            observed_at="2026-12-13T00:00:00+00:00",
+            cycle=9,
+            source="loop.snapshot",
+            key=key,
+            value=value,
+            status=status,
+            error=error,
+            evidence_ref="snapshot@2026-12-13T00:00:00Z",
+        ))
+    return tuple(records)
+
+
+class ReportTests(unittest.TestCase):
+    def test_complete_batch_moves_only_ok_to_facts_and_preserves_values(self):
+        records = batch({KEYS[0]: ("stale", "old snapshot")})
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "complete")
+        self.assertEqual(len(report.facts), 15)
+        self.assertEqual(report.unknowns[0].status, "stale")
+        self.assertEqual(report.unknowns[0].reason, "old snapshot")
+        self.assertEqual(report.inferences, ())
+        self.assertEqual(report.model_status, "not_requested")
+        fact = next(item for item in report.facts if item.key == "system.beats")
+        self.assertEqual(fact.value, 9)
+        self.assertEqual(fact.cycle, 9)
+        self.assertEqual(fact.evidence_ref, records[1].evidence_ref)
+
+    def test_all_non_ok_states_remain_unknown(self):
+        statuses = {
+            KEYS[0]: ("missing", "field absent"),
+            KEYS[1]: ("error", "read failed"),
+            KEYS[2]: ("unsupported", "wrong type"),
+            KEYS[3]: ("stale", "snapshot expired"),
+        }
+        report = build_report(batch(statuses), generated_at=NOW)
+        self.assertEqual(len(report.facts), 12)
+        self.assertEqual(
+            {item.status for item in report.unknowns},
+            {"missing", "error", "unsupported", "stale"},
+        )
+
+    def test_incomplete_batch_adds_missing_unknowns_but_keeps_valid_facts(self):
+        report = build_report(batch()[:-1], generated_at=NOW)
+        self.assertEqual(report.batch_status, "incomplete")
+        self.assertEqual(len(report.facts), 15)
+        missing = [
+            item for item in report.unknowns
+            if item.reason == "observation absent from batch"
+        ]
+        self.assertEqual([item.key for item in missing], [KEYS[-1]])
+
+    def test_empty_batch_invalid_and_has_no_facts(self):
+        report = build_report((), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(report.batch_issues)
+
+    def test_duplicate_key_invalid_and_suppresses_all_facts(self):
+        records = batch()
+        report = build_report(records[:-1] + (records[0],), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
+
+    def test_unknown_key_invalid_and_suppresses_all_facts(self):
+        records = list(batch())
+        object.__setattr__(records[0], "key", "invented.fact")
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("unknown keys" in issue for issue in report.batch_issues))
+
+    def test_mixed_cycle_schema_and_observed_at_are_invalid(self):
+        records = list(batch())
+        object.__setattr__(records[0], "schema_version", "2.0")
+        object.__setattr__(records[1], "cycle", 10)
+        object.__setattr__(records[2], "observed_at", "2026-12-13T00:00:01+00:00")
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertEqual(
+            len([item for item in report.batch_issues if item.startswith("mixed ")]),
+            3,
+        )
+
+    def test_cycle_none_is_valid_if_uniform(self):
+        records = tuple(
+            Observation(
+                item.schema_version, item.observation_id, item.observed_at, None,
+                item.source, item.key, item.value, item.status, item.error,
+                item.evidence_ref,
+            )
+            for item in batch()
+        )
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "complete")
+        self.assertIsNone(report.source_cycle)
+
+    def test_fact_order_is_canonical_not_input_order(self):
+        report = build_report(tuple(reversed(batch())), generated_at=NOW)
+        self.assertEqual([item.key for item in report.facts], KEYS)
+
+    def test_generated_at_normalizes_offset_to_utc_and_report_id_is_unique(self):
+        local = datetime(
+            2026, 12, 13, 8, 0, tzinfo=timezone(timedelta(hours=8))
+        )
+        first = build_report(batch(), generated_at=local)
+        second = build_report(batch(), generated_at=local)
+        self.assertEqual(first.generated_at, "2026-12-13T00:00:00+00:00")
+        self.assertNotEqual(first.report_id, second.report_id)
+
+    def test_naive_generated_at_is_interpreted_as_utc(self):
+        report = build_report(
+            batch(), generated_at=datetime(2026, 12, 13, 0, 0)
+        )
+        self.assertEqual(report.generated_at, "2026-12-13T00:00:00+00:00")
+
+    def test_input_observations_are_not_mutated_and_no_file_or_i1_reads_occur(self):
+        records = batch()
+        before = tuple(
+            (item.key, item.value, item.status, item.error, item.evidence_ref)
+            for item in records
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            before_files = sorted(
+                path.relative_to(root).as_posix() for path in root.rglob("*")
+            )
+            with (
+                patch("builtins.open", side_effect=AssertionError("file open forbidden")),
+                patch.object(
+                    introspection, "collect_observations",
+                    side_effect=AssertionError("I1 recollection forbidden"),
+                ),
+                patch.object(
+                    introspection, "load_json",
+                    side_effect=AssertionError("snapshot read forbidden"),
+                ),
+            ):
+                report = build_report(records, generated_at=NOW)
+            after_files = sorted(
+                path.relative_to(root).as_posix() for path in root.rglob("*")
+            )
+        after = tuple(
+            (item.key, item.value, item.status, item.error, item.evidence_ref)
+            for item in records
+        )
+        self.assertEqual(before, after)
+        self.assertEqual(before_files, after_files)
+        self.assertEqual(len(report.facts), 16)
+
+    def test_invalid_generated_at_type_is_rejected(self):
+        with self.assertRaises(TypeError):
+            build_report(batch(), generated_at="2026-12-13T00:00:00Z")
+
+
+if __name__ == "__main__":
+    unittest.main()
