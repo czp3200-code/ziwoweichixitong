@@ -1,0 +1,103 @@
+"""Unit tests for the portable I2 runtime state-audit helpers."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from reports.audit_i2_runtime import diff_manifests, manifest
+
+
+class I2RuntimeAuditHelperTests(unittest.TestCase):
+    def test_manifest_hashes_files_and_uses_relative_posix_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            nested = root / "nested"
+            nested.mkdir()
+            (root / "root.txt").write_text("root", encoding="utf-8")
+            (nested / "child.txt").write_text("child", encoding="utf-8")
+
+            result = manifest(root)
+
+            self.assertEqual(list(result), ["nested/child.txt", "root.txt"])
+            self.assertEqual(result["root.txt"]["kind"], "file")
+            self.assertEqual(len(result["root.txt"]["sha256"]), 64)
+
+    def test_diff_reports_add_remove_content_mtime_and_mode_changes(self):
+        before = {
+            "kept.txt": {
+                "kind": "file", "size": 1, "sha256": "a",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+            "content.txt": {
+                "kind": "file", "size": 1, "sha256": "b",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+            "time.txt": {
+                "kind": "file", "size": 1, "sha256": "c",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+            "mode.txt": {
+                "kind": "file", "size": 1, "sha256": "d",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+            "kind.txt": {
+                "kind": "file", "size": 1, "sha256": "e",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+        }
+        after = {
+            "kept.txt": dict(before["kept.txt"]),
+            "content.txt": {
+                "kind": "file", "size": 2, "sha256": "changed",
+                "mtime_ns": 11, "mode": 0o600,
+            },
+            "time.txt": {
+                "kind": "file", "size": 1, "sha256": "c",
+                "mtime_ns": 11, "mode": 0o600,
+            },
+            "mode.txt": {
+                "kind": "file", "size": 1, "sha256": "d",
+                "mtime_ns": 10, "mode": 0o644,
+            },
+            "kind.txt": {
+                "kind": "symlink", "size": 1, "sha256": "e",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+            "added.txt": {
+                "kind": "file", "size": 1, "sha256": "f",
+                "mtime_ns": 10, "mode": 0o600,
+            },
+        }
+
+        result = diff_manifests(before, after)
+
+        self.assertEqual(result["added"], ["added.txt"])
+        self.assertEqual(result["removed"], [])
+        self.assertEqual(result["hash_changed"], ["content.txt"])
+        self.assertEqual(result["mtime_only_changed"], ["time.txt"])
+        self.assertEqual(result["mode_changed"], ["mode.txt"])
+        self.assertEqual(result["kind_changed"], ["kind.txt"])
+
+    def test_manifest_does_not_follow_file_symlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "root"
+            outside = Path(temporary) / "outside.txt"
+            root.mkdir()
+            outside.write_text("outside", encoding="utf-8")
+            link = root / "link.txt"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlink creation is not available on this host")
+
+            result = manifest(root)
+
+            self.assertEqual(result["link.txt"]["kind"], "symlink")
+            self.assertNotEqual(
+                result["link.txt"]["sha256"],
+                manifest(Path(temporary))["outside.txt"]["sha256"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
