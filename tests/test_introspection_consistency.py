@@ -627,7 +627,7 @@ class CheckerTests(unittest.TestCase):
         stale = replace(self.observations[0], status="stale", error="stale evidence")
         stale_observations = (stale,) + self.observations[1:]
         stale_report = build_report(stale_observations, generated_at=NOW)
-        oversized_unknowns = list(stale_report.unknowns) + [stale_report.unknowns[0]] * (len(KEYS) + 3)
+        oversized_unknowns = list(stale_report.unknowns) + [stale_report.unknowns[0]] * (2 * len(KEYS) + 3)
         unknowns_report = replace(stale_report, unknowns=tuple(oversized_unknowns))
         unknowns_result = check_report(stale_observations, unknowns_report)
         self.assertTrue(any(
