@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T29: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T32: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -62,6 +62,7 @@ class OracleTests(unittest.TestCase):
     def evaluate(self, target=None, records=None, **kwargs):
         policy = {
             "trusted_source_ids": {"independent.sensor"},
+            "evidence_verifier": lambda item: item.source_id == "independent.sensor",
             "now": NOW,
             "max_age": timedelta(minutes=5),
         }
@@ -329,7 +330,31 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertEqual(len(result.mismatches), 1)
 
-    def test_i3_t29_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t29_missing_authenticity_verifier_fails_closed(self):
+        result = evaluate_oracle(
+            report(), [evidence()],
+            trusted_source_ids={"independent.sensor"},
+            now=NOW, max_age=timedelta(minutes=5),
+        )
+        self.assertFalse(result.matches)
+        self.assertTrue(any("authenticity verifier is unavailable" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t30_rejected_authenticity_verification_is_unknown(self):
+        result = self.evaluate(evidence_verifier=lambda item: False)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("authenticity was not verified" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t31_authenticity_verifier_exception_is_unknown(self):
+        def broken_verifier(item):
+            raise RuntimeError("verifier unavailable")
+        result = self.evaluate(evidence_verifier=broken_verifier)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("authenticity verification failed" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t32_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
