@@ -66,7 +66,10 @@ def _identity_from_env(*, require_workflow_id: bool = True) -> dict[str, Any]:
         missing.append("I3_WORKFLOW_ID")
     if missing:
         raise ValueError("missing GitHub identity environment: " + ", ".join(missing))
-    for key in ("run_id", "run_attempt", "run_number", "workflow_id"):
+    numeric_fields = ("run_id", "run_attempt", "run_number") + (
+        ("workflow_id",) if "workflow_id" in values else ()
+    )
+    for key in numeric_fields:
         if not values[key].isdigit() or int(values[key]) < 1:
             raise ValueError(f"invalid {key}")
         values[key] = int(values[key])
