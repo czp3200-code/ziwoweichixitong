@@ -467,6 +467,19 @@ class CheckerTests(unittest.TestCase):
                 self.assertEqual(result.mismatches, ())
                 self._assert_result_groups_are_well_formed(result)
 
+    def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
+        corrupted = replace(self.observations[0])
+        deeply_nested = True
+        for _ in range(129):
+            deeply_nested = [deeply_nested]
+        object.__setattr__(corrupted, "value", deeply_nested)
+        result = check_report((corrupted,) + self.observations[1:], self.report)
+        self.assertTrue(any(
+            item["field"] == "observation.input" and "JSON value" in item["reason"]
+            for item in result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_deeply_nested_mapping_value_is_classified_without_recursion_escape(self):
         corrupted = replace(self.observations[0])
         deeply_nested = {}
