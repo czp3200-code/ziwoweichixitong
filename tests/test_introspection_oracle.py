@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T38: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T40: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -446,7 +446,21 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.mismatches)
         self.assertEqual(len(result.unknowns), 16)
 
-    def test_i3_t38_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t38_malformed_fact_container_fails_closed(self):
+        target = replace(report(), facts=[])
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("Fact tuple contract" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t39_malformed_unknown_container_fails_closed(self):
+        target = replace(report(), unknowns=({},))
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("Unknown tuple contract" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t40_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
