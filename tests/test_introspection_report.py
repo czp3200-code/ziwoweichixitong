@@ -296,6 +296,17 @@ class ReportTests(unittest.TestCase):
             build_report(batch(), generated_at="2026-12-13T00:00:00Z")
 
 
+    def test_error_and_evidence_ref_type_corruption_invalidates_batch(self):
+        for field, value in (("error", 123), ("evidence_ref", [])):
+            with self.subTest(field=field):
+                records = batch()
+                corrupted = records[0]
+                object.__setattr__(corrupted, field, value)
+                report = build_report((corrupted,) + records[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("Observation " in issue for issue in report.batch_issues))
+
     def test_corrupted_observation_contract_is_invalid_and_suppresses_all_facts(self):
         corruptions = []
         for field, value in (
