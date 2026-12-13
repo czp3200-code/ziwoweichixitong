@@ -87,6 +87,14 @@ def _materialize_observations(observations: Iterable[Observation]):
     return tuple(items), ()
 
 
+def _is_mapping(value: Any) -> bool:
+    """Check Mapping membership without trusting hostile __class__ accessors."""
+    try:
+        return isinstance(value, Mapping)
+    except Exception:
+        return False
+
+
 def _json_snapshot(
     value: Any, active: set[int] | None = None, depth: int = 0
 ):
@@ -99,7 +107,7 @@ def _json_snapshot(
         return (math.isfinite(value), value if math.isfinite(value) else None)
     if active is None:
         active = set()
-    if isinstance(value, Mapping):
+    if _is_mapping(value):
         identity = id(value)
         if identity in active:
             return False, None
