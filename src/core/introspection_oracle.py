@@ -135,7 +135,7 @@ def _is_supervised_snapshot_ref(value: str) -> bool:
 
 def _entry(kind: str, report_id: str | None, key: Any, reason: str,
            evidence: Any = None) -> dict[str, Any]:
-    return {
+    return MappingProxyType({
         "kind": kind,
         "report_id": report_id,
         "key": key,
@@ -143,7 +143,7 @@ def _entry(kind: str, report_id: str | None, key: Any, reason: str,
         "source_id": _get(evidence, "source_id"),
         "evidence_ref": _get(evidence, "evidence_ref"),
         "reason": reason,
-    }
+    })
 
 
 @dataclass(frozen=True)
@@ -280,7 +280,7 @@ def evaluate_oracle(
             reason = str(reason)
         except Exception:
             reason = "report unknown reason unavailable"
-        unknowns.append({
+        unknowns.append(MappingProxyType({
             "kind": "unknown",
             "report_id": report_id,
             "key": key,
@@ -288,7 +288,7 @@ def evaluate_oracle(
             "source_id": None,
             "evidence_ref": _get(item, "evidence_ref"),
             "reason": reason,
-        })
+        }))
 
     if not facts and not unknowns:
         unknowns.append(_entry("unknown", report_id, None, "report contains no facts"))
