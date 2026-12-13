@@ -498,8 +498,9 @@ class CheckerTests(unittest.TestCase):
                 if name == "unknown_key":
                     self.assertTrue(any(
                         item["field"] == "observation.key"
-                        for item in result.unsupported_claims
+                        for item in result.unknowns
                     ))
+                    self.assertEqual(result.unsupported_claims, ())
                 else:
                     self.assertEqual(result.unsupported_claims, ())
                 self.assertEqual(result.mismatches, ())
@@ -517,11 +518,9 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(stale_unknown_result.mismatches, ())
         self.assertTrue(any(
             item["key"] == "invented.stale" and item["field"] == "observation.key"
-            for item in stale_unknown_result.unsupported_claims
+            for item in stale_unknown_result.unknowns
         ))
-        self.assertFalse(any(
-            item["key"] == "invented.stale" for item in stale_unknown_result.unknowns
-        ))
+        self.assertEqual(stale_unknown_result.unsupported_claims, ())
         self._assert_result_groups_are_well_formed(stale_unknown_result)
 
     def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
