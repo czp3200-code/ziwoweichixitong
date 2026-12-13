@@ -607,18 +607,23 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
 
     report_id = _get(report, "report_id")
     try:
-        valid_id = type(report_id) is str and str(uuid.UUID(report_id)) == report_id
+        parsed_report_id = uuid.UUID(report_id) if type(report_id) is str else None
+        valid_id = (
+            parsed_report_id is not None
+            and parsed_report_id.version == 4
+            and str(parsed_report_id) == report_id
+        )
     except (ValueError, AttributeError, TypeError):
         valid_id = False
     if valid_id:
         matches.append(_entry(
-            "match", None, "report_id.format", "UUID", report_id,
+            "match", None, "report_id.format", "UUIDv4", report_id,
             evidence_ref=tuple(evidence_refs),
         ))
     else:
         mismatches.append(_entry(
-            "mismatch", None, "report_id.format", "UUID", report_id,
-            "report_id must be a canonical UUID",
+            "mismatch", None, "report_id.format", "UUIDv4", report_id,
+            "report_id must be a canonical UUIDv4",
             evidence_ref=tuple(evidence_refs),
         ))
 
