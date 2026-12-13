@@ -99,6 +99,7 @@ class CheckerTests(unittest.TestCase):
                 result = check_report(records, replace(report, facts=(forged,) + report.facts))
                 self.assertTrue(any(x["key"] == KEYS[0] for x in result.unsupported_claims))
                 self.assertTrue(any(x["key"] == KEYS[0] for x in result.unknowns))
+                self.assertEqual(sum(x["key"] == KEYS[0] for x in result.unknowns), 1)
 
     def test_report_metadata_tampering_is_detected(self):
         mutations = {
