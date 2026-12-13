@@ -177,8 +177,10 @@ def evaluate_oracle(
 ) -> OracleResult:
     """Compare report facts against explicitly trusted, fresh independent evidence.
 
-    A caller must supply a reviewed source allowlist, an aware current time,
-    and a positive evidence age limit. Missing/invalid policy fails closed.
+    A caller must supply a reviewed source allowlist, an authenticity verifier,
+    an aware current time, and a positive evidence age limit. Missing/invalid
+    policy fails closed. The verifier must authenticate the source and signed
+    evidence envelope; a test stub is not a production trust mechanism.
     No evidence source is inferred or discovered by this function.
     """
     if not isinstance(report, IntrospectionReport):
