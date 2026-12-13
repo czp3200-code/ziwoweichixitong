@@ -3,8 +3,11 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from reports.audit_i2_runtime import _decode_output, diff_manifests, manifest
+from reports.audit_i2_runtime import (
+    _decode_output, _is_junction, diff_manifests, manifest,
+)
 
 
 class I2RuntimeAuditHelperTests(unittest.TestCase):
@@ -82,6 +85,23 @@ class I2RuntimeAuditHelperTests(unittest.TestCase):
         self.assertEqual(result["mtime_only_changed"], ["time.txt"])
         self.assertEqual(result["mode_changed"], ["mode.txt"])
         self.assertEqual(result["kind_changed"], ["kind.txt"])
+
+    def test_manifest_fails_closed_when_directory_walk_reports_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            def failing_walk(path, *, topdown, followlinks, onerror):
+                onerror(PermissionError("permission denied"))
+                return iter(())
+
+            with patch("reports.audit_i2_runtime.os.walk", side_effect=failing_walk):
+                with self.assertRaisesRegex(RuntimeError, "Cannot completely inventory"):
+                    manifest(root)
+
+    def test_junction_detection_fails_closed_when_lstat_is_denied(self):
+        path = Path("inaccessible-directory")
+        with patch.object(Path, "lstat", side_effect=PermissionError("access denied")):
+            with self.assertRaisesRegex(RuntimeError, "Cannot determine whether path is a junction"):
+                _is_junction(path)
 
     def test_manifest_does_not_follow_file_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
