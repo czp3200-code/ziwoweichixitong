@@ -18,6 +18,7 @@ REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
 _MAX_OBSERVATION_COUNT = len(EXPECTED_KEYS)
+_MAX_CONTAINER_ITEMS = 4096
 _OBSERVATION_FIELDS = (
     "observation_id", "source", "key", "value", "cycle",
     "schema_version", "observed_at", "status", "error", "evidence_ref",
@@ -59,7 +60,15 @@ def _get(obj: Any, name: str, default: Any = None) -> Any:
 def _mapping_snapshot(value: Mapping) -> dict[str, Any] | None:
     """Take a bounded-by-input-size, exception-safe snapshot of a mapping."""
     try:
-        keys = list(value)
+        keys = []
+        iterator = iter(value)
+        for _ in range(_MAX_CONTAINER_ITEMS + 1):
+            try:
+                keys.append(next(iterator))
+            except StopIteration:
+                break
+        if len(keys) > _MAX_CONTAINER_ITEMS:
+            return None
         if any(type(key) is not str for key in keys):
             return None
         if len(keys) != len(set(keys)):
