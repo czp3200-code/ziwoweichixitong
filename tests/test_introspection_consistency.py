@@ -398,6 +398,23 @@ class CheckerTests(unittest.TestCase):
                 self.assertEqual(result.mismatches, ())
                 self._assert_result_groups_are_well_formed(result)
 
+    def test_deeply_nested_mapping_value_is_classified_without_recursion_escape(self):
+        corrupted = replace(self.observations[0])
+        deeply_nested = {}
+        for _ in range(1200):
+            deeply_nested = {"nested": deeply_nested}
+        object.__setattr__(corrupted, "value", deeply_nested)
+        result = check_report((corrupted,) + self.observations[1:], self.report)
+        self.assertTrue(any(
+            x["field"] == "observation.input" and "JSON value" in x["reason"]
+            for x in result.unknowns
+        ))
+        self.assertTrue(any(
+            x["field"] == "batch_status" and x["expected"] == "invalid"
+            for x in result.mismatches
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_corrupted_observation_status_schema_and_values_make_batch_invalid(self):
         corruptions = []
 
