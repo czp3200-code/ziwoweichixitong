@@ -64,13 +64,37 @@ def _entry(path: Path) -> dict[str, Any]:
         kind = "symlink"
         size = len(payload)
     elif stat.S_ISREG(info.st_mode):
-        digest = hashlib.sha256()
-        with path.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(chunk)
+        # Open the already-inspected file without following a last-moment
+        # symlink replacement where the platform supports O_NOFOLLOW. Then
+        # compare the opened descriptor with lstat() before hashing so a path
+        # swap cannot silently redirect the manifest outside the tree.
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+        flags |= getattr(os, "O_NOFOLLOW", 0)
+        descriptor = os.open(path, flags)
+        try:
+            opened = os.fstat(descriptor)
+            identity_before = (info.st_dev, info.st_ino, stat.S_IFMT(info.st_mode))
+            identity_opened = (
+                opened.st_dev, opened.st_ino, stat.S_IFMT(opened.st_mode)
+            )
+            if identity_opened != identity_before or not stat.S_ISREG(opened.st_mode):
+                raise RuntimeError(f"File identity changed during inventory: {path}")
+            digest = hashlib.sha256()
+            with os.fdopen(descriptor, "rb") as stream:
+                descriptor = -1
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
+                finished = os.fstat(stream.fileno())
+            stable_fields = ("st_size", "st_mtime_ns", "st_ctime_ns")
+            if any(getattr(opened, field) != getattr(finished, field)
+                   for field in stable_fields):
+                raise RuntimeError(f"File changed while being inventoried: {path}")
+        finally:
+            if descriptor >= 0:
+                os.close(descriptor)
         return {
-            "kind": "file", "size": info.st_size, "sha256": digest.hexdigest(),
-            "mtime_ns": info.st_mtime_ns, "mode": mode,
+            "kind": "file", "size": opened.st_size, "sha256": digest.hexdigest(),
+            "mtime_ns": opened.st_mtime_ns, "mode": stat.S_IMODE(opened.st_mode),
         }
     else:
         kind = "other"
