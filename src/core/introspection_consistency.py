@@ -546,7 +546,10 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
                     evidence_ref=evidence_ref,
                 ))
 
-    for key, expected in expected_unknowns.items():
+    for key in EXPECTED_KEYS:
+        expected = expected_unknowns.get(key)
+        if expected is None:
+            continue
         unknowns.append(_entry(
             "unknown", key, "source_status", expected["status"],
             expected["status"], expected["reason"],
