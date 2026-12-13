@@ -1,0 +1,59 @@
+name: I2 report-builder validation
+
+on:
+  push:
+    branches:
+      - fix/i2-report-builder-observation-validation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report-builder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run real introspection regression tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_introspection*.py' -v 2>&1 | tee i2-report-builder-tests.log
+      - name: Capture source audit
+        run: |
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "branch=$(git branch --show-current)"
+            echo "python=$(python --version 2>&1)"
+            echo "changed_paths:"
+            git diff --name-only 6f069b08759d06f3dd235de209136c6f84e59ed5...HEAD
+            for path in src/core/introspection_report.py tests/test_introspection_report.py; do
+              echo "FILE=$path"
+              echo "BASE_SHA256=$(git show 6f069b08759d06f3dd235de209136c6f84e59ed5:"$path" | sha256sum | cut -d' ' -f1)"
+              echo "HEAD_SHA256=$(sha256sum "$path" | cut -d' ' -f1)"
+              stat -c 'MTIME=%y SIZE=%s' "$path"
+            done
+            echo "state_directory:"
+            if test -d state; then
+              find state -type f -printf '%P\n' | sort
+              find state -type f -print0 | sort -z | xargs -0 -r sha256sum
+              find state -type f -printf '%P %T@ %s\n' | sort
+            else
+              echo "ABSENT: state/ is not present in this GitHub checkout"
+            fi
+          } | tee i2-report-builder-audit.log
+      - name: Upload test and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2-report-builder-validation
+          path: |
+            i2-report-builder-tests.log
+            i2-report-builder-audit.log
+          if-no-files-found: warn
