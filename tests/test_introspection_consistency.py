@@ -561,16 +561,18 @@ class CheckerTests(unittest.TestCase):
                     for x in result.matches
                 ))
                 if name == "unknown_key":
-                    source_key_unknowns = [
-                        item for item in result.unknowns
+                    source_key_claims = [
+                        item for item in result.unsupported_claims
                         if item["field"] == "observation.key"
                     ]
-                    self.assertEqual(len(source_key_unknowns), 1)
+                    self.assertEqual(len(source_key_claims), 1)
                     self.assertEqual(
-                        source_key_unknowns[0]["evidence_ref"],
+                        source_key_claims[0]["evidence_ref"],
                         self.observations[-1].evidence_ref,
                     )
-                    self.assertEqual(result.unsupported_claims, ())
+                    self.assertFalse(any(
+                        item["field"] == "source_status" for item in result.unknowns
+                    ))
                 else:
                     self.assertEqual(result.unsupported_claims, ())
                 self.assertEqual(result.mismatches, ())
@@ -587,10 +589,15 @@ class CheckerTests(unittest.TestCase):
         stale_unknown_result = check_report(stale_unknown_batch, stale_unknown_report)
         self.assertEqual(stale_unknown_result.mismatches, ())
         self.assertTrue(any(
-            item["key"] == "invented.stale" and item["field"] == "observation.key"
+            item["key"] == "invented.stale" and item["field"] == "source_status"
+            and item["evidence_ref"] == stale_unknown_item.evidence_ref
             for item in stale_unknown_result.unknowns
         ))
-        self.assertEqual(stale_unknown_result.unsupported_claims, ())
+        self.assertTrue(any(
+            item["key"] == "invented.stale" and item["field"] == "observation.key"
+            and item["evidence_ref"] == stale_unknown_item.evidence_ref
+            for item in stale_unknown_result.unsupported_claims
+        ))
         self._assert_result_groups_are_well_formed(stale_unknown_result)
 
     def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
