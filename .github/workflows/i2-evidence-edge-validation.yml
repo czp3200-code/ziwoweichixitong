@@ -1,0 +1,91 @@
+name: I2 evidence reference edge regression
+
+on:
+  push:
+    branches:
+      - fix/i2-report-builder-observation-validation
+
+jobs:
+  full-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run full repository unittest suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "i2-evidence-edge-tests-${{ runner.os }}.log"
+      - name: Record cross-platform audit evidence
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          import subprocess
+          import sys
+          import platform
+
+          root = pathlib.Path.cwd()
+          files = [
+              "src/core/introspection_consistency.py",
+              "src/core/introspection_report.py",
+              "tests/test_introspection_consistency.py",
+              "tests/test_introspection_report.py",
+          ]
+          lines = [
+              "commit=" + subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "branch=" + subprocess.check_output(["git", "branch", "--show-current"], text=True).strip(),
+              sys.version,
+          ]
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "6f069b08759d06f3dd235de209136c6f84e59ed5...HEAD"],
+              text=True,
+          ).splitlines()
+          lines.append("changed_paths:")
+          lines.extend(changed)
+          for name in files:
+              path = root / name
+              data = path.read_bytes()
+              stat = path.stat()
+              lines.extend([
+                  "FILE=" + name,
+                  "SHA256_RAW=" + hashlib.sha256(data).hexdigest(),
+                  "SHA256_LF=" + hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest(),
+                  f"MTIME_NS={stat.st_mtime_ns} SIZE={stat.st_size}",
+              ])
+          state = root / "state"
+          if state.is_dir():
+              lines.append("state_directory: PRESENT")
+              for path in sorted(p for p in state.rglob("*") if p.is_file()):
+                  stat = path.stat()
+                  lines.append(
+                      f"STATE={path.relative_to(root).as_posix()} "
+                      f"SHA256={hashlib.sha256(path.read_bytes()).hexdigest()} "
+                      f"MTIME_NS={stat.st_mtime_ns} SIZE={stat.st_size}"
+                  )
+          else:
+              lines.append("state_directory: ABSENT")
+          pathlib.Path("i2-evidence-edge-audit-" + platform.system() + ".log").write_text(
+              "\n".join(lines) + "\n", encoding="utf-8"
+          )
+          PY
+      - name: Upload test and audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2-evidence-edge-${{ runner.os }}
+          path: |
+            i2-evidence-edge-tests-${{ runner.os }}.log
+            i2-evidence-edge-audit-${{ runner.os }}.log
+          if-no-files-found: warn
