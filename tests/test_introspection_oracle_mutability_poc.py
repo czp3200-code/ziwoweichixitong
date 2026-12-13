@@ -59,8 +59,11 @@ class OracleMutabilityExploitPoC(unittest.TestCase):
 
         inference["signals"].append("after")
 
-        # This assertion deliberately confirms the current vulnerability.
-        self.assertEqual(report.inferences[0]["signals"], ["before", "after"])
+        self.assertEqual(report.inferences[0]["signals"], ("before",))
+        with self.assertRaises(TypeError):
+            report.inferences[0]["forged"] = True
+        with self.assertRaises(AttributeError):
+            report.inferences[0]["signals"].append("forbidden")
 
     def test_oracle_result_entries_cannot_be_rewritten_after_return(self):
         report = make_report(value=True)
