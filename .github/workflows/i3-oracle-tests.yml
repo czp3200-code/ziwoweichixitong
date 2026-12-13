@@ -82,6 +82,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
+          I3_WORKFLOW_ID: ${{ steps.artifact-metadata.outputs.workflow_id }}
         run: |
           set -euo pipefail
           metadata="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${ARTIFACT_NAME}\") | [.id, .digest] | @tsv")"
@@ -89,8 +90,11 @@ jobs:
           IFS=$'\t' read -r artifact_id artifact_digest <<< "$metadata"
           test -n "$artifact_id"
           test -n "$artifact_digest"
+          workflow_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .workflow_id)"
+          test -n "$workflow_id"
           echo "artifact_id=$artifact_id" >> "$GITHUB_OUTPUT"
           echo "artifact_digest=$artifact_digest" >> "$GITHUB_OUTPUT"
+          echo "workflow_id=$workflow_id" >> "$GITHUB_OUTPUT"
       - name: Create run identity manifest bound to artifact digest
         shell: bash
         env:
