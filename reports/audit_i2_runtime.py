@@ -262,9 +262,18 @@ def run() -> int:
     after_readpath = manifest(STATE)
     evidence["diff_after_readpath"] = diff_manifests(after_tests, after_readpath)
     evidence["diff_total"] = diff_manifests(before, after_readpath)
+    snapshot_read_events = [
+        event for event in repo_open_events
+        if os.path.normcase(event["path"]) == os.path.normcase(os.path.abspath(snapshot_path))
+        and not (
+            isinstance(event.get("mode"), str)
+            and any(char in event["mode"] for char in "wax+")
+        )
+    ]
     evidence["i2_read_path"] = {
         "error": read_path_error,
         "observation_count": len(observations),
+        "snapshot_read_event_count": len(snapshot_read_events),
         "observation_statuses": {},
         "report_batch_status": getattr(report, "batch_status", None),
         "report_fact_count": len(report.facts) if report is not None else None,
@@ -287,7 +296,7 @@ def run() -> int:
 
     finished = datetime.now(timezone.utc)
     evidence["audit_finished_utc"] = finished.isoformat()
-    output = REPORTS / f"i2-runtime-audit-{started.strftime('%Y%m%dT%H%M%SZ')}"
+    output = REPORTS / f"i2-runtime-audit-{started.strftime('%Y%m%dT%H%M%SZ')}-{os.getpid()}"
     output.mkdir(parents=True, exist_ok=False)
     _write_json(output / "state-before.json", before)
     _write_json(output / "state-after-tests.json", after_tests)
@@ -314,8 +323,11 @@ def run() -> int:
         and not state_events
         and read_path_error is None
         and input_unchanged
+        and len(observations) == 16
+        and len(snapshot_read_events) >= 1
         and result is not None
         and not result.mismatches
+        and not result.unsupported_claims
     )
     return 0 if passed else 1
 
