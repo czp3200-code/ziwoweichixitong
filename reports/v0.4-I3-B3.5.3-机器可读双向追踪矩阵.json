@@ -1,0 +1,811 @@
+{
+  "matrix_schema": "i3.oracle.traceability.v1",
+  "audit_scope": {
+    "repository": "czp3200-code/ziwoweichixitong",
+    "branch": "feature/v0.4-introspection-i3-oracle",
+    "source_commit": "1bf5734c3406c91f2fca80ede6ebe83c2faef163",
+    "oracle_test_path": "tests/test_introspection_oracle.py",
+    "oracle_test_blob": "acffd40a5b59fcd3db72f96c23469642fd249218",
+    "protocol_source": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+    "method": "static source-to-requirement mapping; no tests, CI, runtime serialization or production authentication executed"
+  },
+  "status_legend": {
+    "equivalent": "A dedicated executable test proves the complete protocol requirement",
+    "partial": "Related test exists but does not prove the full protocol requirement",
+    "none": "No equivalent executable test identified"
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "test_name": "test_i3_t01_independent_matching_evidence_matches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T02",
+      "test_name": "test_i3_t02_independent_conflicting_evidence_mismatches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T03",
+      "test_name": "test_i3_t03_snapshot_sources_never_become_independent",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T04",
+      "test_name": "test_i3_t04_unregistered_source_is_unknown",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T05",
+      "test_name": "test_i3_t05_missing_or_empty_source_registry_fails_closed",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T06",
+      "test_name": "test_i3_t06_expired_evidence_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T07",
+      "test_name": "test_i3_t07_future_evidence_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T08",
+      "test_name": "test_i3_t08_naive_evidence_timestamp_is_rejected",
+      "protocol_refs": [
+        "PT20",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T09",
+      "test_name": "test_i3_t09_duplicate_evidence_ids_are_unknown",
+      "protocol_refs": [
+        "PT18",
+        "PT19",
+        "PT21"
+      ],
+      "coverage_status": "none"
+    },
+    {
+      "id": "T10",
+      "test_name": "test_i3_t10_conflicting_independent_sources_are_unknown",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T11",
+      "test_name": "test_i3_t11_invalid_report_bool_int_claim_is_unsupported",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T12",
+      "test_name": "test_i3_t12_array_order_is_significant",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T13",
+      "test_name": "test_i3_t13_incomplete_report_never_matches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T14",
+      "test_name": "test_i3_t14_unsupported_report_claim_is_separated",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T15",
+      "test_name": "test_i3_t15_missing_policy_or_unavailable_evidence_fails_closed",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T16",
+      "test_name": "test_i3_t16_oracle_does_not_read_files_collect_observations_or_run_cycle",
+      "protocol_refs": [],
+      "coverage_status": "none"
+    },
+    {
+      "id": "T17",
+      "test_name": "test_i3_t17_report_unknowns_remain_unknown",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T18",
+      "test_name": "test_i3_t18_stale_report_generation_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T19",
+      "test_name": "test_i3_t19_stale_report_fact_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T20",
+      "test_name": "test_i3_t20_duplicate_report_facts_are_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T21",
+      "test_name": "test_i3_t21_unvalidated_report_object_is_unknown",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T22",
+      "test_name": "test_i3_t22_report_fact_reference_must_be_in_source_evidence",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T23",
+      "test_name": "test_i3_t23_report_fact_cycle_must_match_report_cycle",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T24",
+      "test_name": "test_i3_t24_report_fact_time_must_match_report_source_time",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T25",
+      "test_name": "test_i3_t25_invalid_report_uuid_fails_closed",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T26",
+      "test_name": "test_i3_t26_known_key_with_invalid_value_is_unsupported",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T27",
+      "test_name": "test_i3_t27_frozen_report_array_matches_independent_array",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T28",
+      "test_name": "test_i3_t28_int_and_float_are_not_equal",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T29",
+      "test_name": "test_i3_t29_missing_authenticity_verifier_fails_closed",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T30",
+      "test_name": "test_i3_t30_rejected_authenticity_verification_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T31",
+      "test_name": "test_i3_t31_authenticity_verifier_exception_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T32",
+      "test_name": "test_i3_t32_report_and_evidence_freshness_limits_are_independent",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T33",
+      "test_name": "test_i3_t33_same_report_key_cannot_be_fact_and_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T34",
+      "test_name": "test_i3_t34_normalized_snapshot_aliases_are_rejected",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T35",
+      "test_name": "test_i3_t35_embedded_snapshot_source_alias_is_rejected",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T36",
+      "test_name": "test_i3_t36_complete_report_with_batch_issues_is_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T37",
+      "test_name": "test_i3_t37_all_stale_report_produces_only_unknowns",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T38",
+      "test_name": "test_i3_t38_malformed_fact_container_fails_closed",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T39",
+      "test_name": "test_i3_t39_malformed_unknown_container_fails_closed",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T40",
+      "test_name": "test_i3_t40_evidence_value_is_detached_and_immutable",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T41",
+      "test_name": "test_i3_t41_all_oracle_result_categories_are_deeply_immutable",
+      "protocol_refs": [
+        "PT17",
+        "PT23",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T42",
+      "test_name": "test_i3_t42_report_unknown_entries_are_immutable",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T43",
+      "test_name": "test_i3_t43_oracle_result_entry_annotation_is_read_only_mapping",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T44",
+      "test_name": "test_i3_t44_verifier_requires_exact_boolean_true",
+      "protocol_refs": [
+        "PT20",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T45",
+      "test_name": "test_i3_t45_untrusted_source_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T46",
+      "test_name": "test_i3_t46_supervised_evidence_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T47",
+      "test_name": "test_i3_t47_deeply_encoded_snapshot_reference_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T48",
+      "test_name": "test_i3_t48_stale_or_future_evidence_never_reaches_verifier",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T49",
+      "test_name": "test_i3_t49_verifier_mutation_cannot_change_compared_evidence",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T50",
+      "test_name": "test_i3_t50_verifier_mutation_of_each_authenticated_field_is_rejected",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T51",
+      "test_name": "test_i3_t51_verifier_cannot_mutate_later_candidate_before_snapshot",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T52",
+      "test_name": "test_i3_t52_verifier_cannot_mutate_later_report_fact",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T53",
+      "test_name": "test_i3_t53_verifier_cannot_mutate_report_metadata",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial"
+    },
+    {
+      "id": "T54",
+      "test_name": "test_i3_t54_malformed_report_unknown_cannot_leak_mutable_values",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial"
+    }
+  ],
+  "protocol_requirements": [
+    {
+      "id": "PT17",
+      "protocol_clause": "A",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T17",
+        "T20",
+        "T33",
+        "T36",
+        "T37",
+        "T39",
+        "T41",
+        "T42",
+        "T54"
+      ],
+      "gap": "Only claim-level handling and immutability; no top-level ReportVerdict, required-claim manifest, policy-bound aggregate, missing/forged verdict receipt or end-to-end serialization test."
+    },
+    {
+      "id": "PT18",
+      "protocol_clause": "B",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "T09 is only duplicate evidence_id detection within one in-memory evaluation; it is not ACTIVE/FROZEN concurrency, transition replay, CAS, or recovery."
+    },
+    {
+      "id": "PT19",
+      "protocol_clause": "C",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "No durable revocation tombstone, root recovery, replay-ledger continuity, or historical evidence laundering test."
+    },
+    {
+      "id": "PT20",
+      "protocol_clause": "D",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T06",
+        "T07",
+        "T08",
+        "T18",
+        "T19",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T44",
+        "T48",
+        "T49",
+        "T50",
+        "T51"
+      ],
+      "gap": "Freshness and verifier-boundary checks are not key revocation, registry epoch/CAS, checkpoint invalidation, or evaluation linearization races."
+    },
+    {
+      "id": "PT21",
+      "protocol_clause": "D",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "No multi-instance shared replay ledger, atomic concurrent token commit, or crash-after-commit test."
+    },
+    {
+      "id": "PT22",
+      "protocol_clause": "E",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T03",
+        "T04",
+        "T05",
+        "T34",
+        "T35",
+        "T45",
+        "T46",
+        "T47"
+      ],
+      "gap": "Source filtering and supervised-source rejection are not dependency-closure computation or shared-control-domain incident-scope expansion."
+    },
+    {
+      "id": "PT23",
+      "protocol_clause": "F",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T22",
+        "T23",
+        "T24",
+        "T29",
+        "T32",
+        "T40",
+        "T41",
+        "T49",
+        "T50",
+        "T51",
+        "T52",
+        "T53"
+      ],
+      "gap": "Local references, freshness and mutation isolation do not bind signed receipts to build, policy, deployment, registry, provenance graph and global commit context."
+    },
+    {
+      "id": "PT24",
+      "protocol_clause": "A/F",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T08",
+        "T11",
+        "T14",
+        "T15",
+        "T20",
+        "T21",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T33",
+        "T36",
+        "T38",
+        "T39",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T54"
+      ],
+      "gap": "Input/container checks are partial; no raw duplicate-JSON-key rejection, closed top-level verdict schema, protocol negotiation or signed receipt compatibility test."
+    }
+  ],
+  "detailed_acceptance": {
+    "A17": [
+      {
+        "id": "A17-01",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-02",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-03",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-04",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-05",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-06",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-07",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-08",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-09",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      },
+      {
+        "id": "A17-10",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed A17 sub-requirement mapping must be completed against the authoritative B3.5.4 specification."
+      }
+    ],
+    "OJ": [
+      {
+        "id": "OJ-01",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-02",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-03",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-04",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-05",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-06",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-07",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      },
+      {
+        "id": "OJ-08",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No equivalent executable test ID identified in the inspected T01–T54 source; detailed OJ sub-requirement mapping must be completed against the authoritative B3.5.5 specification."
+      }
+    ]
+  },
+  "bidirectional_integrity": {
+    "test_count": 54,
+    "test_ids_contiguous": true,
+    "protocol_ids": [
+      "PT17",
+      "PT18",
+      "PT19",
+      "PT20",
+      "PT21",
+      "PT22",
+      "PT23",
+      "PT24"
+    ],
+    "all_protocol_to_test_links_resolve": true,
+    "all_test_to_protocol_links_resolve": true,
+    "A17_test_links_resolve": true,
+    "OJ_test_links_resolve": true,
+    "warning": "A17/OJ links are intentionally empty; true means empty references are well-formed, not that acceptance is covered."
+  },
+  "report_assessment_contract": {
+    "status_enum": [
+      "MATCH",
+      "MISMATCH",
+      "UNKNOWN",
+      "UNSUPPORTED"
+    ],
+    "required_fields": [
+      "assessment_schema_version",
+      "report_id",
+      "report_digest",
+      "policy_id",
+      "policy_digest",
+      "policy_version",
+      "expected_claim_ids",
+      "observed_claim_ids",
+      "claim_outcomes",
+      "aggregation_rule_version",
+      "assessment_status"
+    ],
+    "invariants": [
+      "expected_claim_ids must be non-empty, unique, canonical and policy-bound",
+      "observed required claim set must exactly equal expected required claim set; duplicates, missing or unexpected IDs => UNKNOWN",
+      "claim_outcomes preserve all MATCH/MISMATCH/UNKNOWN/UNSUPPORTED entries without lossy projection",
+      "empty matches or empty required set never imply MATCH",
+      "any required UNKNOWN or UNSUPPORTED => assessment cannot be MATCH",
+      "mixed required MISMATCH and UNKNOWN defaults to UNKNOWN until a separately approved precedence rule exists",
+      "MATCH is assessment-only and never production authorization or certification",
+      "unknown schema, enum, policy, missing context or malformed receipt => UNKNOWN or reject; never default MATCH"
+    ],
+    "serialization": {
+      "format": "versioned JSON DTO, not direct dataclass serialization",
+      "must_preserve": [
+        "matches",
+        "mismatches",
+        "unknowns",
+        "unsupported_claims",
+        "assessment_status"
+      ],
+      "reject": [
+        "duplicate JSON object keys",
+        "unknown enum values",
+        "missing required fields",
+        "unknown required schema/protocol versions",
+        "duplicate claim IDs",
+        "non-canonical IDs"
+      ],
+      "forbidden_shortcuts": [
+        "json.dumps(OracleResult)",
+        "dataclasses.asdict(OracleResult) without a tested custom projection",
+        "serialize matches only",
+        "deserialize unknown/missing verdict as MATCH"
+      ]
+    }
+  },
+  "mappingproxy_compatibility": {
+    "source_fact": "OracleResult is a frozen dataclass whose four result collections contain MappingProxyType entries; nested JSON mappings are recursively frozen to MappingProxyType and arrays to tuples.",
+    "direct_json": "Python standard json encoder does not natively serialize MappingProxyType; direct serialization of an entry or dataclass containing it is not a supported JSON contract.",
+    "dataclasses_asdict": "dataclasses.asdict uses deep-copy semantics for non-container leaf objects; MappingProxyType is not generally deepcopy/pickle compatible, so asdict is unsafe without runtime verification and a custom projection.",
+    "explicit_projection": "A dedicated recursive DTO projector can map Mapping to dict and tuple to list while preserving all four categories and rejecting unsupported values; this is a design recommendation, not an implemented or runtime-verified adapter.",
+    "round_trip": "No runtime JSON encode/decode round-trip was executed; compatibility is static language/library-boundary analysis only."
+  },
+  "exclusions": [
+    "No runtime source changes",
+    "No Oracle core/API changes",
+    "No tests or CI executed",
+    "No production certification",
+    "No Gate or supervisor integration",
+    "No Nora identity, rule, state or evolution-control changes"
+  ]
+}
