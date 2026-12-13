@@ -438,6 +438,26 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
 
+    def test_incomplete_unknowns_keep_expected_key_order_across_statuses(self):
+        records = list(self.observations)
+        records = [item for item in records if item.key != KEYS[0]]
+        stale = next(item for item in records if item.key == KEYS[5])
+        object.__setattr__(stale, "status", "stale")
+        object.__setattr__(stale, "error", "stale evidence")
+        report = build_report(tuple(records), generated_at=NOW)
+        self.assertEqual(report.batch_status, "incomplete")
+        self.assertEqual(
+            [item.key for item in report.unknowns],
+            [KEYS[0], KEYS[5]],
+        )
+        result = check_report(tuple(records), report)
+        self.assertEqual(
+            [item["key"] for item in result.unknowns if item["field"] == "source_status"],
+            [KEYS[0], KEYS[5]],
+        )
+        self.assertEqual(result.mismatches, ())
+        self._assert_result_groups_are_well_formed(result)
+
     def test_invalid_batch_unknowns_are_stable_under_input_reordering(self):
         records = list(self.observations)
         for index, key in ((0, KEYS[0]), (5, KEYS[5])):
