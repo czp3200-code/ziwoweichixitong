@@ -216,8 +216,11 @@ def evaluate_oracle(
     except Exception:
         report_unknowns = ()
         unknowns.append(_entry("unknown", report_id, None, "report unknowns unavailable"))
+    report_unknown_keys: set[str] = set()
     for item in report_unknowns:
         key = _get(item, "key")
+        if type(key) is str:
+            report_unknown_keys.add(key)
         reason = _get(item, "reason") or _get(item, "status") or "report fact is unknown"
         try:
             reason = str(reason)
@@ -327,6 +330,10 @@ def evaluate_oracle(
         if fact_key_counts.get(key, 0) != 1:
             unknowns.append(_entry("unknown", report_id, key,
                                    "report contains duplicate facts for this key"))
+            continue
+        if key in report_unknown_keys:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report marks the same key as both fact and unknown"))
             continue
 
         if _get(fact, "schema_version") != SCHEMA_VERSION:
