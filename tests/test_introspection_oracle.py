@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T36: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T37: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -417,7 +417,14 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertTrue(result.unknowns)
 
-    def test_i3_t36_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t36_complete_report_with_batch_issues_is_unknown(self):
+        target = replace(report(), batch_issues=("inconsistent batch metadata",))
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("contains batch_issues" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t37_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
