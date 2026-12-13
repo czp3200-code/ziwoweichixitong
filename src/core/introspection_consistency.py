@@ -5,6 +5,7 @@ records. It never imports/calls the report builder or reads/writes system state.
 """
 from __future__ import annotations
 
+import math
 import uuid
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -65,6 +66,57 @@ def _mapping_snapshot(value: Mapping) -> dict[str, Any] | None:
         return {key: value[key] for key in keys}
     except Exception:
         return None
+
+
+
+def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
+    """Reject non-JSON, non-finite, cyclic, or exception-raising Observation values."""
+    if value is None or type(value) in (bool, int, str):
+        return True
+    if type(value) is float:
+        return math.isfinite(value)
+
+    if active is None:
+        active = set()
+    if _is_mapping(value):
+        identity = id(value)
+        if identity in active:
+            return False
+        active.add(identity)
+        try:
+            snapshot = _mapping_snapshot(value)
+            return snapshot is not None and all(
+                _valid_json_value(item, active) for item in snapshot.values()
+            )
+        finally:
+            active.remove(identity)
+
+    if type(value) in (tuple, list):
+        identity = id(value)
+        if identity in active:
+            return False
+        active.add(identity)
+        try:
+            return all(_valid_json_value(item, active) for item in value)
+        except Exception:
+            return False
+        finally:
+            active.remove(identity)
+    return False
+
+
+def _valid_observed_at(value: Any) -> bool:
+    if type(value) is not str:
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return (
+            parsed.tzinfo is not None
+            and parsed.utcoffset() == timedelta(0)
+            and parsed.microsecond == 0
+        )
+    except (ValueError, TypeError, OverflowError):
+        return False
 
 
 def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = None) -> bool:
@@ -162,18 +214,28 @@ def _snapshot_observation(item: Any):
 
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
-    if type(snapshot["schema_version"]) is not str:
-        return None, "Observation schema_version is not a string"
-    if snapshot["cycle"] is not None and type(snapshot["cycle"]) is not int:
-        return None, "Observation cycle is not an integer or None"
-    if type(snapshot["observed_at"]) is not str:
-        return None, "Observation observed_at is not a string"
-    if type(snapshot["status"]) is not str:
-        return None, "Observation status is not a string"
+    if snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
+        return None, "Observation schema_version is unsupported"
+    if snapshot["cycle"] is not None and (
+        type(snapshot["cycle"]) is not int or snapshot["cycle"] < 0
+    ):
+        return None, "Observation cycle is not a non-negative integer or None"
+    if not _valid_observed_at(snapshot["observed_at"]):
+        return None, "Observation observed_at is not a UTC second-precision timestamp"
+    if snapshot["status"] not in {"ok", "missing", "error", "unsupported", "stale"}:
+        return None, "Observation status is unsupported"
     if snapshot["error"] is not None and type(snapshot["error"]) is not str:
         return None, "Observation error is not a string or None"
     if snapshot["evidence_ref"] is not None and type(snapshot["evidence_ref"]) is not str:
         return None, "Observation evidence_ref is not a string or None"
+    if snapshot["status"] == "ok" and snapshot["error"] is not None:
+        return None, "ok Observation must not carry an error"
+    if snapshot["status"] != "ok" and not snapshot["error"]:
+        return None, "non-ok Observation must carry an error"
+    if snapshot["status"] in {"missing", "error", "unsupported"} and snapshot["value"] is not None:
+        return None, "non-ok Observation value must be None"
+    if not _valid_json_value(snapshot["value"]):
+        return None, "Observation value is not a finite acyclic JSON value"
     return snapshot, None
 
 
