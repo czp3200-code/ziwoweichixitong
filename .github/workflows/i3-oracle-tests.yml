@@ -104,6 +104,9 @@ jobs:
             --artifact-id "$ARTIFACT_ID" \
             --artifact-digest "$ARTIFACT_DIGEST" \
             --artifact-name "$ARTIFACT_NAME"
+      - name: Emit manifest for independent API cross-check
+        shell: bash
+        run: cat i3-evidence-manifest.json
       - name: Attest run identity manifest
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
