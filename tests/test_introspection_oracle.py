@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T32: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T33: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -65,6 +65,7 @@ class OracleTests(unittest.TestCase):
             "evidence_verifier": lambda item: item.source_id == "independent.sensor",
             "now": NOW,
             "max_age": timedelta(minutes=5),
+            "max_report_age": timedelta(minutes=5),
         }
         policy.update(kwargs)
         return evaluate_oracle(
@@ -335,6 +336,7 @@ class OracleTests(unittest.TestCase):
             report(), [evidence()],
             trusted_source_ids={"independent.sensor"},
             now=NOW, max_age=timedelta(minutes=5),
+            max_report_age=timedelta(minutes=5),
         )
         self.assertFalse(result.matches)
         self.assertTrue(any("authenticity verifier is unavailable" in item["reason"]
@@ -354,7 +356,28 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(any("authenticity verification failed" in item["reason"]
                             for item in result.unknowns))
 
-    def test_i3_t32_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t32_report_and_evidence_freshness_limits_are_independent(self):
+        report_age = timedelta(minutes=20)
+        evidence_age = timedelta(minutes=2)
+        result = evaluate_oracle(
+            report(), [evidence()],
+            trusted_source_ids={"independent.sensor"},
+            evidence_verifier=lambda item: True,
+            now=NOW, max_age=evidence_age, max_report_age=report_age,
+        )
+        self.assertEqual(len(result.matches), 1)
+
+        expired_evidence = evidence(observed_at=(NOW - timedelta(minutes=3)).isoformat())
+        result = evaluate_oracle(
+            report(), [expired_evidence],
+            trusted_source_ids={"independent.sensor"},
+            evidence_verifier=lambda item: True,
+            now=NOW, max_age=evidence_age, max_report_age=report_age,
+        )
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t33_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
