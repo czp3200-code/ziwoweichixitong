@@ -119,14 +119,9 @@ class ReportTests(unittest.TestCase):
         )
 
     def test_cycle_none_is_valid_if_uniform(self):
-        records = tuple(
-            Observation(
-                item.schema_version, item.observation_id, item.observed_at, None,
-                item.source, item.key, item.value, item.status, item.error,
-                item.evidence_ref,
-            )
-            for item in batch()
-        )
+        records = list(batch())
+        for item in records:
+            object.__setattr__(item, "cycle", None)
         report = build_report(records, generated_at=NOW)
         self.assertEqual(report.batch_status, "complete")
         self.assertIsNone(report.source_cycle)
