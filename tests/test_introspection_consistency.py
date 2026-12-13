@@ -427,6 +427,25 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
 
+    def test_duplicate_key_ok_then_non_ok_keeps_first_non_ok_evidence(self):
+        duplicate = replace(
+            self.observations[0],
+            observation_id=str(uuid.UUID(int=101, version=4)),
+            status="stale",
+            error="later stale evidence",
+        )
+        records = self.observations + (duplicate,)
+        report = build_report(records, generated_at=NOW)
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].status, "stale")
+        self.assertEqual(matching[0].reason, "later stale evidence")
+        result = check_report(records, report)
+        self.assertEqual(result.mismatches, ())
+        self.assertEqual(result.unsupported_claims, ())
+        self.assertEqual(sum(item["key"] == KEYS[0] for item in result.unknowns), 1)
+        self._assert_result_groups_are_well_formed(result)
+
     def test_duplicate_non_ok_observation_key_matches_checker_deduplication(self):
         first = replace(self.observations[0], status="stale",
                         value=self.observations[0].value,
