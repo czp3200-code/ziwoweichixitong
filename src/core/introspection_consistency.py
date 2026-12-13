@@ -430,9 +430,14 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     for fact in facts:
         key = _get(fact, "key")
         if type(key) is not str or key not in EXPECTED_KEY_SET:
+            source_observation = by_key.get(key) if type(key) is str else None
             unsupported.append(_entry(
                 "unsupported_claim", key if type(key) is str else None,
-                "fact.key", None, key, "fact key has no I1 Observation contract"
+                "fact.key", None, key, "fact key has no I1 Observation contract",
+                evidence_ref=(
+                    source_observation["evidence_ref"]
+                    if source_observation is not None else None
+                ),
             ))
             continue
         source_observation = by_key.get(key)
@@ -496,9 +501,14 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     for item in report_unknowns:
         key = _get(item, "key")
         if type(key) is not str or key not in EXPECTED_KEY_SET:
+            source_observation = by_key.get(key) if type(key) is str else None
             unsupported.append(_entry(
                 "unsupported_claim", key if type(key) is str else None,
-                "unknown.key", None, key, "unknown entry has no I1 key"
+                "unknown.key", None, key, "unknown entry has no I1 key",
+                evidence_ref=(
+                    source_observation["evidence_ref"]
+                    if source_observation is not None else None
+                ),
             ))
             continue
         source_observation = by_key.get(key)
