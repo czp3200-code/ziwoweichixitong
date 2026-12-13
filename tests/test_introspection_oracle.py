@@ -626,6 +626,34 @@ class OracleTests(unittest.TestCase):
             for item in result.unknowns
         ))
 
+    def test_i3_t50_verifier_mutation_of_each_authenticated_field_is_rejected(self):
+        mutations = (
+            ("evidence_id", "e-forged"),
+            ("source_id", "other.sensor"),
+            ("observed_at", "2026-12-13T11:58:00+00:00"),
+            ("key", "invented.key"),
+            ("value", False),
+            ("evidence_ref", "sensor://device-a/forged"),
+        )
+        for field, replacement in mutations:
+            candidate = evidence(True)
+
+            def mutating_verifier(item, field=field, replacement=replacement):
+                object.__setattr__(item, field, replacement)
+                return True
+
+            result = self.evaluate(
+                records=[candidate],
+                evidence_verifier=mutating_verifier,
+            )
+            with self.subTest(field=field):
+                self.assertFalse(result.matches)
+                self.assertFalse(result.mismatches)
+                self.assertTrue(any(
+                    item["reason"] == "evidence changed during authenticity verification"
+                    for item in result.unknowns
+                ))
+
 
 if __name__ == "__main__":
     unittest.main()
