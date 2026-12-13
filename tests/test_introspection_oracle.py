@@ -1,7 +1,8 @@
 """I3-T01 .. I3-T40: independent Oracle provenance, comparison, and isolation."""
 import unittest
-from dataclasses import replace
+from dataclasses import FrozenInstanceError, replace
 from datetime import datetime, timedelta, timezone
+from types import MappingProxyType
 from unittest.mock import patch
 
 from src.core import introspection, loop
@@ -471,6 +472,60 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(item.value, ("disk", "memory"))
         with self.assertRaises(AttributeError):
             item.value.append("forbidden")
+
+    def test_i3_t41_all_oracle_result_categories_are_deeply_immutable(self):
+        results = (
+            self.evaluate(),
+            self.evaluate(records=[evidence(False)]),
+            self.evaluate(evidence_verifier=lambda item: False),
+            self.evaluate(target=report(key="invented.fact")),
+        )
+        categories = ("matches", "mismatches", "unknowns", "unsupported_claims")
+        for result, category in zip(results, categories):
+            with self.subTest(category=category):
+                entries = getattr(result, category)
+                self.assertTrue(entries)
+                self.assertIsInstance(entries[0], MappingProxyType)
+                with self.assertRaises(TypeError):
+                    entries[0]["kind"] = "forged"
+                with self.assertRaises(TypeError):
+                    entries[0]["new_field"] = "forged"
+                with self.assertRaises(TypeError):
+                    entries[0]["kind"]
+
+    def test_i3_t42_report_unknown_entries_are_immutable(self):
+        target = replace(
+            report(),
+            unknowns=(
+                Unknown(
+                    key="metabolism.mem_available_mb",
+                    status="stale",
+                    reason="independent source unavailable",
+                    evidence_ref="state/snapshot.json",
+                ),
+            ),
+        )
+        result = self.evaluate(target=target)
+        entry = next(
+            item for item in result.unknowns
+            if item["key"] == "metabolism.mem_available_mb"
+        )
+        self.assertIsInstance(entry, MappingProxyType)
+        with self.assertRaises(TypeError):
+            entry["reason"] = "rewritten"
+        with self.assertRaises(FrozenInstanceError):
+            result.report_id = "00000000-0000-4000-8000-000000000099"
+        with self.assertRaises(TypeError):
+            result.unknowns[0] = entry
+
+    def test_i3_t43_oracle_result_entry_annotation_is_read_only_mapping(self):
+        from typing import get_type_hints
+        from src.core.introspection_oracle import OracleResult
+
+        hints = get_type_hints(OracleResult)
+        for field in ("matches", "mismatches", "unknowns", "unsupported_claims"):
+            with self.subTest(field=field):
+                self.assertIn("Mapping", str(hints[field]))
 
 
 if __name__ == "__main__":
