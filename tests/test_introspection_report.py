@@ -182,6 +182,27 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.facts, ())
         self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
 
+    def test_duplicate_key_ok_then_non_ok_emits_first_non_ok_unknown(self):
+        records = list(batch())
+        first = records[0]
+        duplicate = Observation(
+            schema_version=first.schema_version,
+            observation_id=str(uuid.UUID(int=101, version=4)),
+            observed_at=first.observed_at,
+            cycle=first.cycle,
+            source=first.source,
+            key=first.key,
+            value=first.value,
+            status="stale",
+            error="later stale evidence",
+            evidence_ref="later-evidence",
+        )
+        report = build_report(tuple(records) + (duplicate,), generated_at=NOW)
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].status, "stale")
+        self.assertEqual(matching[0].reason, "later stale evidence")
+
     def test_duplicate_non_ok_key_emits_only_one_unknown(self):
         records = list(batch())
         first = records[0]
