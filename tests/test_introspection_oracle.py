@@ -425,12 +425,20 @@ class OracleTests(unittest.TestCase):
                             for item in result.unknowns))
 
     def test_i3_t37_all_stale_report_produces_only_unknowns(self):
+        stale_keys = (
+            "system.alive", "system.beats", "boundary.present", "boundary.missing",
+            "metabolism.disk_free_gb", "metabolism.mem_available_mb",
+            "metabolism.hungry", "drives.survival.level", "drives.curiosity.level",
+            "drives.connection.level", "needs", "pacemaker.interval_seconds",
+            "pacemaker.load", "pacemaker.action", "dependencies.solo",
+            "identity.anchors_ok",
+        )
         stale_unknowns = tuple(
             Unknown(
-                key=f"stale.field.{index}", status="stale",
+                key=key, status="stale",
                 reason="snapshot source expired", evidence_ref="state/snapshot.json",
             )
-            for index in range(16)
+            for key in stale_keys
         )
         target = replace(report(), facts=(), unknowns=stale_unknowns)
         result = self.evaluate(target=target)
