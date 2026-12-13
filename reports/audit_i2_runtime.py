@@ -151,8 +151,12 @@ def run() -> int:
         print("BLOCKED: state/ must exist as a real directory, not a symlink/junction.")
         return 2
     snapshot_path = STATE / "snapshot.json"
-    if not snapshot_path.is_file():
-        print("BLOCKED: state/snapshot.json is missing or is not a regular file.")
+    if (
+        not snapshot_path.is_file()
+        or snapshot_path.is_symlink()
+        or _is_junction(snapshot_path)
+    ):
+        print("BLOCKED: state/snapshot.json must be a regular, non-linked file.")
         return 2
 
     before = manifest(STATE)
