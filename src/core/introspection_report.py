@@ -52,6 +52,12 @@ def freeze_json_value(value: object, active: set[int] | None = None) -> object:
 
 
 @dataclass(frozen=True)
+class InvalidJSONValue:
+    """Detached marker for a value that cannot enter the JSON evidence domain."""
+    reason: str
+
+
+@dataclass(frozen=True)
 class Fact:
     key: str
     value: object
@@ -61,7 +67,13 @@ class Fact:
     evidence_ref: str | None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "value", freeze_json_value(self.value))
+        try:
+            frozen = freeze_json_value(self.value)
+        except (TypeError, ValueError) as exc:
+            # Keep report construction total for corrupted observations while
+            # ensuring no caller-owned mutable object survives in the Fact.
+            frozen = InvalidJSONValue(str(exc))
+        object.__setattr__(self, "value", frozen)
 
 
 @dataclass(frozen=True)
