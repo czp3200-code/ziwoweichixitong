@@ -83,13 +83,6 @@ class ExplodingIterable:
         raise RuntimeError("iter failed")
 
 
-class ExplodingObservation(Observation):
-    def __getattribute__(self, name):
-        if name == "key":
-            raise RuntimeError("key accessor failed")
-        return super().__getattribute__(name)
-
-
 class CheckerTests(unittest.TestCase):
     def setUp(self):
         self.observations = make_batch()
@@ -351,6 +344,41 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unknowns)
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
+
+    def test_invalid_batch_variants_are_consistently_reconstructed(self):
+        empty = ()
+        unknown_key = self.observations[:-1] + (
+            replace(self.observations[-1], key="invented.key"),
+        )
+        mixed_cycle_item = replace(self.observations[0])
+        object.__setattr__(mixed_cycle_item, "cycle", mixed_cycle_item.cycle + 1)
+        mixed_cycle = (mixed_cycle_item,) + self.observations[1:]
+
+        mixed_schema_item = replace(self.observations[0])
+        object.__setattr__(mixed_schema_item, "schema_version", "9.9")
+        mixed_schema = (mixed_schema_item,) + self.observations[1:]
+
+        mixed_time_item = replace(self.observations[0])
+        object.__setattr__(mixed_time_item, "observed_at", "2026-12-13T00:00:01+00:00")
+        mixed_time = (mixed_time_item,) + self.observations[1:]
+
+        for name, records in (
+            ("empty", empty),
+            ("unknown_key", unknown_key),
+            ("mixed_cycle", mixed_cycle),
+            ("mixed_schema", mixed_schema),
+            ("mixed_observed_at", mixed_time),
+        ):
+            with self.subTest(batch=name):
+                report = build_report(records, generated_at=NOW)
+                result = check_report(records, report)
+                self.assertTrue(any(
+                    x["field"] == "batch_status" and x["expected"] == "invalid"
+                    for x in result.matches
+                ))
+                self.assertEqual(result.unsupported_claims, ())
+                self.assertEqual(result.mismatches, ())
+                self._assert_result_groups_are_well_formed(result)
 
 
 if __name__ == "__main__":
