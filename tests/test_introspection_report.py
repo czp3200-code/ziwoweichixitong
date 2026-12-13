@@ -317,6 +317,34 @@ class ReportTests(unittest.TestCase):
             build_report(batch(), generated_at="2026-12-13T00:00:00Z")
 
 
+    def test_non_ok_value_and_error_semantics_follow_i1_contract(self):
+        invalid_cases = (
+            ("missing", True, "missing value must be None"),
+            ("error", True, "error value must be None"),
+            ("unsupported", True, "unsupported value must be None"),
+            ("stale", True, None),
+            ("ok", True, "ok cannot carry an error"),
+        )
+        for status, value, error in invalid_cases:
+            with self.subTest(status=status, error=error):
+                records = batch()
+                corrupted = records[0]
+                object.__setattr__(corrupted, "status", status)
+                object.__setattr__(corrupted, "value", value)
+                object.__setattr__(corrupted, "error", error)
+                report = build_report((corrupted,) + records[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+
+        records = batch()
+        stale = records[0]
+        object.__setattr__(stale, "status", "stale")
+        object.__setattr__(stale, "error", "stale but valued")
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "complete")
+        self.assertEqual(len(report.facts), len(KEYS) - 1)
+        self.assertEqual(sum(item.key == KEYS[0] for item in report.unknowns), 1)
+
     def test_error_and_evidence_ref_type_corruption_invalidates_batch(self):
         for field, value in (("error", 123), ("evidence_ref", [])):
             with self.subTest(field=field):
