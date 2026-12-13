@@ -140,14 +140,19 @@ def _is_supervised_snapshot_ref(value: str) -> bool:
 
 def _entry(kind: str, report_id: str | None, key: Any, reason: str,
            evidence: Any = None) -> Mapping[str, Any]:
+    # Result records are an audit boundary: never retain arbitrary values
+    # supplied by malformed caller objects or evidence-like objects.
+    def safe_text(value: Any) -> str | None:
+        return value if type(value) is str else None
+
     return MappingProxyType({
         "kind": kind,
-        "report_id": report_id,
-        "key": key,
-        "evidence_id": _get(evidence, "evidence_id"),
-        "source_id": _get(evidence, "source_id"),
-        "evidence_ref": _get(evidence, "evidence_ref"),
-        "reason": reason,
+        "report_id": safe_text(report_id),
+        "key": safe_text(key),
+        "evidence_id": safe_text(_get(evidence, "evidence_id")),
+        "source_id": safe_text(_get(evidence, "source_id")),
+        "evidence_ref": safe_text(_get(evidence, "evidence_ref")),
+        "reason": safe_text(reason) or "Oracle result reason unavailable",
     })
 
 
@@ -311,13 +316,14 @@ def evaluate_oracle(
             reason = str(reason)
         except Exception:
             reason = "report unknown reason unavailable"
+        evidence_ref = _get(item, "evidence_ref")
         unknowns.append(MappingProxyType({
             "kind": "unknown",
             "report_id": report_id,
-            "key": key,
+            "key": key if type(key) is str else None,
             "evidence_id": None,
             "source_id": None,
-            "evidence_ref": _get(item, "evidence_ref"),
+            "evidence_ref": evidence_ref if type(evidence_ref) is str else None,
             "reason": reason,
         }))
 
