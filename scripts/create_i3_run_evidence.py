@@ -48,6 +48,7 @@ def _identity_from_env() -> dict[str, Any]:
         "run_number": "GITHUB_RUN_NUMBER",
         "head_sha": "GITHUB_SHA",
         "workflow_path": "I3_WORKFLOW_PATH",
+        "workflow_id": "I3_WORKFLOW_ID",
         "runner_os": "RUNNER_OS",
         "job": "GITHUB_JOB",
     }
@@ -61,7 +62,7 @@ def _identity_from_env() -> dict[str, Any]:
             values[key] = value
     if missing:
         raise ValueError("missing GitHub identity environment: " + ", ".join(missing))
-    for key in ("run_id", "run_attempt", "run_number"):
+    for key in ("run_id", "run_attempt", "run_number", "workflow_id"):
         if not values[key].isdigit() or int(values[key]) < 1:
             raise ValueError(f"invalid {key}")
         values[key] = int(values[key])
@@ -152,6 +153,7 @@ def assess_run_binding(
             (identity.get("workflow_path"), expected_workflow_path),
             (identity.get("repository"), (run.get("repository") or {}).get("full_name")),
             (identity.get("workflow_path"), run.get("path")),
+            (identity.get("workflow_id"), run.get("workflow_id")),
             (identity.get("run_id"), run.get("id")),
             (identity.get("run_attempt"), run.get("run_attempt")),
             (identity.get("run_number"), run.get("run_number")),
@@ -161,7 +163,8 @@ def assess_run_binding(
             (artifact_claim.get("digest"), artifact.get("digest")),
             (identity.get("run_id"), (artifact.get("workflow_run") or {}).get("id")),
             (identity.get("head_sha"), (artifact.get("workflow_run") or {}).get("head_sha")),
-            (identity.get("repository"), (artifact.get("workflow_run") or {}).get("head_repository", {}).get("full_name")),
+            ((run.get("repository") or {}).get("id"), (artifact.get("workflow_run") or {}).get("repository_id")),
+            ((run.get("repository") or {}).get("id"), (artifact.get("workflow_run") or {}).get("head_repository_id")),
         )
         for claimed, observed in expected_pairs:
             if claimed is None or observed is None:
