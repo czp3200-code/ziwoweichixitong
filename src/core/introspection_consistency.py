@@ -18,8 +18,8 @@ REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
 _OBSERVATION_FIELDS = (
-    "key", "value", "cycle", "schema_version", "observed_at",
-    "status", "error", "evidence_ref",
+    "observation_id", "source", "key", "value", "cycle",
+    "schema_version", "observed_at", "status", "error", "evidence_ref",
 )
 _MISSING = object()
 
@@ -226,6 +226,14 @@ def _snapshot_observation(item: Any):
         except Exception as exc:
             return None, f"Observation attribute {field} failed: {type(exc).__name__}"
 
+    if type(snapshot["observation_id"]) is not str:
+        return None, "Observation observation_id is not a string"
+    try:
+        uuid.UUID(snapshot["observation_id"])
+    except (ValueError, AttributeError, TypeError):
+        return None, "Observation observation_id is not a UUID"
+    if snapshot["source"] != "loop.snapshot":
+        return None, "Observation source is not loop.snapshot"
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
     if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
