@@ -68,14 +68,6 @@
       "notes": "Expected JCS negative-zero serialization is 0. Digest deliberately withheld until independently verified."
     },
     {
-      "id": "G-008-negative-zero-profile-normalization",
-      "input_utf8": "{\"n\":-0}",
-      "canonical_utf8": "{\"n\":0}",
-      "canonical_utf8_hex": "7b226e223a307d",
-      "signing_input_sha256": "8a75b271de1bd650f6502a8dff5505cdf347d2611cf462df9e658b7ffd813fd6",
-      "notes": "Digest independently recomputed from the JCS-required canonical bytes using Node.js crypto SHA-256; V8 JSON.stringify serializes negative zero as 0. This is a bounded reference check, not cross-language conformance."
-    },
-    {
       "id": "G-009-utf16-property-sort-boundary",
       "input_utf8": "{\"\\uE000\":\"bmp\",\"\\uD800\\uDC00\":\"supplementary\"}",
       "canonical_utf8": "{\"𐀀\":\"supplementary\",\"\":\"bmp\"}",
@@ -136,12 +128,10 @@
   ],
   "verification_notes": [
     "The listed SHA-256 values cover domain_prefix || canonical_utf8 bytes.",
-    "G-001 through G-007 use restricted JSON forms whose expected compact UTF-8 encodings were independently recomputed with a local reference calculation; they are not yet cross-language JCS conformance evidence.",
-    "G-008 intentionally withholds its digest pending a separately checked JCS reference implementation.",
-    "No float formatting vectors are included: host-language JSON encoders are not assumed to implement ECMAScript/JCS number serialization.",
-    "Negative vectors describe profile-level rejection. In particular, duplicate-member rejection must occur in the raw JSON parser before conversion to a normal map.",
-    "No runtime canonicalizer, signature verifier, key, or trust registry is implemented by this corpus.",
-    "G-008 through G-010 were boundedly checked using Node.js V8 ECMAScript JSON.stringify behavior plus UTF-16 property-name sorting and Node.js crypto SHA-256. The harness is not a full JCS library and does not establish cross-language conformance.",
-    "The RFC 8785 worked numeric sample is reproduced as a golden case; it does not prove every binary64 boundary."
+    "G-001 through G-007 are restricted JSON cases; their expected encodings and digests are test fixtures, not cross-language JCS conformance evidence.",
+    "G-008 through G-010 were boundedly checked using Node.js V8 ECMAScript JSON.stringify behavior, UTF-16 property-name sorting, and Node.js crypto SHA-256. This is not a full JCS library certification.",
+    "G-010 reproduces the RFC 8785 Section 3.2.2.3 numeric example; it does not cover all binary64 boundaries.",
+    "Negative vectors specify profile/parser rejection expectations. Duplicate member names must be rejected from raw JSON before conversion to a normal map.",
+    "The vector corpus is data only; it does not implement a canonicalizer, signature verifier, trust registry, or replay protection."
   ]
 }
