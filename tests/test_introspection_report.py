@@ -184,5 +184,83 @@ class ReportTests(unittest.TestCase):
             build_report(batch(), generated_at="2026-12-13T00:00:00Z")
 
 
+    def test_corrupted_observation_contract_is_invalid_and_suppresses_all_facts(self):
+        corruptions = []
+        for field, value in (
+            ("schema_version", "9.9"),
+            ("status", "invented"),
+            ("source", "forged.source"),
+            ("observation_id", "not-a-uuid"),
+            ("observed_at", "2026-12-13T00:00:01+00:00"),
+            ("cycle", True),
+            ("value", "true"),
+        ):
+            item = batch()[0]
+            object.__setattr__(item, field, value)
+            corruptions.append((field, item))
+
+        for field, item in corruptions:
+            with self.subTest(field=field):
+                records = (item,) + batch()[1:]
+                report = build_report(records, generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("observation[0]:" in issue for issue in report.batch_issues))
+
+    def test_corrupted_value_cycle_and_hostile_mapping_are_invalid_not_exceptions(self):
+        cyclic = batch()[0]
+        cycle = []
+        cycle.append(cycle)
+        object.__setattr__(cyclic, "value", cycle)
+
+        class HostileMapping(dict):
+            def __iter__(self):
+                raise RuntimeError("iteration failed")
+
+        hostile = batch()[0]
+        object.__setattr__(hostile, "value", HostileMapping({"bad": True}))
+
+        for item in (cyclic, hostile):
+            with self.subTest(value_type=type(item.value).__name__):
+                report = build_report((item,) + batch()[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("Observation value" in issue for issue in report.batch_issues))
+
+    def test_observation_attribute_failure_is_classified_without_raising(self):
+        item = batch()[0]
+        original_getattribute = Observation.__getattribute__
+
+        def hostile_getattribute(instance, name):
+            if instance is item and name == "key":
+                raise RuntimeError("corrupted attribute")
+            return original_getattribute(instance, name)
+
+        with patch.object(Observation, "__getattribute__", hostile_getattribute):
+            report = build_report((item,) + batch()[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("attribute key failed" in issue for issue in report.batch_issues))
+
+    def test_non_observation_and_iterator_failure_are_invalid_not_exceptions(self):
+        report = build_report((object(),) + batch()[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("not an I1 Observation" in issue for issue in report.batch_issues))
+
+        class BrokenIterator:
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                raise RuntimeError("iterator failed")
+
+        failed = build_report(BrokenIterator(), generated_at=NOW)
+        self.assertEqual(failed.batch_status, "invalid")
+        self.assertEqual(failed.facts, ())
+        self.assertTrue(any("observation iteration failed" in issue
+                            for issue in failed.batch_issues))
+
+
 if __name__ == "__main__":
     unittest.main()
