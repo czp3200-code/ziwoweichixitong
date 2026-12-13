@@ -617,6 +617,15 @@ class CheckerTests(unittest.TestCase):
         self._assert_result_groups_are_well_formed(stale_unknown_result)
 
     def test_report_entry_collections_are_bounded_before_classification(self):
+        entry_limit = 2 * len(KEYS)
+
+        boundary_facts = (self.report.facts[0],) * entry_limit
+        boundary_facts_report = replace(self.report, facts=boundary_facts)
+        boundary_facts_result = check_report(self.observations, boundary_facts_report)
+        self.assertFalse(any(
+            item["field"] == "facts.count" for item in boundary_facts_result.mismatches
+        ))
+
         oversized_facts = list(self.report.facts) + [self.report.facts[0]] * (len(KEYS) + 3)
         facts_report = replace(self.report, facts=tuple(oversized_facts))
         facts_result = check_report(self.observations, facts_report)
@@ -627,6 +636,15 @@ class CheckerTests(unittest.TestCase):
         stale = replace(self.observations[0], status="stale", error="stale evidence")
         stale_observations = (stale,) + self.observations[1:]
         stale_report = build_report(stale_observations, generated_at=NOW)
+
+        boundary_unknowns = (stale_report.unknowns[0],) * entry_limit
+        boundary_unknowns_report = replace(stale_report, unknowns=boundary_unknowns)
+        boundary_unknowns_result = check_report(stale_observations, boundary_unknowns_report)
+        self.assertFalse(any(
+            item["field"] == "unknowns.count"
+            for item in boundary_unknowns_result.mismatches
+        ))
+
         oversized_unknowns = list(stale_report.unknowns) + [stale_report.unknowns[0]] * (2 * len(KEYS) + 3)
         unknowns_report = replace(stale_report, unknowns=tuple(oversized_unknowns))
         unknowns_result = check_report(stale_observations, unknowns_report)
