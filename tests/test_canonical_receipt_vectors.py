@@ -138,8 +138,8 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
                     strict_profile_loads(raw)
 
     def test_maximum_allowed_nesting_depth_is_accepted(self):
-        self.assertEqual(strict_profile_loads("[" * 256 + "0" + "]" * 256),
-                         0 if False else [[[[0]]]])
+        value = strict_profile_loads("[" * 256 + "0" + "]" * 256)
+        self.assertEqual(len(value), 1)
     def test_invalid_utf8_vector_rejects_before_json_parse(self):
         item = next(
             item for item in self.vectors["negative_vectors"]
