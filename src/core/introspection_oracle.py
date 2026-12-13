@@ -228,10 +228,10 @@ def evaluate_oracle(
         not isinstance(item, Unknown) for item in report.unknowns
     ):
         return OracleResult(
-            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            report_id=report_id,
             matches=(),
             mismatches=(),
-            unknowns=(_entry("unknown", report.report_id, None,
+            unknowns=(_entry("unknown", report_id, None,
                              "report unknowns do not match the frozen Unknown tuple contract"),),
             unsupported_claims=(),
         )
