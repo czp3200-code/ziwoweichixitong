@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T28: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T29: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -76,7 +76,7 @@ class OracleTests(unittest.TestCase):
         result = self.evaluate()
         self.assertEqual(len(result.matches), 1)
         self.assertEqual(result.matches[0]["kind"], "match")
-        self.assertEqual(result.matches[0]["report_id"], "report-i3-test")
+        self.assertEqual(result.matches[0]["report_id"], "00000000-0000-4000-8000-000000000003")
         self.assertFalse(result.mismatches)
         self.assertFalse(result.unknowns)
 
@@ -315,7 +315,21 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(len(result.matches), 1)
         self.assertFalse(result.unsupported_claims)
 
-    def test_i3_t28_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t28_int_and_float_are_not_equal(self):
+        fact = Fact(
+            key="metabolism.disk_free_gb", value=1, cycle=1,
+            schema_version=SCHEMA_VERSION, observed_at=STAMP,
+            evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00",
+        )
+        record = evidence(
+            1.0, key="metabolism.disk_free_gb",
+            evidence_ref="sensor://storage/reading/1",
+        )
+        result = self.evaluate(target=report(facts=(fact,)), records=[record])
+        self.assertFalse(result.matches)
+        self.assertEqual(len(result.mismatches), 1)
+
+    def test_i3_t29_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
