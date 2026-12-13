@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from src.core import introspection, loop
 from src.core.introspection_oracle import OracleEvidence, evaluate_oracle
 
 
@@ -70,7 +71,7 @@ class OracleTests(unittest.TestCase):
             evidence(source_id="loop.snapshot"),
         ]
         result = self.evaluate(records=records,
-                               trusted_source_ids={"loop.snapshot"})
+                               trusted_source_ids={"loop.snapshot", "independent.sensor"})
         self.assertFalse(result.matches)
         self.assertTrue(any("trusted independent-source" in item["reason"]
                             for item in result.unknowns))
@@ -174,7 +175,6 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(result.unknowns)
 
     def test_i3_t16_oracle_does_not_read_files_collect_observations_or_run_cycle(self):
-        from src.core import introspection, loop
         with (
             patch("builtins.open", side_effect=AssertionError("file access forbidden")),
             patch("io.open", side_effect=AssertionError("file access forbidden")),
