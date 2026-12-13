@@ -134,7 +134,7 @@ def _is_supervised_snapshot_ref(value: str) -> bool:
 
 
 def _entry(kind: str, report_id: str | None, key: Any, reason: str,
-           evidence: Any = None) -> dict[str, Any]:
+           evidence: Any = None) -> Mapping[str, Any]:
     return MappingProxyType({
         "kind": kind,
         "report_id": report_id,
@@ -256,10 +256,10 @@ def evaluate_oracle(
             unsupported_claims=(),
         )
 
-    matches: list[dict[str, Any]] = []
-    mismatches: list[dict[str, Any]] = []
-    unknowns: list[dict[str, Any]] = []
-    unsupported: list[dict[str, Any]] = []
+    matches: list[Mapping[str, Any]] = []
+    mismatches: list[Mapping[str, Any]] = []
+    unknowns: list[Mapping[str, Any]] = []
+    unsupported: list[Mapping[str, Any]] = []
 
     try:
         facts = tuple(_get(report, "facts", ()) or ())
