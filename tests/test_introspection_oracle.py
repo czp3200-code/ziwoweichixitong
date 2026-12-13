@@ -445,6 +445,26 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertTrue(result.unknowns)
 
+    def test_i3_t46_supervised_evidence_is_rejected_before_verifier_call(self):
+        cases = (
+            evidence(source_id="loop.snapshot"),
+            evidence(evidence_ref="sensor://device-a/state%252Fsnapshot.json%2540latest"),
+        )
+        for candidate in cases:
+            calls = []
+            result = self.evaluate(
+                records=[candidate],
+                trusted_source_ids={"loop.snapshot", "independent.sensor"},
+                evidence_verifier=lambda item: calls.append(item) or True,
+            )
+            with self.subTest(source_id=candidate.source_id, evidence_ref=candidate.evidence_ref):
+                self.assertFalse(result.matches)
+                self.assertEqual(calls, [])
+                self.assertTrue(any(
+                    "reuses the supervised snapshot source" in item["reason"]
+                    for item in result.unknowns
+                ))
+
     def test_i3_t36_complete_report_with_batch_issues_is_unknown(self):
         target = replace(report(), batch_issues=("inconsistent batch metadata",))
         result = self.evaluate(target=target)
