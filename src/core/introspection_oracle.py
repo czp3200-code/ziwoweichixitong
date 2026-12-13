@@ -229,6 +229,17 @@ def evaluate_oracle(
     if type(report_id) is not str or not report_id.strip() or not _is_uuid(report_id):
         report_id = None
 
+    # Capture report metadata used after verifier callbacks. Frozen dataclasses
+    # can still be changed with object.__setattr__, so later checks must not
+    # reread caller-owned report fields after crossing the callback boundary.
+    report_source_cycle = report.source_cycle
+    report_source_observed_at = report.source_observed_at
+    report_source_evidence = report.source_evidence
+    report_schema_version = report.report_schema_version
+    report_generated_at = report.generated_at
+    report_batch_status = report.batch_status
+    report_batch_issues = report.batch_issues
+
     if type(report.facts) is not tuple or any(
         not isinstance(item, Fact) for item in report.facts
     ):
@@ -251,7 +262,7 @@ def evaluate_oracle(
                              "report unknowns do not match the frozen Unknown tuple contract"),),
             unsupported_claims=(),
         )
-    if type(report.batch_issues) is not tuple:
+    if type(report_batch_issues) is not tuple:
         return OracleResult(
             report_id=report_id,
             matches=(),
@@ -313,25 +324,25 @@ def evaluate_oracle(
     if not facts and not unknowns:
         unknowns.append(_entry("unknown", report_id, None, "report contains no facts"))
 
-    batch_status = report.batch_status
+    batch_status = report_batch_status
     policy_error = None
     if report_id is None:
         policy_error = "report_id is unavailable; result cannot be traced"
-    elif report.report_schema_version != REPORT_SCHEMA_VERSION:
+    elif report_schema_version != REPORT_SCHEMA_VERSION:
         policy_error = "unsupported introspection report schema version"
-    elif report.source_cycle is not None and (
-        type(report.source_cycle) is not int or report.source_cycle < 0
+    elif report_source_cycle is not None and (
+        type(report_source_cycle) is not int or report_source_cycle < 0
     ):
         policy_error = "report source_cycle is invalid"
-    elif _parse_aware_time(report.source_observed_at) is None:
+    elif _parse_aware_time(report_source_observed_at) is None:
         policy_error = "report source_observed_at is missing or timezone-naive"
-    elif type(report.source_evidence) is not tuple or any(
-        type(ref) is not str or not ref.strip() for ref in report.source_evidence
+    elif type(report_source_evidence) is not tuple or any(
+        type(ref) is not str or not ref.strip() for ref in report_source_evidence
     ):
         policy_error = "report source_evidence is malformed"
     elif batch_status != "complete":
         policy_error = "report batch is not complete"
-    elif report.batch_issues:
+    elif report_batch_issues:
         policy_error = "complete report contains batch_issues"
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         policy_error = "an explicit timezone-aware evaluation time is required"
@@ -340,7 +351,7 @@ def evaluate_oracle(
     elif not isinstance(max_report_age, timedelta) or max_report_age <= timedelta(0):
         policy_error = "an explicit positive max_report_age policy is required"
     else:
-        generated = _parse_aware_time(report.generated_at)
+        generated = _parse_aware_time(report_generated_at)
         if generated is None:
             policy_error = "report generated_at is missing or timezone-naive"
         else:
@@ -454,16 +465,16 @@ def evaluate_oracle(
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact has no valid evidence reference"))
             continue
-        if fact_evidence_ref not in report.source_evidence:
+        if fact_evidence_ref not in report_source_evidence:
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact evidence reference is absent from report source_evidence"))
             continue
         fact_cycle = _get(fact, "cycle")
-        if type(fact_cycle) is not type(report.source_cycle) or fact_cycle != report.source_cycle:
+        if type(fact_cycle) is not type(report_source_cycle) or fact_cycle != report_source_cycle:
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact cycle differs from report source_cycle"))
             continue
-        if _get(fact, "observed_at") != report.source_observed_at:
+        if _get(fact, "observed_at") != report_source_observed_at:
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact observed_at differs from report source_observed_at"))
             continue
