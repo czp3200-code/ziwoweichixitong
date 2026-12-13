@@ -64,19 +64,22 @@ def _thaw_json(value: Any) -> Any:
 
 def _strict_equal(left: Any, right: Any) -> bool:
     """Strict JSON equality: bool differs from int and arrays preserve order."""
-    if left is None or right is None:
-        return left is None and right is None
-    if type(left) in (bool, int, float, str):
-        return type(left) is type(right) and left == right
-    if isinstance(left, Mapping) and isinstance(right, Mapping):
-        if set(left) != set(right):
-            return False
-        return all(_strict_equal(left[key], right[key]) for key in left)
-    if type(left) in (tuple, list) and type(right) in (tuple, list):
-        return len(left) == len(right) and all(
-            _strict_equal(a, b) for a, b in zip(left, right)
-        )
-    return False
+    try:
+        if left is None or right is None:
+            return left is None and right is None
+        if type(left) in (bool, int, float, str):
+            return type(left) is type(right) and left == right
+        if isinstance(left, Mapping) and isinstance(right, Mapping):
+            if set(left) != set(right):
+                return False
+            return all(_strict_equal(left[key], right[key]) for key in left)
+        if type(left) in (tuple, list) and type(right) in (tuple, list):
+            return len(left) == len(right) and all(
+                _strict_equal(a, b) for a, b in zip(left, right)
+            )
+        return False
+    except Exception:
+        return False
 
 
 def _get(value: Any, name: str, default: Any = None) -> Any:
@@ -177,6 +180,24 @@ def evaluate_oracle(
         facts = ()
         unknowns.append(_entry("unknown", report_id, None, "report facts unavailable"))
 
+    try:
+        report_unknowns = tuple(_get(report, "unknowns", ()) or ())
+    except Exception:
+        report_unknowns = ()
+        unknowns.append(_entry("unknown", report_id, None, "report unknowns unavailable"))
+    for item in report_unknowns:
+        key = _get(item, "key")
+        reason = _get(item, "reason") or _get(item, "status") or "report fact is unknown"
+        unknowns.append({
+            "kind": "unknown",
+            "report_id": report_id,
+            "key": key,
+            "evidence_id": None,
+            "source_id": None,
+            "evidence_ref": _get(item, "evidence_ref"),
+            "reason": str(reason),
+        })
+
     if not facts and not unknowns:
         unknowns.append(_entry("unknown", report_id, None, "report contains no facts"))
 
@@ -244,6 +265,23 @@ def evaluate_oracle(
         for item in candidates:
             if not isinstance(item, OracleEvidence):
                 invalid_reasons.append((item, "evidence is not a validated OracleEvidence record"))
+                continue
+            required_text = (
+                item.evidence_id, item.source_id, item.observed_at,
+                item.key, item.evidence_ref,
+            )
+            if any(type(value) is not str or not value.strip() for value in required_text):
+                invalid_reasons.append((item, "evidence metadata was corrupted after validation"))
+                continue
+            if item.key not in FIELD_VALIDATORS:
+                invalid_reasons.append((item, "evidence key is outside the frozen I1 field contract"))
+                continue
+            try:
+                if not FIELD_VALIDATORS[item.key](_thaw_json(item.value)):
+                    invalid_reasons.append((item, "evidence value violates the frozen I1 field contract"))
+                    continue
+            except Exception:
+                invalid_reasons.append((item, "evidence value could not be validated"))
                 continue
             if id_counts.get(item.evidence_id, 0) != 1:
                 invalid_reasons.append((item, "duplicate evidence_id"))
