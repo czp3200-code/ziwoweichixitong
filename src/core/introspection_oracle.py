@@ -332,7 +332,7 @@ def evaluate_oracle(
 
         report_value = _get(fact, "value")
         try:
-            if not FIELD_VALIDATORS[key](report_value):
+            if not FIELD_VALIDATORS[key](_thaw_json(report_value)):
                 unsupported.append(_entry(
                     "unsupported_claim", report_id, key,
                     "report fact value violates the frozen I1 field contract",
