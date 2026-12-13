@@ -1,5 +1,6 @@
 """Targeted I2 report-builder contract and side-effect tests."""
 import unittest
+from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -96,6 +97,28 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.batch_status, "invalid")
         self.assertEqual(report.facts, ())
         self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
+
+    def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
+        class InfiniteMapping(Mapping):
+            def __iter__(self):
+                index = 0
+                while True:
+                    yield f"key-{index}"
+                    index += 1
+
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, key):
+                return None
+
+        records = batch()
+        corrupted = records[0]
+        object.__setattr__(corrupted, "value", InfiniteMapping())
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
 
     def test_unbounded_observation_iterable_is_stopped_at_contract_limit(self):
         first = batch()[0]
