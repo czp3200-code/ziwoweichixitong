@@ -41,7 +41,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Install pinned independent Node JCS implementation
         run: npm install --prefix .ci/jcs-node --no-save --package-lock=false --ignore-scripts canonicalize@5.1.0
       - name: Run complete unittest suite
