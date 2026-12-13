@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T33: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T34: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -377,7 +377,22 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertTrue(result.unknowns)
 
-    def test_i3_t33_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t33_same_report_key_cannot_be_fact_and_unknown(self):
+        target = replace(
+            report(),
+            unknowns=(
+                Unknown(
+                    key="system.alive", status="stale",
+                    reason="same key marked unknown", evidence_ref="state/snapshot.json",
+                ),
+            ),
+        )
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("both fact and unknown" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t34_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
