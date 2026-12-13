@@ -84,7 +84,7 @@ jobs:
           ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
         run: |
           set -euo pipefail
-          metadata="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${ARTIFACT_NAME}\") | [.id, .digest] | @tsv")"
+          metadata="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${ARTIFACT_NAME}\") | [.id, .digest] | @tsv")"
           test -n "$metadata"
           IFS=$'\t' read -r artifact_id artifact_digest <<< "$metadata"
           test -n "$artifact_id"
