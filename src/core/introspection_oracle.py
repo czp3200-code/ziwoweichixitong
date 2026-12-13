@@ -174,11 +174,13 @@ class OracleEvidence:
 
 @dataclass(frozen=True)
 class OracleResult:
+    """Immutable, claim-level evaluation output; not an authorization verdict."""
+
     report_id: str | None
-    matches: tuple[dict[str, Any], ...]
-    mismatches: tuple[dict[str, Any], ...]
-    unknowns: tuple[dict[str, Any], ...]
-    unsupported_claims: tuple[dict[str, Any], ...]
+    matches: tuple[Mapping[str, Any], ...]
+    mismatches: tuple[Mapping[str, Any], ...]
+    unknowns: tuple[Mapping[str, Any], ...]
+    unsupported_claims: tuple[Mapping[str, Any], ...]
 
 
 def evaluate_oracle(
