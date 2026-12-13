@@ -187,9 +187,6 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
             unsupported.append(_entry("unsupported_claim", key, "fact.status", "ok",
                                       observation.status,
                                       "non-ok Observation cannot support a fact"))
-            unknowns.append(_entry("unknown", key, "source_status",
-                                   observation.status, observation.status,
-                                   "source evidence is not an established fact"))
             continue
         expected = expected_facts[key]
         for field in ("value", "cycle", "schema_version", "observed_at", "evidence_ref"):
