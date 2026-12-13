@@ -199,7 +199,7 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(any(
             item["key"] == "metabolism.mem_available_mb"
             and item["kind"] == "unknown"
-            and "expired" in item["reason]
+            and "expired" in item["reason"]
             for item in result.unknowns
         ))
 
