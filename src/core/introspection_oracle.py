@@ -103,6 +103,11 @@ def _parse_aware_time(value: Any) -> datetime | None:
         return None
 
 
+def _is_supervised_snapshot_ref(value: str) -> bool:
+    normalized = value.replace("\\", "/").lower()
+    return any(prefix in normalized for prefix in _FORBIDDEN_EVIDENCE_PREFIXES)
+
+
 def _entry(kind: str, report_id: str | None, key: Any, reason: str,
            evidence: Any = None) -> dict[str, Any]:
     return {
@@ -289,7 +294,7 @@ def evaluate_oracle(
             if item.source_id not in trusted:
                 invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
                 continue
-            if item.source_id in _FORBIDDEN_SOURCE_IDS or item.evidence_ref.startswith(_FORBIDDEN_EVIDENCE_PREFIXES):
+            if item.source_id in _FORBIDDEN_SOURCE_IDS or _is_supervised_snapshot_ref(item.evidence_ref):
                 invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
                 continue
             observed = _parse_aware_time(item.observed_at)
