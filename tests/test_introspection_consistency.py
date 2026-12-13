@@ -13,7 +13,7 @@ from unittest.mock import patch
 from src.core import introspection
 from src.core.introspection import FIELD_MAP, Observation
 from src.core.introspection_report import build_report
-from src.core.introspection_consistency import check_report
+from src.core.introspection_consistency import check_report, _strict_equal
 
 NOW = datetime(2026, 12, 13, tzinfo=timezone.utc)
 KEYS = [key for key, _ in FIELD_MAP]
@@ -615,6 +615,25 @@ class CheckerTests(unittest.TestCase):
             for item in stale_unknown_result.unsupported_claims
         ))
         self._assert_result_groups_are_well_formed(stale_unknown_result)
+
+    def test_report_value_comparison_has_an_independent_depth_limit(self):
+        nested_list_left = True
+        nested_list_right = False
+        nested_mapping_left = "leaf"
+        nested_mapping_right = "other"
+        for _ in range(256):
+            nested_list_left = [nested_list_left]
+            nested_list_right = [nested_list_right]
+            nested_mapping_left = {"nested": nested_mapping_left}
+            nested_mapping_right = {"nested": nested_mapping_right}
+
+        previous_limit = sys.getrecursionlimit()
+        try:
+            sys.setrecursionlimit(150)
+            self.assertFalse(_strict_equal(nested_list_left, nested_list_right))
+            self.assertFalse(_strict_equal(nested_mapping_left, nested_mapping_right))
+        finally:
+            sys.setrecursionlimit(previous_limit)
 
     def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
         corrupted = replace(self.observations[0])
