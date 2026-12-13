@@ -618,16 +618,18 @@ class CheckerTests(unittest.TestCase):
 
     def test_report_entry_collections_are_bounded_before_classification(self):
         oversized_facts = list(self.report.facts) + [self.report.facts[0]] * (len(KEYS) + 3)
-        oversized_unknowns = list(self.report.unknowns) + [self.report.unknowns[0]] * (len(KEYS) + 3)
-
         facts_report = replace(self.report, facts=tuple(oversized_facts))
         facts_result = check_report(self.observations, facts_report)
         self.assertTrue(any(
             item["field"] == "facts.count" for item in facts_result.mismatches
         ))
 
-        unknowns_report = replace(self.report, unknowns=tuple(oversized_unknowns))
-        unknowns_result = check_report(self.observations, unknowns_report)
+        stale = replace(self.observations[0], status="stale", error="stale evidence")
+        stale_observations = (stale,) + self.observations[1:]
+        stale_report = build_report(stale_observations, generated_at=NOW)
+        oversized_unknowns = list(stale_report.unknowns) + [stale_report.unknowns[0]] * (len(KEYS) + 3)
+        unknowns_report = replace(stale_report, unknowns=tuple(oversized_unknowns))
+        unknowns_result = check_report(stale_observations, unknowns_report)
         self.assertTrue(any(
             item["field"] == "unknowns.count" for item in unknowns_result.mismatches
         ))
