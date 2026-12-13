@@ -27,8 +27,9 @@ jobs:
           python -m unittest discover -s tests -v 2>&1 | tee "i2-cross-platform-tests-${{ runner.os }}.log"
       - name: Record cross-platform audit evidence
         if: always()
-        shell: python
+        shell: bash
         run: |
+          python - <<'PY'
           import hashlib
           import pathlib
           import subprocess
@@ -81,6 +82,7 @@ jobs:
           pathlib.Path("i2-cross-platform-audit-" + __import__("platform").system() + ".log").write_text(
               "\n".join(lines) + "\n", encoding="utf-8"
           )
+          PY
       - name: Upload test and audit logs
         if: always()
         uses: actions/upload-artifact@v4
