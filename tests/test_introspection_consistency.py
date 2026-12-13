@@ -255,7 +255,7 @@ class CheckerTests(unittest.TestCase):
         self._assert_result_groups_are_well_formed(result)
 
     def test_oversized_json_array_is_rejected_by_container_limit(self):
-        corrupted = replace(self.observations[2])
+        corrupted = self.observations[2]
         object.__setattr__(corrupted, "value", ["disk"] * 4097)
         result = check_report(
             self.observations[:2] + (corrupted,) + self.observations[3:],
