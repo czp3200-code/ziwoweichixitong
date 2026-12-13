@@ -476,9 +476,34 @@ class CheckerTests(unittest.TestCase):
                     x["field"] == "batch_status" and x["expected"] == "invalid"
                     for x in result.matches
                 ))
-                self.assertEqual(result.unsupported_claims, ())
+                if name == "unknown_key":
+                    self.assertTrue(any(
+                        item["field"] == "observation.key"
+                        for item in result.unsupported_claims
+                    ))
+                else:
+                    self.assertEqual(result.unsupported_claims, ())
                 self.assertEqual(result.mismatches, ())
                 self._assert_result_groups_are_well_formed(result)
+
+        stale_unknown_item = replace(self.observations[-1], status="stale",
+                                     error="unknown key stale evidence")
+        object.__setattr__(stale_unknown_item, "key", "invented.stale")
+        stale_unknown_batch = self.observations[:-1] + (stale_unknown_item,)
+        stale_unknown_report = build_report(stale_unknown_batch, generated_at=NOW)
+        self.assertFalse(any(
+            item.key == "invented.stale" for item in stale_unknown_report.unknowns
+        ))
+        stale_unknown_result = check_report(stale_unknown_batch, stale_unknown_report)
+        self.assertEqual(stale_unknown_result.mismatches, ())
+        self.assertTrue(any(
+            item["key"] == "invented.stale" and item["field"] == "observation.key"
+            for item in stale_unknown_result.unsupported_claims
+        ))
+        self.assertFalse(any(
+            item["key"] == "invented.stale" for item in stale_unknown_result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(stale_unknown_result)
 
     def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
         corrupted = replace(self.observations[0])
