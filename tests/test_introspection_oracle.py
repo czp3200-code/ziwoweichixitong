@@ -99,7 +99,7 @@ class OracleTests(unittest.TestCase):
         result = self.evaluate(records=records,
                                trusted_source_ids={"loop.snapshot", "independent.sensor"})
         self.assertFalse(result.matches)
-        self.assertTrue(any("trusted independent-source" in item["reason"]
+        self.assertTrue(any("reuses the supervised snapshot source" in item["reason"]
                             for item in result.unknowns))
 
         copied = evidence(evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00")
