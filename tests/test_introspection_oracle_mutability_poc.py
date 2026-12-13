@@ -90,13 +90,12 @@ class OracleMutabilityExploitPoC(unittest.TestCase):
         self.assertEqual(result.matches[0]["kind"], "match")
         self.assertEqual(result.matches[0]["source_id"], "independent.sensor")
 
-    def test_fact_rejects_cycles_and_non_json_python_objects(self):
+    def test_fact_quarantines_cycles_and_non_json_python_objects(self):
+        from src.core.introspection_report import InvalidJSONValue
         cyclic = []
         cyclic.append(cyclic)
-        with self.assertRaises(ValueError):
-            make_report(value=cyclic)
-        with self.assertRaises(ValueError):
-            make_report(value=object())
+        self.assertIsInstance(make_report(value=cyclic).facts[0].value, InvalidJSONValue)
+        self.assertIsInstance(make_report(value=object()).facts[0].value, InvalidJSONValue)
 
     def test_report_inferences_reject_non_json_python_objects(self):
         with self.assertRaises(ValueError):
