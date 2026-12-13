@@ -11,7 +11,8 @@ from datetime import datetime, timedelta
 from types import MappingProxyType
 from typing import Any
 
-from .introspection import FIELD_VALIDATORS
+from .introspection import FIELD_VALIDATORS, SCHEMA_VERSION
+from .introspection_report import IntrospectionReport, REPORT_SCHEMA_VERSION
 
 _FORBIDDEN_SOURCE_IDS = frozenset({"loop.snapshot", "provided.snapshot"})
 _FORBIDDEN_EVIDENCE_PREFIXES = ("state/snapshot.json", "provided.snapshot")
@@ -170,7 +171,17 @@ def evaluate_oracle(
     and a positive evidence age limit. Missing/invalid policy fails closed.
     No evidence source is inferred or discovered by this function.
     """
-    report_id = _get(report, "report_id")
+    if not isinstance(report, IntrospectionReport):
+        return OracleResult(
+            report_id=None,
+            matches=(),
+            mismatches=(),
+            unknowns=(_entry("unknown", None, None,
+                             "input is not a validated IntrospectionReport"),),
+            unsupported_claims=(),
+        )
+
+    report_id = report.report_id
     if type(report_id) is not str or not report_id.strip():
         report_id = None
 
@@ -210,16 +221,28 @@ def evaluate_oracle(
     if not facts and not unknowns:
         unknowns.append(_entry("unknown", report_id, None, "report contains no facts"))
 
-    batch_status = _get(report, "batch_status")
+    batch_status = report.batch_status
     policy_error = None
     if report_id is None:
         policy_error = "report_id is unavailable; result cannot be traced"
+    elif report.report_schema_version != REPORT_SCHEMA_VERSION:
+        policy_error = "unsupported introspection report schema version"
     elif batch_status != "complete":
         policy_error = "report batch is not complete"
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         policy_error = "an explicit timezone-aware evaluation time is required"
     elif not isinstance(max_age, timedelta) or max_age <= timedelta(0):
         policy_error = "an explicit positive max_age policy is required"
+    else:
+        generated = _parse_aware_time(report.generated_at)
+        if generated is None:
+            policy_error = "report generated_at is missing or timezone-naive"
+        else:
+            report_age = now.astimezone(generated.tzinfo) - generated
+            if report_age < timedelta(0):
+                policy_error = "report generated_at is in the future"
+            elif report_age > max_age:
+                policy_error = "report is expired under the supplied max_age policy"
 
     trusted: set[str] = set()
     if policy_error is None:
@@ -252,6 +275,12 @@ def evaluate_oracle(
         if type(key) is str:
             by_key.setdefault(key, []).append(item)
 
+    fact_key_counts: dict[str, int] = {}
+    for fact in facts:
+        fact_key = _get(fact, "key")
+        if type(fact_key) is str:
+            fact_key_counts[fact_key] = fact_key_counts.get(fact_key, 0) + 1
+
     for fact in facts:
         key = _get(fact, "key")
         if type(key) is not str or key not in FIELD_VALIDATORS:
@@ -263,6 +292,49 @@ def evaluate_oracle(
 
         if policy_error is not None:
             unknowns.append(_entry("unknown", report_id, key, policy_error))
+            continue
+
+        if fact_key_counts.get(key, 0) != 1:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report contains duplicate facts for this key"))
+            continue
+
+        if _get(fact, "schema_version") != SCHEMA_VERSION:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact uses an unsupported I1 schema version"))
+            continue
+
+        report_observed = _parse_aware_time(_get(fact, "observed_at"))
+        if report_observed is None:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact observed_at is missing or timezone-naive"))
+            continue
+        report_fact_age = now.astimezone(report_observed.tzinfo) - report_observed
+        if report_fact_age < timedelta(0):
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact observed_at is in the future"))
+            continue
+        if report_fact_age > max_age:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact is expired under the supplied max_age policy"))
+            continue
+
+        report_value = _get(fact, "value")
+        try:
+            if not FIELD_VALIDATORS[key](report_value):
+                unsupported.append(_entry(
+                    "unsupported_claim", report_id, key,
+                    "report fact value violates the frozen I1 field contract",
+                ))
+                continue
+        except Exception:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact value could not be validated"))
+            continue
+
+        if not _get(fact, "evidence_ref"):
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "report fact has no evidence reference"))
             continue
 
         candidates = by_key.get(key, [])
@@ -334,7 +406,6 @@ def evaluate_oracle(
                 ))
             continue
 
-        report_value = _get(fact, "value")
         if _strict_equal(report_value, first_value):
             for item in valid:
                 matches.append(_entry("match", report_id, key,
