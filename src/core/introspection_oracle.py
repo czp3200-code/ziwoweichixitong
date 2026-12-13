@@ -17,7 +17,6 @@ from .introspection import FIELD_VALIDATORS, SCHEMA_VERSION
 from .introspection_report import IntrospectionReport, REPORT_SCHEMA_VERSION
 
 _FORBIDDEN_SOURCE_IDS = frozenset({"loop.snapshot", "provided.snapshot"})
-_FORBIDDEN_EVIDENCE_PREFIXES = ("state/snapshot.json", "provided.snapshot")
 
 
 def _freeze_json(value: Any, active: set[int] | None = None) -> Any:
@@ -119,7 +118,13 @@ def _normalize_source_id(value: str) -> str:
 
 
 def _is_supervised_snapshot_ref(value: str) -> bool:
-    normalized = unquote(value).replace("\\", "/").casefold()
+    normalized = value
+    for _ in range(5):
+        decoded = unquote(normalized)
+        if decoded == normalized:
+            break
+        normalized = decoded
+    normalized = normalized.replace("\\", "/").casefold()
     return "snapshot.json" in normalized or "provided.snapshot" in normalized
 
 
