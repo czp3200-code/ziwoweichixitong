@@ -117,6 +117,11 @@ def _normalize_source_id(value: str) -> str:
     return value.strip().casefold()
 
 
+def _is_forbidden_source_id(value: str) -> bool:
+    normalized = _normalize_source_id(value)
+    return any(forbidden in normalized for forbidden in _FORBIDDEN_SOURCE_IDS)
+
+
 def _is_supervised_snapshot_ref(value: str) -> bool:
     normalized = value
     for _ in range(5):
@@ -297,7 +302,8 @@ def evaluate_oracle(
                 trusted = {
                     _normalize_source_id(source)
                     for source in supplied_sources
-                } - _FORBIDDEN_SOURCE_IDS
+                    if not _is_forbidden_source_id(source)
+                }
                 if not trusted:
                     policy_error = "no independent Oracle source is registered"
         except Exception:
@@ -444,7 +450,7 @@ def evaluate_oracle(
             if authenticated is not True:
                 invalid_reasons.append((item, "independent evidence authenticity was not verified"))
                 continue
-            if _normalize_source_id(item.source_id) in _FORBIDDEN_SOURCE_IDS or _is_supervised_snapshot_ref(item.evidence_ref):
+            if _is_forbidden_source_id(item.source_id) or _is_supervised_snapshot_ref(item.evidence_ref):
                 invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
                 continue
             observed = _parse_aware_time(item.observed_at)
