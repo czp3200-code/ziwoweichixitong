@@ -60,7 +60,7 @@ def strict_profile_loads(raw):
         text = raw.decode("utf-8", errors="strict")
     else:
         text = raw
-    if text.startswith("\\ufeff"):
+    if text.startswith("\ufeff"):
         raise ValueError("UTF-8 BOM is not permitted")
     value = json.loads(
         text,
@@ -121,7 +121,9 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
 
     def test_utf8_bom_is_rejected(self):
         with self.assertRaises(ValueError):
-            strict_profile_loads(b'\\xef\\xbb\\xbf{"a":1}')
+            strict_profile_loads(b"\xef\xbb\xbf{\"a\":1}")
+        with self.assertRaises(ValueError):
+            strict_profile_loads("\ufeff{\"a\":1}")
 
     def test_unknown_member_vector_is_not_misclassified_as_parser_rejection(self):
         item = next(
