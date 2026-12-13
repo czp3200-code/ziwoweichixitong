@@ -1,0 +1,54 @@
+name: I2 final full repository regression
+
+on:
+  push:
+    branches:
+      - fix/i2-report-builder-observation-validation
+
+jobs:
+  full-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run full repository unittest suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee i2-final-full-tests.log
+      - name: Record audit evidence
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "branch=$(git branch --show-current)"
+            python --version
+            echo "changed_paths:"
+            git diff --name-only 6f069b08759d06f3dd235de209136c6f84e59ed5...HEAD
+            for file in src/core/introspection_consistency.py src/core/introspection_report.py tests/test_introspection_consistency.py tests/test_introspection_report.py; do
+              echo "FILE=$file"
+              sha256sum "$file"
+              stat -c 'MTIME=%y SIZE=%s' "$file"
+            done
+            if [ -d state ]; then
+              echo "state_directory: PRESENT"
+              find state -type f -print0 | sort -z | xargs -0 -r sha256sum
+              find state -type f -printf 'MTIME=%TY-%Tm-%TdT%TH:%TM:%TS SIZE=%s %p\n' | sort
+            else
+              echo "state_directory: ABSENT: state/ is not present in this GitHub checkout"
+            fi
+          } > i2-final-full-audit.log
+      - name: Upload test and audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2-final-full-validation
+          path: |
+            i2-final-full-tests.log
+            i2-final-full-audit.log
+          if-no-files-found: warn
