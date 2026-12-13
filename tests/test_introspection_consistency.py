@@ -142,6 +142,20 @@ class CheckerTests(unittest.TestCase):
                 self.assertTrue(any(x["key"] == KEYS[0] for x in result.unknowns))
                 self.assertEqual(sum(x["key"] == KEYS[0] for x in result.unknowns), 1)
 
+    def test_observation_schema_uses_i1_version_not_report_version(self):
+        with patch("src.core.introspection_consistency.REPORT_SCHEMA_VERSION", "2.0"):
+            result = check_report(self.observations, self.report)
+        self.assertFalse(any(
+            item["field"] == "observation.input" for item in result.unknowns
+        ))
+        self.assertFalse(any(
+            item["field"] == "batch_status" for item in result.mismatches
+        ))
+        self.assertTrue(any(
+            item["field"] == "report_schema_version" for item in result.mismatches
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_report_metadata_tampering_is_detected(self):
         mutations = {
             "report_schema_version": "2.0", "source_cycle": 10,
