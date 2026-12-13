@@ -109,6 +109,15 @@ def _entry(path: Path) -> dict[str, Any]:
 
 def manifest(root: Path) -> dict[str, dict[str, Any]]:
     """Hash regular files without following symlinks or directory junctions."""
+    try:
+        root_before = root.lstat()
+    except OSError as exc:
+        raise RuntimeError(f"Cannot inspect state inventory root: {root}") from exc
+    if not stat.S_ISDIR(root_before.st_mode) or stat.S_ISLNK(root_before.st_mode):
+        raise RuntimeError(f"Inventory root must be a real directory: {root}")
+    if _is_junction(root):
+        raise RuntimeError(f"Inventory root must not be a junction: {root}")
+
     result: dict[str, dict[str, Any]] = {}
     def raise_walk_error(error: OSError) -> None:
         raise RuntimeError(
@@ -130,6 +139,19 @@ def manifest(root: Path) -> dict[str, dict[str, Any]]:
         for name in sorted(filenames):
             child = current_path / name
             result[child.relative_to(root).as_posix()] = _entry(child)
+
+    try:
+        root_after = root.lstat()
+    except OSError as exc:
+        raise RuntimeError(f"Inventory root changed or became inaccessible: {root}") from exc
+    identity_before = (
+        root_before.st_dev, root_before.st_ino, stat.S_IFMT(root_before.st_mode)
+    )
+    identity_after = (
+        root_after.st_dev, root_after.st_ino, stat.S_IFMT(root_after.st_mode)
+    )
+    if identity_after != identity_before or _is_junction(root):
+        raise RuntimeError(f"Inventory root identity changed during traversal: {root}")
     return dict(sorted(result.items()))
 
 
