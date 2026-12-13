@@ -347,9 +347,9 @@ class CheckerTests(unittest.TestCase):
 
     def test_invalid_batch_variants_are_consistently_reconstructed(self):
         empty = ()
-        unknown_key = self.observations[:-1] + (
-            replace(self.observations[-1], key="invented.key"),
-        )
+        unknown_key_item = replace(self.observations[-1])
+        object.__setattr__(unknown_key_item, "key", "invented.key")
+        unknown_key = self.observations[:-1] + (unknown_key_item,)
         mixed_cycle_item = replace(self.observations[0])
         object.__setattr__(mixed_cycle_item, "cycle", mixed_cycle_item.cycle + 1)
         mixed_cycle = (mixed_cycle_item,) + self.observations[1:]
