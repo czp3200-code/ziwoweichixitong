@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Iterable
 
-from .introspection import FIELD_MAP, Observation
+from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation
 
 REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
@@ -103,6 +103,20 @@ def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
         finally:
             active.remove(identity)
     return False
+
+
+
+def _thaw_json_value(value: Any) -> Any:
+    """Restore I1's frozen tuple/mapping representation for its field validators."""
+    if _is_mapping(value):
+        snapshot = _mapping_snapshot(value)
+        if snapshot is None:
+            raise ValueError("invalid mapping")
+        return {key: _thaw_json_value(item) for key, item in snapshot.items()}
+    if type(value) in (tuple, list):
+        return [_thaw_json_value(item) for item in value]
+    return value
+
 
 
 def _valid_observed_at(value: Any) -> bool:
@@ -238,6 +252,14 @@ def _snapshot_observation(item: Any):
         return None, "non-ok Observation value must be None"
     if not _valid_json_value(snapshot["value"]):
         return None, "Observation value is not a finite acyclic JSON value"
+    if snapshot["status"] == "ok" and snapshot["key"] in EXPECTED_KEY_SET:
+        try:
+            validator = FIELD_VALIDATORS[snapshot["key"]]
+            value_is_valid = validator(_thaw_json_value(snapshot["value"]))
+        except Exception:
+            value_is_valid = False
+        if not value_is_valid:
+            return None, f"Observation value violates I1 field contract: {snapshot['key']}"
     return snapshot, None
 
 
