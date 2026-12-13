@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T18: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T27: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -266,7 +266,42 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertTrue(result.unknowns)
 
-    def test_i3_t22_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t22_report_fact_reference_must_be_in_source_evidence(self):
+        fact = replace(report().facts[0], evidence_ref="sensor://unlisted/reference")
+        target = report(facts=(fact,))
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("absent from report source_evidence" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t23_report_fact_cycle_must_match_report_cycle(self):
+        fact = replace(report().facts[0], cycle=2)
+        result = self.evaluate(target=report(facts=(fact,)))
+        self.assertFalse(result.matches)
+        self.assertTrue(any("cycle differs" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t24_report_fact_time_must_match_report_source_time(self):
+        changed = (NOW - timedelta(minutes=2)).isoformat()
+        fact = replace(report().facts[0], observed_at=changed)
+        result = self.evaluate(target=report(facts=(fact,)))
+        self.assertFalse(result.matches)
+        self.assertTrue(any("observed_at differs" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t25_invalid_report_uuid_fails_closed(self):
+        target = replace(report(), report_id="not-a-uuid")
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t26_known_key_with_invalid_value_is_unsupported(self):
+        fact = replace(report().facts[0], value="yes")
+        result = self.evaluate(target=report(facts=(fact,)))
+        self.assertFalse(result.matches)
+        self.assertEqual(len(result.unsupported_claims), 1)
+
+    def test_i3_t27_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
