@@ -153,8 +153,18 @@ def _valid_observed_at(value: Any) -> bool:
         return False
 
 
-def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = None) -> bool:
-    """Compare JSON-shaped values without conflating bool and int or recursing forever."""
+_MAX_COMPARE_DEPTH = 64
+
+
+def _strict_equal(
+    left: Any,
+    right: Any,
+    _seen: set[tuple[int, int]] | None = None,
+    _depth: int = 0,
+) -> bool:
+    """Compare bounded JSON-shaped values without conflating bool and int."""
+    if _depth > _MAX_COMPARE_DEPTH:
+        return False
     if left is right:
         return True
     if left is None or right is None:
@@ -177,14 +187,14 @@ def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = No
             if left_values.keys() != right_values.keys():
                 return False
             return all(
-                _strict_equal(left_values[key], right_values[key], _seen)
+                _strict_equal(left_values[key], right_values[key], _seen, _depth + 1)
                 for key in left_values
             )
 
         if type(left) in (tuple, list) and type(right) in (tuple, list):
             try:
                 return len(left) == len(right) and all(
-                    _strict_equal(a, b, _seen) for a, b in zip(left, right)
+                    _strict_equal(a, b, _seen, _depth + 1) for a, b in zip(left, right)
                 )
             except Exception:
                 return False
