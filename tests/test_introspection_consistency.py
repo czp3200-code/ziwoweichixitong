@@ -345,6 +345,24 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(result.unsupported_claims)
         self._assert_result_groups_are_well_formed(result)
 
+    def test_duplicate_non_ok_observation_key_matches_checker_deduplication(self):
+        first = replace(self.observations[0], status="stale",
+                        value=self.observations[0].value,
+                        error="original stale evidence")
+        duplicate = replace(first, observation_id=str(uuid.UUID(int=100, version=4)),
+                            error="duplicate stale evidence",
+                            evidence_ref="duplicate-evidence")
+        records = (first,) + self.observations[1:] + (duplicate,)
+        report = build_report(records, generated_at=NOW)
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].reason, "original stale evidence")
+        result = check_report(records, report)
+        self.assertEqual(result.mismatches, ())
+        self.assertEqual(result.unsupported_claims, ())
+        self.assertEqual(sum(item["key"] == KEYS[0] for item in result.unknowns), 1)
+        self._assert_result_groups_are_well_formed(result)
+
     def test_invalid_batch_variants_are_consistently_reconstructed(self):
         empty = ()
         unknown_key_item = replace(self.observations[-1])
