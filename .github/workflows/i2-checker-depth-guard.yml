@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - fix/i2-checker-report-depth-guard
+      - fix/i2-report-builder-observation-validation
   pull_request:
     branches:
-      - main
+      - feature/v0.4-introspection-i1
 
 permissions:
   contents: read
