@@ -237,10 +237,10 @@ def evaluate_oracle(
         )
     if type(report.batch_issues) is not tuple:
         return OracleResult(
-            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            report_id=report_id,
             matches=(),
             mismatches=(),
-            unknowns=(_entry("unknown", report.report_id, None,
+            unknowns=(_entry("unknown", report_id, None,
                              "report batch_issues do not match the frozen tuple contract"),),
             unsupported_claims=(),
         )
