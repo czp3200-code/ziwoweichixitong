@@ -712,6 +712,21 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.mismatches)
         self.assertFalse(result.unknowns)
 
+    def test_i3_t54_malformed_report_unknown_cannot_leak_mutable_values(self):
+        external_ref = ["mutable", "reference"]
+        malformed = Unknown(
+            key=["mutable", "key"], status="stale",
+            reason="source unavailable", evidence_ref=external_ref,
+        )
+        target = replace(report(), unknowns=(malformed,))
+        result = self.evaluate(target=target)
+        entry = next(item for item in result.unknowns
+                     if item["reason"] == "source unavailable")
+        external_ref.append("changed")
+        self.assertIsNone(entry["key"])
+        self.assertIsNone(entry["evidence_ref"])
+        self.assertNotIn("changed", repr(entry))
+
     def test_i3_t53_verifier_cannot_mutate_report_metadata(self):
         first = report().facts[0]
         later = Fact(
