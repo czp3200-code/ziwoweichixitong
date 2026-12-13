@@ -273,6 +273,8 @@ def evaluate_oracle(
         policy_error = "report source_evidence is malformed"
     elif batch_status != "complete":
         policy_error = "report batch is not complete"
+    elif report.batch_issues:
+        policy_error = "complete report contains batch_issues"
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         policy_error = "an explicit timezone-aware evaluation time is required"
     elif not isinstance(max_age, timedelta) or max_age <= timedelta(0):
