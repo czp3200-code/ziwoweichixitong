@@ -343,6 +343,8 @@ def build_report(
                         key=key, status="missing",
                         reason="observation absent from batch", evidence_ref=None,
                     ))
+            key_order = {key: index for index, key in enumerate(EXPECTED_KEYS)}
+            unknowns_list.sort(key=lambda item: key_order[item.key])
         facts = tuple(facts_list)
 
     source_evidence = tuple(sorted({
