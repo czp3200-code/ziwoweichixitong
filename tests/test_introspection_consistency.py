@@ -616,6 +616,22 @@ class CheckerTests(unittest.TestCase):
         ))
         self._assert_result_groups_are_well_formed(stale_unknown_result)
 
+    def test_report_entry_collections_are_bounded_before_classification(self):
+        oversized_facts = list(self.report.facts) + [self.report.facts[0]] * (len(KEYS) + 3)
+        oversized_unknowns = list(self.report.unknowns) + [self.report.unknowns[0]] * (len(KEYS) + 3)
+
+        facts_report = replace(self.report, facts=tuple(oversized_facts))
+        facts_result = check_report(self.observations, facts_report)
+        self.assertTrue(any(
+            item["field"] == "facts.count" for item in facts_result.mismatches
+        ))
+
+        unknowns_report = replace(self.report, unknowns=tuple(oversized_unknowns))
+        unknowns_result = check_report(self.observations, unknowns_report)
+        self.assertTrue(any(
+            item["field"] == "unknowns.count" for item in unknowns_result.mismatches
+        ))
+
     def test_report_value_comparison_has_an_independent_depth_limit(self):
         nested_list_left = True
         nested_list_right = False
