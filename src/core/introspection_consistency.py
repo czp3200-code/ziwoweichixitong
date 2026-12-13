@@ -214,7 +214,7 @@ def _snapshot_observation(item: Any):
 
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
-    if snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
+    if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
         return None, "Observation schema_version is unsupported"
     if snapshot["cycle"] is not None and (
         type(snapshot["cycle"]) is not int or snapshot["cycle"] < 0
@@ -222,7 +222,9 @@ def _snapshot_observation(item: Any):
         return None, "Observation cycle is not a non-negative integer or None"
     if not _valid_observed_at(snapshot["observed_at"]):
         return None, "Observation observed_at is not a UTC second-precision timestamp"
-    if snapshot["status"] not in {"ok", "missing", "error", "unsupported", "stale"}:
+    if type(snapshot["status"]) is not str or snapshot["status"] not in {
+        "ok", "missing", "error", "unsupported", "stale"
+    }:
         return None, "Observation status is unsupported"
     if snapshot["error"] is not None and type(snapshot["error"]) is not str:
         return None, "Observation error is not a string or None"
