@@ -232,7 +232,7 @@ def _snapshot_observation(item: Any):
         uuid.UUID(snapshot["observation_id"])
     except (ValueError, AttributeError, TypeError):
         return None, "Observation observation_id is not a UUID"
-    if snapshot["source"] != "loop.snapshot":
+    if type(snapshot["source"]) is not str or snapshot["source"] != "loop.snapshot":
         return None, "Observation source is not loop.snapshot"
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
