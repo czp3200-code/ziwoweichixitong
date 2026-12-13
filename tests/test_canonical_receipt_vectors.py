@@ -100,6 +100,7 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
             "N-004-nan",
             "N-005-positive-infinity",
             "N-008-unpaired-surrogate",
+            "N-009-duplicate-key-escaped-equivalent",
         )
         for vector_id in parser_cases:
             with self.subTest(vector=vector_id):
