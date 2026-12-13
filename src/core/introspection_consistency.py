@@ -82,33 +82,35 @@ def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = No
     if pair in _seen:
         return False
     _seen.add(pair)
-
-    if _is_mapping(left) and _is_mapping(right):
-        left_values = _mapping_snapshot(left)
-        right_values = _mapping_snapshot(right)
-        if left_values is None or right_values is None:
-            return False
-        if left_values.keys() != right_values.keys():
-            return False
-        return all(
-            _strict_equal(left_values[key], right_values[key], _seen)
-            for key in left_values
-        )
-
-    if type(left) in (tuple, list) and type(right) in (tuple, list):
-        try:
-            return len(left) == len(right) and all(
-                _strict_equal(a, b, _seen) for a, b in zip(left, right)
+    try:
+        if _is_mapping(left) and _is_mapping(right):
+            left_values = _mapping_snapshot(left)
+            right_values = _mapping_snapshot(right)
+            if left_values is None or right_values is None:
+                return False
+            if left_values.keys() != right_values.keys():
+                return False
+            return all(
+                _strict_equal(left_values[key], right_values[key], _seen)
+                for key in left_values
             )
+
+        if type(left) in (tuple, list) and type(right) in (tuple, list):
+            try:
+                return len(left) == len(right) and all(
+                    _strict_equal(a, b, _seen) for a, b in zip(left, right)
+                )
+            except Exception:
+                return False
+
+        if type(left) is not type(right):
+            return False
+        try:
+            return bool(left == right)
         except Exception:
             return False
-
-    if type(left) is not type(right):
-        return False
-    try:
-        return bool(left == right)
-    except Exception:
-        return False
+    finally:
+        _seen.discard(pair)
 
 
 def _valid_generated_at(value: Any) -> bool:
