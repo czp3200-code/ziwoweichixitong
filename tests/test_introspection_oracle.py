@@ -402,7 +402,7 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(result.unknowns)
 
         encoded = evidence(
-            evidence_ref="sensor://device-a/state%2Fsnapshot.json%40latest",
+            evidence_ref="sensor://device-a/state%252Fsnapshot.json%2540latest",
         )
         result = self.evaluate(records=[encoded])
         self.assertFalse(result.matches)
