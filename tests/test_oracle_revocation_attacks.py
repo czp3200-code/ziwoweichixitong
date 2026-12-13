@@ -47,6 +47,44 @@ class _MemoryAuthority:
             return True
 
 
+class _MemoryIdempotentAuthority:
+    """In-memory-only model of retrying an ambiguous commit with one request ID."""
+
+    def __init__(self, state: RegistryState):
+        self.state = state
+        self._commits = {}
+        self._lock = threading.Lock()
+
+    def commit(self, idempotency_key: str, expected_sequence: int,
+               expected_digest: str, candidate: RegistryState) -> RegistryState:
+        with self._lock:
+            request_fingerprint = (
+                expected_sequence, expected_digest, candidate.digest
+            )
+            prior = self._commits.get(idempotency_key)
+            if prior is not None:
+                prior_fingerprint, prior_result = prior
+                if prior_fingerprint != request_fingerprint:
+                    raise StateTransitionError(
+                        "idempotency key reused with different request"
+                    )
+                return prior_result
+
+            if (self.state.sequence != expected_sequence
+                    or self.state.digest != expected_digest):
+                raise StateTransitionError("authority head changed")
+            if (candidate.sequence != expected_sequence + 1
+                    or candidate.previous_digest != expected_digest
+                    or not candidate.integrity_ok()):
+                raise StateTransitionError("candidate does not extend authority")
+
+            self.state = candidate
+            self._commits[idempotency_key] = (
+                request_fingerprint, candidate
+            )
+            return candidate
+
+
 class _MemoryConsumer:
     """Test-only contiguous event cursor; deliberately has no persistence."""
 
@@ -171,6 +209,46 @@ class RevocationAttackTests(unittest.TestCase):
         with self.assertRaisesRegex(StateTransitionError, "duplicate"):
             reordered_consumer.apply(event_2)
         self.assertEqual(reordered_consumer.state, state_2)
+
+    def test_commit_ack_lost_retry_returns_same_idempotent_result(self):
+        """A retry after an ambiguous ACK must not allocate a second sequence."""
+        authority = _MemoryIdempotentAuthority(self.genesis)
+        candidate = apply_transition(
+            self.genesis, sequence=1, previous_digest=self.genesis.digest,
+            revoke_ids={"key-A"},
+        )
+
+        committed_but_ack_lost = authority.commit(
+            "request-unique-1", self.genesis.sequence, self.genesis.digest,
+            candidate,
+        )
+        # The caller simulates losing the response and retries the same request.
+        retried = authority.commit(
+            "request-unique-1", self.genesis.sequence, self.genesis.digest,
+            candidate,
+        )
+        self.assertEqual(committed_but_ack_lost, retried)
+        self.assertEqual(authority.state.sequence, 1)
+        self.assertEqual(authority.state.revoked_ids, {"key-A"})
+
+    def test_idempotency_key_cannot_be_reused_for_different_transition(self):
+        authority = _MemoryIdempotentAuthority(self.genesis)
+        first = apply_transition(
+            self.genesis, sequence=1, previous_digest=self.genesis.digest,
+            revoke_ids={"key-A"},
+        )
+        authority.commit(
+            "request-unique-2", self.genesis.sequence, self.genesis.digest, first
+        )
+        conflicting = apply_transition(
+            self.genesis, sequence=1, previous_digest=self.genesis.digest,
+            revoke_ids={"key-B"},
+        )
+        with self.assertRaisesRegex(StateTransitionError, "reused"):
+            authority.commit(
+                "request-unique-2", self.genesis.sequence, self.genesis.digest,
+                conflicting,
+            )
 
     def test_restored_old_instance_and_cache_cannot_claim_current_match(self):
         current = apply_transition(
