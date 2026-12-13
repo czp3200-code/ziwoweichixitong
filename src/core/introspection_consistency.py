@@ -18,6 +18,7 @@ REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
 _MAX_OBSERVATION_COUNT = len(EXPECTED_KEYS)
+_MAX_REPORT_ENTRIES = _MAX_OBSERVATION_COUNT
 _MAX_CONTAINER_ITEMS = 4096
 _OBSERVATION_FIELDS = (
     "observation_id", "source", "key", "value", "cycle",
@@ -415,6 +416,21 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     if type(report_unknowns) not in (tuple, list):
         mismatches.append(_entry("mismatch", None, "unknowns", "sequence", type(report_unknowns).__name__))
         report_unknowns = ()
+
+    # Reports produced by the builder can contain at most one fact or unknown
+    # per I1 field. Bound hostile report collections before inspecting entries.
+    if len(facts) > _MAX_REPORT_ENTRIES:
+        mismatches.append(_entry(
+            "mismatch", None, "facts.count", f"<= {_MAX_REPORT_ENTRIES}",
+            len(facts), "report facts exceed the I1 field-count bound",
+        ))
+        facts = facts[:_MAX_REPORT_ENTRIES]
+    if len(report_unknowns) > _MAX_REPORT_ENTRIES:
+        mismatches.append(_entry(
+            "mismatch", None, "unknowns.count", f"<= {_MAX_REPORT_ENTRIES}",
+            len(report_unknowns), "report unknowns exceed the I1 field-count bound",
+        ))
+        report_unknowns = report_unknowns[:_MAX_REPORT_ENTRIES]
 
     expected_facts, expected_unknowns = {}, {}
     if batch_status != "invalid":
