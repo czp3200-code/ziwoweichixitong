@@ -83,6 +83,15 @@ class ReportAssessmentTests(unittest.TestCase):
                     result, required_claim_ids=expected
                 ).status, AssessmentStatus.UNKNOWN)
 
+    def test_zero_observed_claims_round_trip_as_unknown(self):
+        assessment = assess_oracle_result(
+            OracleResult("r", (), (), (), ()),
+            required_claim_ids=("required",),
+        )
+        self.assertIs(assessment.status, AssessmentStatus.UNKNOWN)
+        self.assertEqual(assessment.observed_claim_ids, ())
+        self.assertEqual(assessment_loads(assessment_dumps(assessment)), assessment)
+
     def test_non_mapping_or_malformed_result_fails_closed(self):
         result = OracleResult("r", (object(),), (), (), ())
         self.assertIs(assess_oracle_result(
