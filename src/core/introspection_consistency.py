@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Iterable
 
-from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation
+from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation, SCHEMA_VERSION
 
 REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
@@ -241,7 +241,7 @@ def _snapshot_observation(item: Any):
         return None, "Observation source is not loop.snapshot"
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
-    if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
+    if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != SCHEMA_VERSION:
         return None, "Observation schema_version is unsupported"
     if snapshot["cycle"] is not None and (
         type(snapshot["cycle"]) is not int or snapshot["cycle"] < 0
