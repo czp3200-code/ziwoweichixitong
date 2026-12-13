@@ -82,6 +82,86 @@
       "canonical_utf8_hex": "7b226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d7d",
       "signing_input_sha256": "19860dd44c19e969da32dac5c60ee3854bc235ec1f1c7aed69d3c296526b8831",
       "notes": "Canonical numeric spellings match RFC 8785 Section 3.2.2.3 worked example; bytes and domain-separated digest recomputed with Node.js."
+    },
+    {
+      "id": "G-011-min-positive-binary64",
+      "input_utf8": "{\"n\":5e-324}",
+      "canonical_utf8": "{\"n\":5e-324}",
+      "canonical_utf8_hex": "7b226e223a35652d3332347d",
+      "signing_input_sha256": "15b3c295516e4b68712651f1fd1788920051c025918ab69041ddce470ca20e65",
+      "notes": "RFC 8785 Appendix B minimum positive binary64 value."
+    },
+    {
+      "id": "G-012-min-negative-binary64",
+      "input_utf8": "{\"n\":-5e-324}",
+      "canonical_utf8": "{\"n\":-5e-324}",
+      "canonical_utf8_hex": "7b226e223a2d35652d3332347d",
+      "signing_input_sha256": "950bedc1174e68c8e6253d67e13003f02c3e57249130b0d0cafc897c41f2af37",
+      "notes": "RFC 8785 Appendix B minimum negative binary64 value."
+    },
+    {
+      "id": "G-013-max-positive-binary64",
+      "input_utf8": "{\"n\":1.7976931348623157e+308}",
+      "canonical_utf8": "{\"n\":1.7976931348623157e+308}",
+      "canonical_utf8_hex": "7b226e223a312e37393736393331333438363233313537652b3330387d",
+      "signing_input_sha256": "3ffc3558a805e600c80f77503a33c00e8f6bbdc32553510021f8976e0bb7e55a",
+      "notes": "RFC 8785 Appendix B maximum finite positive binary64 value."
+    },
+    {
+      "id": "G-014-max-negative-binary64",
+      "input_utf8": "{\"n\":-1.7976931348623157e+308}",
+      "canonical_utf8": "{\"n\":-1.7976931348623157e+308}",
+      "canonical_utf8_hex": "7b226e223a2d312e37393736393331333438363233313537652b3330387d",
+      "signing_input_sha256": "8b979743d6a53066d70743ef56874c3bf8f322b948249d35727dc3c1ec5c297e",
+      "notes": "RFC 8785 Appendix B maximum finite negative binary64 value."
+    },
+    {
+      "id": "G-015-neighbor-below-1e23",
+      "input_utf8": "{\"n\":9.999999999999997e+22}",
+      "canonical_utf8": "{\"n\":9.999999999999997e+22}",
+      "canonical_utf8_hex": "7b226e223a392e393939393939393939393939393937652b32327d",
+      "signing_input_sha256": "3b629dd8694aef9343f41ec6d4e4bb01acb2337c3d03e37f75c3e52a1a9bddb6",
+      "notes": "RFC 8785 Appendix B adjacent representable value below 1e+23."
+    },
+    {
+      "id": "G-016-exact-1e23",
+      "input_utf8": "{\"n\":1e+23}",
+      "canonical_utf8": "{\"n\":1e+23}",
+      "canonical_utf8_hex": "7b226e223a31652b32337d",
+      "signing_input_sha256": "ccc4ffc1b5a8ba86d1ee2b842ece2542f8ced487678a5a3d31d2dac632686b3b",
+      "notes": "RFC 8785 Appendix B serialization boundary at 1e+23."
+    },
+    {
+      "id": "G-017-neighbor-above-1e23",
+      "input_utf8": "{\"n\":1.0000000000000001e+23}",
+      "canonical_utf8": "{\"n\":1.0000000000000001e+23}",
+      "canonical_utf8_hex": "7b226e223a312e30303030303030303030303030303031652b32337d",
+      "signing_input_sha256": "100aa9866efebb2d02bea28302be596a2ab3f59d96001383a6a81412fb1ab247",
+      "notes": "RFC 8785 Appendix B adjacent representable value above 1e+23."
+    },
+    {
+      "id": "G-018-neighbor-below-1e-6",
+      "input_utf8": "{\"n\":9.999999999999997e-7}",
+      "canonical_utf8": "{\"n\":9.999999999999997e-7}",
+      "canonical_utf8_hex": "7b226e223a392e393939393939393939393939393937652d377d",
+      "signing_input_sha256": "b32c5445c51554ca13d73d56cabf4812ed7f5725ba56be3838a028bffa15e847",
+      "notes": "RFC 8785 Appendix B adjacent value below the fixed-decimal 1e-6 threshold."
+    },
+    {
+      "id": "G-019-at-1e-6",
+      "input_utf8": "{\"n\":0.000001}",
+      "canonical_utf8": "{\"n\":0.000001}",
+      "canonical_utf8_hex": "7b226e223a302e3030303030317d",
+      "signing_input_sha256": "5d82663696416ae039fc91e9f9529e212c5e4c59628af32ac7340b572c22c25b",
+      "notes": "RFC 8785 Appendix B fixed-decimal representation at 1e-6."
+    },
+    {
+      "id": "G-020-round-to-even",
+      "input_utf8": "{\"n\":1424953923781206.2}",
+      "canonical_utf8": "{\"n\":1424953923781206.2}",
+      "canonical_utf8_hex": "7b226e223a313432343935333932333738313230362e327d",
+      "signing_input_sha256": "7e2dbc5fd2079c0d1bdf35766ac7084e9a2b44fa4fa2d9d06a7c624a1617d358",
+      "notes": "RFC 8785 Appendix B round-to-even sample."
     }
   ],
   "negative_vectors": [
@@ -132,6 +212,7 @@
     "G-008 through G-010 were boundedly checked using Node.js V8 ECMAScript JSON.stringify behavior, UTF-16 property-name sorting, and Node.js crypto SHA-256. This is not a full JCS library certification.",
     "G-010 reproduces the RFC 8785 Section 3.2.2.3 numeric example; it does not cover all binary64 boundaries.",
     "Negative vectors specify profile/parser rejection expectations. Duplicate member names must be rejected from raw JSON before conversion to a normal map.",
-    "The vector corpus is data only; it does not implement a canonicalizer, signature verifier, trust registry, or replay protection."
+    "The vector corpus is data only; it does not implement a canonicalizer, signature verifier, trust registry, or replay protection.",
+    "G-011 through G-020 reproduce selected finite binary64 edge samples from RFC 8785 Appendix B using decimal/exponent JSON tokens so both implementations parse the values as binary64 numbers; integer-only Appendix B rows outside the proposed safe-integer input profile are intentionally not admitted as profile Golden vectors."
   ]
 }
