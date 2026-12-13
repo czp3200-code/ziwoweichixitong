@@ -169,8 +169,8 @@ def _snapshot_observation(item: Any):
         return None, "Observation observation_id is not a UUID"
     if type(snapshot["source"]) is not str or snapshot["source"] != "loop.snapshot":
         return None, "Observation source is not loop.snapshot"
-    if type(snapshot["key"]) is not str or snapshot["key"] not in FIELD_VALIDATORS:
-        return None, "Observation key is not a supported I1 key"
+    if type(snapshot["key"]) is not str:
+        return None, "Observation key is not a string"
     if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != SCHEMA_VERSION:
         return None, "Observation schema_version is unsupported"
     if snapshot["cycle"] is not None and (
@@ -195,8 +195,13 @@ def _snapshot_observation(item: Any):
     valid_json, detached_value = _json_snapshot(snapshot["value"])
     if not valid_json:
         return None, "Observation value is not a finite acyclic JSON value"
-    if snapshot["status"] == "ok" and not FIELD_VALIDATORS[snapshot["key"]](detached_value):
-        return None, f"Observation value violates I1 field contract: {snapshot['key']}"
+    if snapshot["status"] == "ok" and snapshot["key"] in FIELD_VALIDATORS:
+        try:
+            value_is_valid = FIELD_VALIDATORS[snapshot["key"]](detached_value)
+        except Exception:
+            value_is_valid = False
+        if not value_is_valid:
+            return None, f"Observation value violates I1 field contract: {snapshot['key']}"
     snapshot["value"] = detached_value
     return snapshot, None
 
@@ -218,6 +223,20 @@ def build_report(
 
     if not items:
         issues.append("observation batch is empty")
+        return IntrospectionReport(
+            report_schema_version=REPORT_SCHEMA_VERSION,
+            report_id=str(uuid.uuid4()),
+            generated_at=_utc_timestamp(generated_at),
+            source_cycle=None,
+            source_observed_at=None,
+            source_evidence=(),
+            facts=(),
+            unknowns=(),
+            inferences=(),
+            model_status="not_requested",
+            batch_status="invalid",
+            batch_issues=tuple(issues),
+        )
     keys = [item["key"] for item in items]
     seen: set[str] = set()
     duplicates: list[str] = []
