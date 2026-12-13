@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from reports.audit_i2_runtime import (
-    _decode_output, _is_junction, diff_manifests, manifest,
+    _decode_output, _entry, _is_junction, diff_manifests, manifest,
 )
 
 
@@ -85,6 +85,22 @@ class I2RuntimeAuditHelperTests(unittest.TestCase):
         self.assertEqual(result["mtime_only_changed"], ["time.txt"])
         self.assertEqual(result["mode_changed"], ["mode.txt"])
         self.assertEqual(result["kind_changed"], ["kind.txt"])
+
+    def test_entry_fails_closed_when_path_is_replaced_before_open(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            inspected = root / "inspected.txt"
+            outside = root / "outside.txt"
+            inspected.write_text("inside", encoding="utf-8")
+            outside.write_text("outside", encoding="utf-8")
+            real_open = os.open
+
+            def open_different_file(_path, flags):
+                return real_open(outside, flags)
+
+            with patch("reports.audit_i2_runtime.os.open", side_effect=open_different_file):
+                with self.assertRaisesRegex(RuntimeError, "File identity changed"):
+                    _entry(inspected)
 
     def test_manifest_fails_closed_when_directory_walk_reports_error(self):
         with tempfile.TemporaryDirectory() as temporary:
