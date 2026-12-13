@@ -193,6 +193,10 @@ def evaluate_oracle(
     for item in report_unknowns:
         key = _get(item, "key")
         reason = _get(item, "reason") or _get(item, "status") or "report fact is unknown"
+        try:
+            reason = str(reason)
+        except Exception:
+            reason = "report unknown reason unavailable"
         unknowns.append({
             "kind": "unknown",
             "report_id": report_id,
@@ -200,7 +204,7 @@ def evaluate_oracle(
             "evidence_id": None,
             "source_id": None,
             "evidence_ref": _get(item, "evidence_ref"),
-            "reason": str(reason),
+            "reason": reason,
         })
 
     if not facts and not unknowns:
@@ -208,7 +212,9 @@ def evaluate_oracle(
 
     batch_status = _get(report, "batch_status")
     policy_error = None
-    if batch_status != "complete":
+    if report_id is None:
+        policy_error = "report_id is unavailable; result cannot be traced"
+    elif batch_status != "complete":
         policy_error = "report batch is not complete"
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         policy_error = "an explicit timezone-aware evaluation time is required"
