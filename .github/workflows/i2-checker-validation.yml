@@ -1,0 +1,34 @@
+name: I2 Checker validation
+
+on:
+  push:
+    branches:
+      - ci/i2-checker-validation-20261213
+
+permissions:
+  contents: read
+
+jobs:
+  checker-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact tested commit
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run introspection test suite
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_introspection*.py' -v 2>&1 | tee artifacts/i2-checker-tests.log
+      - name: Upload real test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2-checker-test-log
+          path: artifacts/i2-checker-tests.log
+          if-no-files-found: warn
