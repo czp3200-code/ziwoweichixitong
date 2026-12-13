@@ -209,14 +209,18 @@ def evaluate_oracle(
                              "input is not a validated IntrospectionReport"),),
             unsupported_claims=(),
         )
+    report_id = report.report_id
+    if type(report_id) is not str or not report_id.strip() or not _is_uuid(report_id):
+        report_id = None
+
     if type(report.facts) is not tuple or any(
         not isinstance(item, Fact) for item in report.facts
     ):
         return OracleResult(
-            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            report_id=report_id,
             matches=(),
             mismatches=(),
-            unknowns=(_entry("unknown", report.report_id, None,
+            unknowns=(_entry("unknown", report_id, None,
                              "report facts do not match the frozen Fact tuple contract"),),
             unsupported_claims=(),
         )
@@ -240,12 +244,6 @@ def evaluate_oracle(
                              "report batch_issues do not match the frozen tuple contract"),),
             unsupported_claims=(),
         )
-
-    report_id = report.report_id
-    if type(report_id) is not str or not report_id.strip():
-        report_id = None
-    elif not _is_uuid(report_id):
-        report_id = None
 
     matches: list[dict[str, Any]] = []
     mismatches: list[dict[str, Any]] = []
