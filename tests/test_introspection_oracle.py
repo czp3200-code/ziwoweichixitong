@@ -491,7 +491,7 @@ class OracleTests(unittest.TestCase):
                 with self.assertRaises(TypeError):
                     entries[0]["new_field"] = "forged"
                 with self.assertRaises(TypeError):
-                    entries[0]["kind"]
+                    entries[0] = {}
 
     def test_i3_t42_report_unknown_entries_are_immutable(self):
         target = replace(
