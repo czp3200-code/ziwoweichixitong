@@ -410,6 +410,14 @@ class CheckerTests(unittest.TestCase):
         object.__setattr__(wrong_field_type, "value", "true")
         corruptions.append(("wrong_field_type", wrong_field_type))
 
+        invalid_source = replace(self.observations[0])
+        object.__setattr__(invalid_source, "source", "forged.source")
+        corruptions.append(("source", invalid_source))
+
+        invalid_id = replace(self.observations[0])
+        object.__setattr__(invalid_id, "observation_id", "not-a-uuid")
+        corruptions.append(("observation_id", invalid_id))
+
         for name, corrupted in corruptions:
             with self.subTest(corruption=name):
                 records = (corrupted,) + self.observations[1:]
