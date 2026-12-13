@@ -81,8 +81,12 @@ def _materialize_observations(observations: Iterable[Observation]):
     return tuple(items), ()
 
 
-def _json_snapshot(value: Any, active: set[int] | None = None):
-    """Return a detached JSON value, rejecting cycles and hostile containers."""
+def _json_snapshot(
+    value: Any, active: set[int] | None = None, depth: int = 0
+):
+    """Return detached JSON data, rejecting cycles, over-depth and hostile containers."""
+    if depth > 128:
+        return False, None
     if value is None or type(value) in (bool, int, str):
         return True, value
     if type(value) is float:
@@ -104,7 +108,7 @@ def _json_snapshot(value: Any, active: set[int] | None = None):
                     child = value[key]
                 except Exception:
                     return False, None
-                valid, copied = _json_snapshot(child, active)
+                valid, copied = _json_snapshot(child, active, depth + 1)
                 if not valid:
                     return False, None
                 result[key] = copied
