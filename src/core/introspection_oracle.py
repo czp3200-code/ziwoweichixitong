@@ -174,6 +174,7 @@ def evaluate_oracle(
     evidence_verifier: Callable[[OracleEvidence], bool] | None = None,
     now: datetime | None = None,
     max_age: timedelta | None = None,
+    max_report_age: timedelta | None = None,
 ) -> OracleResult:
     """Compare report facts against explicitly trusted, fresh independent evidence.
 
@@ -256,7 +257,9 @@ def evaluate_oracle(
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         policy_error = "an explicit timezone-aware evaluation time is required"
     elif not isinstance(max_age, timedelta) or max_age <= timedelta(0):
-        policy_error = "an explicit positive max_age policy is required"
+        policy_error = "an explicit positive evidence max_age policy is required"
+    elif not isinstance(max_report_age, timedelta) or max_report_age <= timedelta(0):
+        policy_error = "an explicit positive max_report_age policy is required"
     else:
         generated = _parse_aware_time(report.generated_at)
         if generated is None:
@@ -265,8 +268,8 @@ def evaluate_oracle(
             report_age = now.astimezone(generated.tzinfo) - generated
             if report_age < timedelta(0):
                 policy_error = "report generated_at is in the future"
-            elif report_age > max_age:
-                policy_error = "report is expired under the supplied max_age policy"
+            elif report_age > max_report_age:
+                policy_error = "report is expired under the supplied max_report_age policy"
 
     trusted: set[str] = set()
     if policy_error is None and not callable(evidence_verifier):
@@ -341,9 +344,9 @@ def evaluate_oracle(
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact observed_at is in the future"))
             continue
-        if report_fact_age > max_age:
+        if report_fact_age > max_report_age:
             unknowns.append(_entry("unknown", report_id, key,
-                                   "report fact is expired under the supplied max_age policy"))
+                                   "report fact is expired under the supplied max_report_age policy"))
             continue
 
         report_value = _get(fact, "value")
