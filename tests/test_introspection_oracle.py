@@ -465,6 +465,24 @@ class OracleTests(unittest.TestCase):
                     for item in result.unknowns
                 ))
 
+    def test_i3_t47_deeply_encoded_snapshot_reference_is_rejected_before_verifier_call(self):
+        # Seven decoding layers previously left a residual escape after the
+        # five-pass normalizer, allowing the snapshot marker to evade detection.
+        candidate = evidence(
+            evidence_ref="sensor://device-a/%25252525252573napshot%2525252525252Ejson",
+        )
+        calls = []
+        result = self.evaluate(
+            records=[candidate],
+            evidence_verifier=lambda item: calls.append(item) or True,
+        )
+        self.assertFalse(result.matches)
+        self.assertEqual(calls, [])
+        self.assertTrue(any(
+            "reuses the supervised snapshot source" in item["reason"]
+            for item in result.unknowns
+        ))
+
     def test_i3_t36_complete_report_with_batch_issues_is_unknown(self):
         target = replace(report(), batch_issues=("inconsistent batch metadata",))
         result = self.evaluate(target=target)
