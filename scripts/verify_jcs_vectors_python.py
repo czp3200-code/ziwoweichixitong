@@ -58,7 +58,7 @@ def reject_surrogates(value):
 
 def strict_load(raw):
     text = raw.decode("utf-8", "strict")
-    if text.startswith("\\ufeff"):
+    if text.startswith("\ufeff"):
         raise ValueError("BOM rejected")
     value = json.loads(
         text,
