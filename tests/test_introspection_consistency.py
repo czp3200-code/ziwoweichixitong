@@ -264,19 +264,16 @@ class CheckerTests(unittest.TestCase):
 
     def test_observation_attribute_failure_is_classified_without_raising(self):
         source = self.observations[0]
-        hostile = ExplodingObservation(**{
-            "schema_version": source.schema_version,
-            "observation_id": source.observation_id,
-            "observed_at": source.observed_at,
-            "cycle": source.cycle,
-            "source": source.source,
-            "key": source.key,
-            "value": source.value,
-            "status": source.status,
-            "error": source.error,
-            "evidence_ref": source.evidence_ref,
-        })
-        result = check_report((hostile,) + self.observations[1:], self.report)
+        hostile = replace(source)
+        original_getattribute = Observation.__getattribute__
+
+        def hostile_getattribute(instance, name):
+            if instance is hostile and name == "key":
+                raise RuntimeError("key accessor failed after construction")
+            return original_getattribute(instance, name)
+
+        with patch.object(Observation, "__getattribute__", hostile_getattribute):
+            result = check_report((hostile,) + self.observations[1:], self.report)
         self.assertTrue(any(
             x["field"] == "batch_status" and x["expected"] == "invalid"
             for x in result.mismatches
@@ -344,8 +341,9 @@ class CheckerTests(unittest.TestCase):
         report = build_report(records, generated_at=NOW)
         forged_unknown = {"key": "invented.key", "status": "stale",
                           "reason": "forged", "evidence_ref": None}
+        changed_unknown = replace(report.unknowns[0], reason="tampered reason")
         tampered_unknown = replace(
-            report, unknowns=report.unknowns + (forged_unknown,)
+            report, unknowns=(changed_unknown,) + report.unknowns[1:] + (forged_unknown,)
         )
         result = check_report(records, tampered_unknown)
         self.assertTrue(result.matches)
