@@ -14,6 +14,7 @@ REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
 _MAX_OBSERVATION_COUNT = len(EXPECTED_KEYS)
+_MAX_CONTAINER_ITEMS = 4096
 _OBSERVATION_FIELDS = (
     "observation_id", "source", "key", "value", "cycle",
     "schema_version", "observed_at", "status", "error", "evidence_ref",
@@ -104,7 +105,15 @@ def _json_snapshot(
             return False, None
         active.add(identity)
         try:
-            keys = list(value)
+            keys = []
+            iterator = iter(value)
+            for _ in range(_MAX_CONTAINER_ITEMS + 1):
+                try:
+                    keys.append(next(iterator))
+                except StopIteration:
+                    break
+            if len(keys) > _MAX_CONTAINER_ITEMS:
+                return False, None
             if any(type(key) is not str for key in keys) or len(keys) != len(set(keys)):
                 return False, None
             result = {}
