@@ -65,7 +65,7 @@ jobs:
               lines.extend([
                   "FILE=" + name,
                   "SHA256_RAW=" + hashlib.sha256(data).hexdigest(),
-                  "SHA256_LF=" + hashlib.sha256(data.replace(b"\\r\\n", b"\\n")).hexdigest(),
+                  "SHA256_LF=" + hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest(),
                   f"MTIME_NS={stat.st_mtime_ns} SIZE={stat.st_size}",
               ])
           state = root / "state"
