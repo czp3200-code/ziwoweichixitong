@@ -102,6 +102,21 @@ class I2RuntimeAuditHelperTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "File identity changed"):
                     _entry(inspected)
 
+    def test_manifest_rejects_a_linked_inventory_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            real_root = base / "real"
+            real_root.mkdir()
+            (real_root / "inside.txt").write_text("inside", encoding="utf-8")
+            linked_root = base / "linked"
+            try:
+                linked_root.symlink_to(real_root, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("directory symlink creation is not available on this host")
+
+            with self.assertRaisesRegex(RuntimeError, "real directory"):
+                manifest(linked_root)
+
     def test_manifest_fails_closed_when_directory_walk_reports_error(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
