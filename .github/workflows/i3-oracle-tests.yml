@@ -82,7 +82,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
-          I3_WORKFLOW_ID: ${{ steps.artifact-metadata.outputs.workflow_id }}
         run: |
           set -euo pipefail
           metadata="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${ARTIFACT_NAME}\") | [.id, .digest] | @tsv")"
@@ -101,6 +100,7 @@ jobs:
           ARTIFACT_ID: ${{ steps.artifact-metadata.outputs.artifact_id }}
           ARTIFACT_DIGEST: ${{ steps.artifact-metadata.outputs.artifact_digest }}
           ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
+          I3_WORKFLOW_ID: ${{ steps.artifact-metadata.outputs.workflow_id }}
         run: |
           python scripts/create_i3_run_evidence.py manifest \
             --payload i3-evidence-payload.zip \
