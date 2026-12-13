@@ -152,10 +152,11 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(len(result.unknowns), 2)
         self.assertTrue(all("conflicts" in item["reason"] for item in result.unknowns))
 
-    def test_i3_t11_bool_and_int_are_not_equal(self):
+    def test_i3_t11_invalid_report_bool_int_claim_is_unsupported(self):
         result = self.evaluate(target=report(1), records=[evidence(True)])
         self.assertFalse(result.matches)
-        self.assertEqual(len(result.mismatches), 1)
+        self.assertFalse(result.mismatches)
+        self.assertEqual(len(result.unsupported_claims), 1)
 
     def test_i3_t12_array_order_is_significant(self):
         fact = Fact(
@@ -229,7 +230,43 @@ class OracleTests(unittest.TestCase):
             for item in result.unknowns
         ))
 
-    def test_i3_t18_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t18_stale_report_generation_is_unknown(self):
+        stale_time = (NOW - timedelta(minutes=6)).isoformat()
+        target = replace(report(), generated_at=stale_time)
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("report is expired" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t19_stale_report_fact_is_unknown(self):
+        stale_time = (NOW - timedelta(minutes=6)).isoformat()
+        fact = Fact(
+            key="system.alive", value=True, cycle=1,
+            schema_version=SCHEMA_VERSION, observed_at=stale_time,
+            evidence_ref="state/snapshot.json@2026-12-13T11:54:00+00:00",
+        )
+        result = self.evaluate(target=report(facts=(fact,)))
+        self.assertFalse(result.matches)
+        self.assertTrue(any("report fact is expired" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t20_duplicate_report_facts_are_unknown(self):
+        target = report(facts=report().facts + report().facts)
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertTrue(any("duplicate facts" in item["reason"]
+                            for item in result.unknowns))
+
+    def test_i3_t21_unvalidated_report_object_is_unknown(self):
+        result = evaluate_oracle(
+            {"report_id": "forged", "batch_status": "complete", "facts": []},
+            [evidence()], trusted_source_ids={"independent.sensor"},
+            now=NOW, max_age=timedelta(minutes=5),
+        )
+        self.assertFalse(result.matches)
+        self.assertTrue(result.unknowns)
+
+    def test_i3_t22_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
