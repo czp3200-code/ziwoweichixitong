@@ -371,6 +371,11 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     by_key = {}
     for item in items:
         by_key.setdefault(item["key"], item)
+    for key in sorted({item["key"] for item in items if item["key"] not in EXPECTED_KEY_SET}):
+        unsupported.append(_entry(
+            "unsupported_claim", key, "observation.key", None, key,
+            "Observation key has no I1 field contract",
+        ))
 
     facts = _get(report, "facts", ())
     report_unknowns = _get(report, "unknowns", ())
@@ -406,7 +411,10 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
                 }
     else:
         for observation in items:
-            if observation["status"] != "ok":
+            if (
+                observation["status"] != "ok"
+                and observation["key"] in EXPECTED_KEY_SET
+            ):
                 expected_unknowns.setdefault(observation["key"], {
                     "key": observation["key"], "status": observation["status"],
                     "reason": observation["error"] or "invalid batch; fact suppressed",
