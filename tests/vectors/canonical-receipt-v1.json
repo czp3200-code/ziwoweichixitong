@@ -1,0 +1,121 @@
+{
+  "profile_id": "maxhermes-i3-jcs-safe-v1",
+  "status": "proposal-vectors-not-runtime-conformance",
+  "domain_prefix_utf8_hex": "4d41584845524d45532d49332d43414e4f4e4943414c2d5245434549505400763100",
+  "golden_vectors": [
+    {
+      "id": "G-001-object-key-order",
+      "input_utf8": "{\"b\":2,\"a\":1}",
+      "canonical_utf8": "{\"a\":1,\"b\":2}",
+      "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+      "signing_input_sha256": "41f584a507274a3ae322601ce4a58e7c924550f036af619a142a5039c8a1af16",
+      "notes": "ASCII keys; confirms order-independent object member serialization."
+    },
+    {
+      "id": "G-002-unicode-nfc-codepoints",
+      "input_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8_hex": "7b2273223a22c3a9227d",
+      "signing_input_sha256": "78416d810a2cebe1b549e52ae818cfaba4d093de1ca117287c28a9a85c9f0ec0",
+      "notes": "U+00E9; no Unicode normalization."
+    },
+    {
+      "id": "G-003-unicode-nfd-codepoints",
+      "input_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8_hex": "7b2273223a2265cc81227d",
+      "signing_input_sha256": "5eadca15829c14f460b4fa1bd2a7bced12f2864ddc4265520aea9e67773ef7ec",
+      "notes": "U+0065 U+0301; must remain distinct from G-002."
+    },
+    {
+      "id": "G-004-explicit-null",
+      "input_utf8": "{\"x\":null}",
+      "canonical_utf8": "{\"x\":null}",
+      "canonical_utf8_hex": "7b2278223a6e756c6c7d",
+      "signing_input_sha256": "2e241ca25d4a59a8122e2f2bdef5078a50d813f5f6c884f66a6fee0037470f7d",
+      "notes": "Explicit null remains present; schema-required absence is a separate rejection."
+    },
+    {
+      "id": "G-005-array-order-12",
+      "input_utf8": "{\"x\":[1,2]}",
+      "canonical_utf8": "{\"x\":[1,2]}",
+      "canonical_utf8_hex": "7b2278223a5b312c325d7d",
+      "signing_input_sha256": "98755097777834c5a9d79811998f0e7ff4b3c1c3edc3fefce16f6b8bd63821da",
+      "notes": "Array order is significant."
+    },
+    {
+      "id": "G-006-array-order-21",
+      "input_utf8": "{\"x\":[2,1]}",
+      "canonical_utf8": "{\"x\":[2,1]}",
+      "canonical_utf8_hex": "7b2278223a5b322c315d7d",
+      "signing_input_sha256": "9c81e833b82ad2e2e138db53c7aec3d9847db76b2859806ec30309bacdf40b6b",
+      "notes": "Swapping array elements changes the digest."
+    },
+    {
+      "id": "G-007-safe-integer-upper-bound",
+      "input_utf8": "{\"n\":9007199254740991}",
+      "canonical_utf8": "{\"n\":9007199254740991}",
+      "canonical_utf8_hex": "7b226e223a393030373139393235343734303939317d",
+      "signing_input_sha256": "66344e4dc7cb81391391ff74953b73b21d26338e8f60290494a760210ae1f589",
+      "notes": "Largest positive IEEE-754 safe integer; no floating-point conversion."
+    },
+    {
+      "id": "G-008-negative-zero-profile-normalization",
+      "input_utf8": "{\"n\":-0}",
+      "canonical_utf8": "{\"n\":0}",
+      "canonical_utf8_hex": "7b226e223a307d",
+      "signing_input_sha256": "REQUIRES_INDEPENDENT_JCS_REFERENCE",
+      "notes": "Expected JCS negative-zero serialization is 0. Digest deliberately withheld until independently verified."
+    }
+  ],
+  "negative_vectors": [
+    {
+      "id": "N-001-duplicate-key-same-value",
+      "input_utf8": "{\"a\":1,\"a\":1}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
+    },
+    {
+      "id": "N-002-duplicate-key-different-value",
+      "input_utf8": "{\"a\":1,\"a\":2}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
+    },
+    {
+      "id": "N-003-unsafe-integer",
+      "input_utf8": "{\"n\":9007199254740992}",
+      "expected": "REJECT_NUMBER_OUT_OF_PROFILE"
+    },
+    {
+      "id": "N-004-nan",
+      "input_utf8": "{\"n\":NaN}",
+      "expected": "REJECT_NON_JSON_NUMBER"
+    },
+    {
+      "id": "N-005-positive-infinity",
+      "input_utf8": "{\"n\":Infinity}",
+      "expected": "REJECT_NON_JSON_NUMBER"
+    },
+    {
+      "id": "N-006-unknown-member",
+      "input_utf8": "{\"receipt_schema_version\":1,\"unexpected\":true}",
+      "expected": "REJECT_UNKNOWN_MEMBER"
+    },
+    {
+      "id": "N-007-invalid-utf8",
+      "input_utf8_hex": "7b2273223a22ff227d",
+      "expected": "REJECT_INVALID_UTF8"
+    },
+    {
+      "id": "N-008-unpaired-surrogate",
+      "input_utf8": "{\"s\":\"\\ud800\"}",
+      "expected": "REJECT_INVALID_UNICODE_SCALAR"
+    }
+  ],
+  "verification_notes": [
+    "The listed SHA-256 values cover domain_prefix || canonical_utf8 bytes.",
+    "G-001 through G-007 use restricted JSON forms whose expected compact UTF-8 encodings were independently recomputed with a local reference calculation; they are not yet cross-language JCS conformance evidence.",
+    "G-008 intentionally withholds its digest pending a separately checked JCS reference implementation.",
+    "No float formatting vectors are included: host-language JSON encoders are not assumed to implement ECMAScript/JCS number serialization.",
+    "Negative vectors describe profile-level rejection. In particular, duplicate-member rejection must occur in the raw JSON parser before conversion to a normal map.",
+    "No runtime canonicalizer, signature verifier, key, or trust registry is implemented by this corpus."
+  ]
+}
