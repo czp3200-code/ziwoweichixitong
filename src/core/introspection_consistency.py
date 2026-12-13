@@ -12,11 +12,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Iterable
 
-from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation
+from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation, SCHEMA_VERSION
 
 REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
+_MAX_OBSERVATION_COUNT = len(EXPECTED_KEYS)
+_MAX_REPORT_ENTRIES = _MAX_OBSERVATION_COUNT * 2
+_MAX_CONTAINER_ITEMS = 4096
 _OBSERVATION_FIELDS = (
     "observation_id", "source", "key", "value", "cycle",
     "schema_version", "observed_at", "status", "error", "evidence_ref",
@@ -58,7 +61,15 @@ def _get(obj: Any, name: str, default: Any = None) -> Any:
 def _mapping_snapshot(value: Mapping) -> dict[str, Any] | None:
     """Take a bounded-by-input-size, exception-safe snapshot of a mapping."""
     try:
-        keys = list(value)
+        keys = []
+        iterator = iter(value)
+        for _ in range(_MAX_CONTAINER_ITEMS + 1):
+            try:
+                keys.append(next(iterator))
+            except StopIteration:
+                break
+        if len(keys) > _MAX_CONTAINER_ITEMS:
+            return None
         if any(type(key) is not str for key in keys):
             return None
         if len(keys) != len(set(keys)):
@@ -69,8 +80,13 @@ def _mapping_snapshot(value: Mapping) -> dict[str, Any] | None:
 
 
 
-def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
-    """Reject non-JSON, non-finite, cyclic, or exception-raising Observation values."""
+def _valid_json_value(
+    value: Any, active: set[int] | None = None, depth: int = 0
+) -> bool:
+    """Reject non-JSON, non-finite, cyclic, over-deep, or hostile Observation values."""
+    # Bound recursion independently of the interpreter's recursion limit.
+    if depth > 128:
+        return False
     if value is None or type(value) in (bool, int, str):
         return True
     if type(value) is float:
@@ -86,7 +102,7 @@ def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
         try:
             snapshot = _mapping_snapshot(value)
             return snapshot is not None and all(
-                _valid_json_value(item, active) for item in snapshot.values()
+                _valid_json_value(item, active, depth + 1) for item in snapshot.values()
             )
         finally:
             active.remove(identity)
@@ -97,7 +113,12 @@ def _valid_json_value(value: Any, active: set[int] | None = None) -> bool:
             return False
         active.add(identity)
         try:
-            return all(_valid_json_value(item, active) for item in value)
+            for index, item in enumerate(value):
+                if index >= _MAX_CONTAINER_ITEMS:
+                    return False
+                if not _valid_json_value(item, active, depth + 1):
+                    return False
+            return True
         except Exception:
             return False
         finally:
@@ -133,8 +154,18 @@ def _valid_observed_at(value: Any) -> bool:
         return False
 
 
-def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = None) -> bool:
-    """Compare JSON-shaped values without conflating bool and int or recursing forever."""
+_MAX_COMPARE_DEPTH = 64
+
+
+def _strict_equal(
+    left: Any,
+    right: Any,
+    _seen: set[tuple[int, int]] | None = None,
+    _depth: int = 0,
+) -> bool:
+    """Compare bounded JSON-shaped values without conflating bool and int."""
+    if _depth > _MAX_COMPARE_DEPTH:
+        return False
     if left is right:
         return True
     if left is None or right is None:
@@ -157,14 +188,14 @@ def _strict_equal(left: Any, right: Any, _seen: set[tuple[int, int]] | None = No
             if left_values.keys() != right_values.keys():
                 return False
             return all(
-                _strict_equal(left_values[key], right_values[key], _seen)
+                _strict_equal(left_values[key], right_values[key], _seen, _depth + 1)
                 for key in left_values
             )
 
         if type(left) in (tuple, list) and type(right) in (tuple, list):
             try:
                 return len(left) == len(right) and all(
-                    _strict_equal(a, b, _seen) for a, b in zip(left, right)
+                    _strict_equal(a, b, _seen, _depth + 1) for a, b in zip(left, right)
                 )
             except Exception:
                 return False
@@ -208,6 +239,10 @@ def _materialize_observations(observations: Iterable[Observation]):
         except Exception as exc:
             return tuple(items), (f"observation iteration failed: {type(exc).__name__}",)
         items.append(item)
+        if len(items) > _MAX_OBSERVATION_COUNT:
+            return tuple(items), (
+                f"observation batch exceeds maximum size ({_MAX_OBSERVATION_COUNT})",
+            )
     return tuple(items), ()
 
 
@@ -236,7 +271,7 @@ def _snapshot_observation(item: Any):
         return None, "Observation source is not loop.snapshot"
     if type(snapshot["key"]) is not str:
         return None, "Observation key is not a string"
-    if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != REPORT_SCHEMA_VERSION:
+    if type(snapshot["schema_version"]) is not str or snapshot["schema_version"] != SCHEMA_VERSION:
         return None, "Observation schema_version is unsupported"
     if snapshot["cycle"] is not None and (
         type(snapshot["cycle"]) is not int or snapshot["cycle"] < 0
@@ -313,10 +348,13 @@ def _batch_contract(items: tuple[dict[str, Any], ...], input_issues=()):
     )
 
 
-def _entry(kind, key, field, expected=None, actual=None, reason=None):
+def _entry(
+    kind, key, field, expected=None, actual=None, reason=None, evidence_ref=None
+):
     return {
         "kind": kind, "key": key, "field": field,
         "expected": expected, "actual": actual, "reason": reason,
+        "evidence_ref": evidence_ref,
     }
 
 
@@ -347,6 +385,28 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     by_key = {}
     for item in items:
         by_key.setdefault(item["key"], item)
+    unknown_source_by_key = {}
+    unknown_status_by_key = {}
+    for item in items:
+        key = item["key"]
+        if key not in EXPECTED_KEY_SET:
+            unknown_source_by_key.setdefault(key, item)
+            if item["status"] != "ok":
+                unknown_status_by_key.setdefault(key, item)
+    for key in sorted(unknown_source_by_key):
+        source_item = unknown_source_by_key[key]
+        unsupported.append(_entry(
+            "unsupported_claim", key, "observation.key", None, key,
+            "Observation key has no I1 field contract",
+            evidence_ref=source_item["evidence_ref"],
+        ))
+        status_item = unknown_status_by_key.get(key)
+        if status_item is not None:
+            unknowns.append(_entry(
+                "unknown", key, "source_status", status_item["status"],
+                status_item["status"], status_item["error"],
+                evidence_ref=status_item["evidence_ref"],
+            ))
 
     facts = _get(report, "facts", ())
     report_unknowns = _get(report, "unknowns", ())
@@ -356,6 +416,21 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     if type(report_unknowns) not in (tuple, list):
         mismatches.append(_entry("mismatch", None, "unknowns", "sequence", type(report_unknowns).__name__))
         report_unknowns = ()
+
+    # Reports produced by the builder can contain at most one fact or unknown
+    # per I1 field. Bound hostile report collections before inspecting entries.
+    if len(facts) > _MAX_REPORT_ENTRIES:
+        mismatches.append(_entry(
+            "mismatch", None, "facts.count", f"<= {_MAX_REPORT_ENTRIES}",
+            len(facts), "report facts exceed the I1 field-count bound",
+        ))
+        facts = facts[:_MAX_REPORT_ENTRIES]
+    if len(report_unknowns) > _MAX_REPORT_ENTRIES:
+        mismatches.append(_entry(
+            "mismatch", None, "unknowns.count", f"<= {_MAX_REPORT_ENTRIES}",
+            len(report_unknowns), "report unknowns exceed the I1 field-count bound",
+        ))
+        report_unknowns = report_unknowns[:_MAX_REPORT_ENTRIES]
 
     expected_facts, expected_unknowns = {}, {}
     if batch_status != "invalid":
@@ -382,7 +457,10 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
                 }
     else:
         for observation in items:
-            if observation["status"] != "ok":
+            if (
+                observation["status"] != "ok"
+                and observation["key"] in EXPECTED_KEY_SET
+            ):
                 expected_unknowns.setdefault(observation["key"], {
                     "key": observation["key"], "status": observation["status"],
                     "reason": observation["error"] or "invalid batch; fact suppressed",
@@ -393,95 +471,136 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     for fact in facts:
         key = _get(fact, "key")
         if type(key) is not str or key not in EXPECTED_KEY_SET:
+            source_observation = by_key.get(key) if type(key) is str else None
             unsupported.append(_entry(
                 "unsupported_claim", key if type(key) is str else None,
-                "fact.key", None, key, "fact key has no I1 Observation contract"
+                "fact.key", None, key, "fact key has no I1 Observation contract",
+                evidence_ref=(
+                    source_observation["evidence_ref"]
+                    if source_observation is not None else None
+                ),
             ))
             continue
+        source_observation = by_key.get(key)
+        evidence_ref = (
+            source_observation["evidence_ref"]
+            if source_observation is not None else None
+        )
         if key in actual_fact_keys:
             mismatches.append(_entry(
-                "mismatch", key, "fact.key", "unique", key, "duplicate fact claim"
+                "mismatch", key, "fact.key", "unique", key, "duplicate fact claim",
+                evidence_ref=evidence_ref,
             ))
             continue
         actual_fact_keys.add(key)
-        observation = by_key.get(key)
+        observation = source_observation
         if observation is None:
             unsupported.append(_entry(
                 "unsupported_claim", key, "fact", None, fact,
-                "no original I1 Observation supports this fact"
+                "no original I1 Observation supports this fact",
+                evidence_ref=evidence_ref,
             ))
             continue
         if batch_status == "invalid":
             unsupported.append(_entry(
                 "unsupported_claim", key, "fact", None, fact,
-                "invalid Observation batch cannot establish facts"
+                "invalid Observation batch cannot establish facts",
+                evidence_ref=evidence_ref,
             ))
             continue
         if observation["status"] != "ok":
             unsupported.append(_entry(
                 "unsupported_claim", key, "fact.status", "ok", observation["status"],
-                "non-ok Observation cannot support a fact"
+                "non-ok Observation cannot support a fact",
+                evidence_ref=evidence_ref,
             ))
             continue
         expected = expected_facts[key]
         for field in ("value", "cycle", "schema_version", "observed_at", "evidence_ref"):
             actual = _get(fact, field, _MISSING)
             if _strict_equal(actual, expected[field]):
-                matches.append(_entry("match", key, field, expected[field], actual))
+                matches.append(_entry(
+                    "match", key, field, expected[field], actual,
+                    evidence_ref=evidence_ref,
+                ))
             else:
                 mismatches.append(_entry(
                     "mismatch", key, field, expected[field], actual,
-                    "report fact differs from I1 Observation"
+                    "report fact differs from I1 Observation",
+                    evidence_ref=evidence_ref,
                 ))
 
     for key, expected in expected_facts.items():
         if key not in actual_fact_keys:
             mismatches.append(_entry(
                 "mismatch", key, "fact", expected, None,
-                "expected fact is absent from report"
+                "expected fact is absent from report",
+                evidence_ref=expected["evidence_ref"],
             ))
 
     actual_unknown_keys: set[str] = set()
     for item in report_unknowns:
         key = _get(item, "key")
         if type(key) is not str or key not in EXPECTED_KEY_SET:
+            source_observation = by_key.get(key) if type(key) is str else None
             unsupported.append(_entry(
                 "unsupported_claim", key if type(key) is str else None,
-                "unknown.key", None, key, "unknown entry has no I1 key"
+                "unknown.key", None, key, "unknown entry has no I1 key",
+                evidence_ref=(
+                    source_observation["evidence_ref"]
+                    if source_observation is not None else None
+                ),
             ))
             continue
+        source_observation = by_key.get(key)
+        expected = expected_unknowns.get(key)
+        evidence_ref = (
+            expected["evidence_ref"] if expected is not None
+            else source_observation["evidence_ref"] if source_observation is not None
+            else None
+        )
         if key in actual_unknown_keys:
             mismatches.append(_entry(
-                "mismatch", key, "unknown.key", "unique", key, "duplicate unknown entry"
+                "mismatch", key, "unknown.key", "unique", key, "duplicate unknown entry",
+                evidence_ref=evidence_ref,
             ))
             continue
         actual_unknown_keys.add(key)
-        expected = expected_unknowns.get(key)
         if expected is None:
             unsupported.append(_entry(
                 "unsupported_claim", key, "unknown", None, item,
-                "report marks an established fact as unknown"
+                "report marks an established fact as unknown",
+                evidence_ref=evidence_ref,
             ))
             continue
         for field in ("status", "reason", "evidence_ref"):
             actual = _get(item, field, _MISSING)
             if _strict_equal(actual, expected[field]):
-                matches.append(_entry("match", key, "unknown." + field, expected[field], actual))
+                matches.append(_entry(
+                    "match", key, "unknown." + field, expected[field], actual,
+                    evidence_ref=evidence_ref,
+                ))
             else:
                 mismatches.append(_entry(
                     "mismatch", key, "unknown." + field, expected[field], actual,
-                    "report unknown differs from I1 Observation"
+                    "report unknown differs from I1 Observation",
+                    evidence_ref=evidence_ref,
                 ))
 
-    for key, expected in expected_unknowns.items():
+    for key in EXPECTED_KEYS:
+        expected = expected_unknowns.get(key)
+        if expected is None:
+            continue
         unknowns.append(_entry(
             "unknown", key, "source_status", expected["status"],
-            expected["status"], expected["reason"]
+            expected["status"], expected["reason"],
+            evidence_ref=expected["evidence_ref"],
         ))
         if key not in actual_unknown_keys and key not in actual_fact_keys:
             mismatches.append(_entry(
                 "mismatch", key, "unknown", expected, None,
-                "expected unknown is absent from report"
+                "expected unknown is absent from report",
+                evidence_ref=expected["evidence_ref"],
             ))
 
     evidence_refs = sorted({
@@ -501,33 +620,50 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     for field, expected in expected_meta.items():
         actual = _get(report, field, _MISSING)
         if _strict_equal(actual, expected):
-            matches.append(_entry("match", None, field, expected, actual))
+            matches.append(_entry(
+                "match", None, field, expected, actual,
+                evidence_ref=tuple(evidence_refs),
+            ))
         else:
             mismatches.append(_entry(
                 "mismatch", None, field, expected, actual,
-                "report metadata differs from independently reconstructed value"
+                "report metadata differs from independently reconstructed value",
+                evidence_ref=tuple(evidence_refs),
             ))
 
     report_id = _get(report, "report_id")
     try:
-        valid_id = type(report_id) is str and str(uuid.UUID(report_id)) == report_id
+        parsed_report_id = uuid.UUID(report_id) if type(report_id) is str else None
+        valid_id = (
+            parsed_report_id is not None
+            and parsed_report_id.version == 4
+            and str(parsed_report_id) == report_id
+        )
     except (ValueError, AttributeError, TypeError):
         valid_id = False
     if valid_id:
-        matches.append(_entry("match", None, "report_id.format", "UUID", report_id))
+        matches.append(_entry(
+            "match", None, "report_id.format", "UUIDv4", report_id,
+            evidence_ref=tuple(evidence_refs),
+        ))
     else:
         mismatches.append(_entry(
-            "mismatch", None, "report_id.format", "UUID", report_id,
-            "report_id must be a canonical UUID"
+            "mismatch", None, "report_id.format", "UUIDv4", report_id,
+            "report_id must be a canonical UUIDv4",
+            evidence_ref=tuple(evidence_refs),
         ))
 
     generated_at = _get(report, "generated_at")
     if _valid_generated_at(generated_at):
-        matches.append(_entry("match", None, "generated_at.format", "UTC ISO-8601", generated_at))
+        matches.append(_entry(
+            "match", None, "generated_at.format", "UTC ISO-8601", generated_at,
+            evidence_ref=tuple(evidence_refs),
+        ))
     else:
         mismatches.append(_entry(
             "mismatch", None, "generated_at.format", "UTC ISO-8601",
-            generated_at, "generated_at must be a UTC ISO-8601 timestamp"
+            generated_at, "generated_at must be a UTC ISO-8601 timestamp",
+            evidence_ref=tuple(evidence_refs),
         ))
 
     return CheckResult(tuple(matches), tuple(mismatches), tuple(unknowns), tuple(unsupported))

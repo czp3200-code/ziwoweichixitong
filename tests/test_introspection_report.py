@@ -1,5 +1,6 @@
 """Targeted I2 report-builder contract and side-effect tests."""
 import unittest
+from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -97,6 +98,136 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.facts, ())
         self.assertTrue(any("duplicate keys" in issue for issue in report.batch_issues))
 
+    def test_hostile_class_accessor_value_is_rejected_without_raising(self):
+        class HostileClass:
+            @property
+            def __class__(self):
+                raise RuntimeError("class access failed")
+
+        records = batch()
+        corrupted = records[0]
+        object.__setattr__(corrupted, "value", HostileClass())
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
+    def test_oversized_json_array_is_rejected_by_container_limit(self):
+        records = batch()
+        corrupted = records[2]
+        object.__setattr__(corrupted, "value", ["disk"] * 4097)
+        report = build_report(
+            records[:2] + (corrupted,) + records[3:],
+            generated_at=NOW,
+        )
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
+    def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
+        class InfiniteMapping(Mapping):
+            def __iter__(self):
+                index = 0
+                while True:
+                    yield f"key-{index}"
+                    index += 1
+
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, key):
+                return None
+
+        records = batch()
+        corrupted = records[0]
+        object.__setattr__(corrupted, "value", InfiniteMapping())
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
+    def test_unbounded_observation_iterable_is_stopped_at_contract_limit(self):
+        first = batch()[0]
+
+        def endless():
+            while True:
+                yield first
+
+        report = build_report(endless(), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("maximum size" in issue for issue in report.batch_issues))
+
+    def test_deeply_nested_list_value_is_rejected_by_json_depth_limit(self):
+        records = batch()
+        corrupted = records[0]
+        deeply_nested = True
+        for _ in range(129):
+            deeply_nested = [deeply_nested]
+        object.__setattr__(corrupted, "value", deeply_nested)
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
+    def test_deeply_nested_mapping_value_is_rejected_as_invalid_batch(self):
+        records = batch()
+        corrupted = records[0]
+        deeply_nested = {}
+        for _ in range(1200):
+            deeply_nested = {"nested": deeply_nested}
+        object.__setattr__(corrupted, "value", deeply_nested)
+        report = build_report((corrupted,) + records[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
+    def test_duplicate_key_ok_then_non_ok_emits_first_non_ok_unknown(self):
+        records = list(batch())
+        first = records[0]
+        duplicate = Observation(
+            schema_version=first.schema_version,
+            observation_id=str(uuid.UUID(int=101, version=4)),
+            observed_at=first.observed_at,
+            cycle=first.cycle,
+            source=first.source,
+            key=first.key,
+            value=first.value,
+            status="stale",
+            error="later stale evidence",
+            evidence_ref="later-evidence",
+        )
+        report = build_report(tuple(records) + (duplicate,), generated_at=NOW)
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].status, "stale")
+        self.assertEqual(matching[0].reason, "later stale evidence")
+
+    def test_duplicate_non_ok_key_emits_only_one_unknown(self):
+        records = list(batch())
+        first = records[0]
+        duplicate = Observation(
+            schema_version=first.schema_version,
+            observation_id=str(uuid.UUID(int=100, version=4)),
+            observed_at=first.observed_at,
+            cycle=first.cycle,
+            source=first.source,
+            key=first.key,
+            value=None,
+            status="stale",
+            error="duplicate stale evidence",
+            evidence_ref="duplicate-evidence",
+        )
+        object.__setattr__(first, "status", "stale")
+        object.__setattr__(first, "error", "original stale evidence")
+        object.__setattr__(first, "value", VALUES[KEYS[0]])
+        report = build_report(tuple(records) + (duplicate,), generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        matching = [item for item in report.unknowns if item.key == KEYS[0]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].reason, "original stale evidence")
+
     def test_unknown_key_invalid_and_suppresses_all_facts(self):
         records = list(batch())
         object.__setattr__(records[0], "key", "invented.fact")
@@ -113,9 +244,11 @@ class ReportTests(unittest.TestCase):
         report = build_report(records, generated_at=NOW)
         self.assertEqual(report.batch_status, "invalid")
         self.assertEqual(report.facts, ())
+        self.assertTrue(any("Observation schema_version is unsupported" in issue
+                            for issue in report.batch_issues))
         self.assertEqual(
             len([item for item in report.batch_issues if item.startswith("mixed ")]),
-            3,
+            2,
         )
 
     def test_cycle_none_is_valid_if_uniform(self):
@@ -182,6 +315,123 @@ class ReportTests(unittest.TestCase):
     def test_invalid_generated_at_type_is_rejected(self):
         with self.assertRaises(TypeError):
             build_report(batch(), generated_at="2026-12-13T00:00:00Z")
+
+
+    def test_non_ok_value_and_error_semantics_follow_i1_contract(self):
+        invalid_cases = (
+            ("missing", True, "missing value must be None"),
+            ("error", True, "error value must be None"),
+            ("unsupported", True, "unsupported value must be None"),
+            ("stale", True, None),
+            ("ok", True, "ok cannot carry an error"),
+        )
+        for status, value, error in invalid_cases:
+            with self.subTest(status=status, error=error):
+                records = batch()
+                corrupted = records[0]
+                object.__setattr__(corrupted, "status", status)
+                object.__setattr__(corrupted, "value", value)
+                object.__setattr__(corrupted, "error", error)
+                report = build_report((corrupted,) + records[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+
+        records = batch()
+        stale = records[0]
+        object.__setattr__(stale, "status", "stale")
+        object.__setattr__(stale, "error", "stale but valued")
+        report = build_report(records, generated_at=NOW)
+        self.assertEqual(report.batch_status, "complete")
+        self.assertEqual(len(report.facts), len(KEYS) - 1)
+        self.assertEqual(sum(item.key == KEYS[0] for item in report.unknowns), 1)
+
+    def test_error_and_evidence_ref_type_corruption_invalidates_batch(self):
+        for field, value in (("error", 123), ("evidence_ref", [])):
+            with self.subTest(field=field):
+                records = batch()
+                corrupted = records[0]
+                object.__setattr__(corrupted, field, value)
+                report = build_report((corrupted,) + records[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("Observation " in issue for issue in report.batch_issues))
+
+    def test_corrupted_observation_contract_is_invalid_and_suppresses_all_facts(self):
+        corruptions = []
+        for field, value in (
+            ("schema_version", "9.9"),
+            ("status", "invented"),
+            ("source", "forged.source"),
+            ("observation_id", "not-a-uuid"),
+            ("observed_at", "2026-12-13T00:00:01+01:00"),
+            ("cycle", True),
+            ("value", "true"),
+        ):
+            item = batch()[0]
+            object.__setattr__(item, field, value)
+            corruptions.append((field, item))
+
+        for field, item in corruptions:
+            with self.subTest(field=field):
+                records = (item,) + batch()[1:]
+                report = build_report(records, generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("observation[0]:" in issue for issue in report.batch_issues))
+
+    def test_corrupted_value_cycle_and_hostile_mapping_are_invalid_not_exceptions(self):
+        cyclic = batch()[0]
+        cycle = []
+        cycle.append(cycle)
+        object.__setattr__(cyclic, "value", cycle)
+
+        class HostileMapping(dict):
+            def __iter__(self):
+                raise RuntimeError("iteration failed")
+
+        hostile = batch()[0]
+        object.__setattr__(hostile, "value", HostileMapping({"bad": True}))
+
+        for item in (cyclic, hostile):
+            with self.subTest(value_type=type(item.value).__name__):
+                report = build_report((item,) + batch()[1:], generated_at=NOW)
+                self.assertEqual(report.batch_status, "invalid")
+                self.assertEqual(report.facts, ())
+                self.assertTrue(any("Observation value" in issue for issue in report.batch_issues))
+
+    def test_observation_attribute_failure_is_classified_without_raising(self):
+        item = batch()[0]
+        original_getattribute = Observation.__getattribute__
+
+        def hostile_getattribute(instance, name):
+            if instance is item and name == "key":
+                raise RuntimeError("corrupted attribute")
+            return original_getattribute(instance, name)
+
+        with patch.object(Observation, "__getattribute__", hostile_getattribute):
+            report = build_report((item,) + batch()[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("attribute key failed" in issue for issue in report.batch_issues))
+
+    def test_non_observation_and_iterator_failure_are_invalid_not_exceptions(self):
+        report = build_report((object(),) + batch()[1:], generated_at=NOW)
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("not an I1 Observation" in issue for issue in report.batch_issues))
+
+        class BrokenIterator:
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                raise RuntimeError("iterator failed")
+
+        failed = build_report(BrokenIterator(), generated_at=NOW)
+        self.assertEqual(failed.batch_status, "invalid")
+        self.assertEqual(failed.facts, ())
+        self.assertTrue(any("observation iteration failed" in issue
+                            for issue in failed.batch_issues))
 
 
 if __name__ == "__main__":

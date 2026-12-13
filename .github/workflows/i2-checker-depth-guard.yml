@@ -1,0 +1,43 @@
+name: I2 Checker depth-guard regression
+
+on:
+  push:
+    branches:
+      - fix/i2-checker-report-depth-guard
+      - fix/i2-report-builder-observation-validation
+  pull_request:
+    branches:
+      - feature/v0.4-introspection-i1
+
+permissions:
+  contents: read
+
+jobs:
+  full-test-suite:
+    name: ${{ matrix.os }} / Python 3.11
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run complete unittest suite and retain raw log
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee i2-test.log
+      - name: Upload raw test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2-unittest-${{ matrix.os }}
+          path: i2-test.log
+          if-no-files-found: warn
