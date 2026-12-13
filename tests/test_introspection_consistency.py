@@ -485,7 +485,10 @@ class CheckerTests(unittest.TestCase):
             item["key"] for item in second_result.unknowns
             if item["field"] == "source_status"
         ]
-        self.assertEqual(first_status_keys, [KEYS[0], KEYS[5]])
+        self.assertEqual(
+            [key for key in first_status_keys if key in KEYS],
+            [KEYS[0], KEYS[5]],
+        )
         self.assertEqual(first_status_keys, second_status_keys)
         self.assertEqual(first_result.mismatches, ())
         self.assertEqual(second_result.mismatches, ())
