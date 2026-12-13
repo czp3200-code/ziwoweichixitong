@@ -194,10 +194,11 @@ def evaluate_oracle(
     """Compare report facts against explicitly trusted, fresh independent evidence.
 
     A caller must supply a reviewed source allowlist, an authenticity verifier,
-    an aware current time, and a positive evidence age limit. Missing/invalid
-    policy fails closed. The verifier must authenticate the source and signed
-    evidence envelope; a test stub is not a production trust mechanism.
-    No evidence source is inferred or discovered by this function.
+    an aware current time, and positive evidence/report age limits. Missing or
+    invalid policy fails closed. The verifier must be a pure, read-only
+    in-memory function that authenticates the source and signed evidence
+    envelope. Python callbacks are not sandboxed; verifier side effects need
+    separate audit. No evidence source is inferred by this function.
     """
     if not isinstance(report, IntrospectionReport):
         return OracleResult(
