@@ -1,0 +1,304 @@
+"""Independent, read-only Oracle evaluation for I3.
+
+This module accepts explicitly supplied evidence and policy. It never reads
+system state, invokes the supervisor loop, calls I1 collection, or writes files.
+"""
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from types import MappingProxyType
+from typing import Any
+
+from .introspection import FIELD_VALIDATORS
+
+_FORBIDDEN_SOURCE_IDS = frozenset({"loop.snapshot", "provided.snapshot"})
+_FORBIDDEN_EVIDENCE_PREFIXES = ("state/snapshot.json", "provided.snapshot")
+
+
+def _freeze_json(value: Any, active: set[int] | None = None) -> Any:
+    """Detach and recursively freeze JSON-shaped values, rejecting cycles."""
+    if value is None or type(value) in (bool, int, str):
+        return value
+    if type(value) is float:
+        import math
+        if not math.isfinite(value):
+            raise ValueError("OracleEvidence.value must contain finite numbers")
+        return value
+    if active is None:
+        active = set()
+    if isinstance(value, Mapping):
+        identity = id(value)
+        if identity in active:
+            raise ValueError("cyclic OracleEvidence.value is not valid JSON")
+        active.add(identity)
+        try:
+            frozen = {}
+            for key, item in value.items():
+                if type(key) is not str:
+                    raise ValueError("OracleEvidence mapping keys must be strings")
+                frozen[key] = _freeze_json(item, active)
+            return MappingProxyType(frozen)
+        finally:
+            active.remove(identity)
+    if type(value) in (list, tuple):
+        identity = id(value)
+        if identity in active:
+            raise ValueError("cyclic OracleEvidence array is not valid JSON")
+        active.add(identity)
+        try:
+            return tuple(_freeze_json(item, active) for item in value)
+        finally:
+            active.remove(identity)
+    raise ValueError(f"unsupported OracleEvidence value type: {type(value).__name__}")
+
+
+def _thaw_json(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {key: _thaw_json(item) for key, item in value.items()}
+    if type(value) is tuple:
+        return [_thaw_json(item) for item in value]
+    return value
+
+
+def _strict_equal(left: Any, right: Any) -> bool:
+    """Strict JSON equality: bool differs from int and arrays preserve order."""
+    if left is None or right is None:
+        return left is None and right is None
+    if type(left) in (bool, int, float, str):
+        return type(left) is type(right) and left == right
+    if isinstance(left, Mapping) and isinstance(right, Mapping):
+        if set(left) != set(right):
+            return False
+        return all(_strict_equal(left[key], right[key]) for key in left)
+    if type(left) in (tuple, list) and type(right) in (tuple, list):
+        return len(left) == len(right) and all(
+            _strict_equal(a, b) for a, b in zip(left, right)
+        )
+    return False
+
+
+def _get(value: Any, name: str, default: Any = None) -> Any:
+    try:
+        if isinstance(value, Mapping):
+            return value.get(name, default)
+        return getattr(value, name, default)
+    except Exception:
+        return default
+
+
+def _parse_aware_time(value: Any) -> datetime | None:
+    if type(value) is not str:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return None
+        return parsed
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _entry(kind: str, report_id: str | None, key: Any, reason: str,
+           evidence: Any = None) -> dict[str, Any]:
+    return {
+        "kind": kind,
+        "report_id": report_id,
+        "key": key,
+        "evidence_id": _get(evidence, "evidence_id"),
+        "source_id": _get(evidence, "source_id"),
+        "evidence_ref": _get(evidence, "evidence_ref"),
+        "reason": reason,
+    }
+
+
+@dataclass(frozen=True)
+class OracleEvidence:
+    """One independently sourced observation for a frozen I1 contract key."""
+
+    evidence_id: str
+    source_id: str
+    observed_at: str
+    key: str
+    value: Any
+    evidence_ref: str
+
+    def __post_init__(self) -> None:
+        for name in ("evidence_id", "source_id", "observed_at", "key", "evidence_ref"):
+            value = getattr(self, name)
+            if type(value) is not str or not value.strip():
+                raise ValueError(f"OracleEvidence.{name} must be a non-empty string")
+        if _parse_aware_time(self.observed_at) is None:
+            raise ValueError("OracleEvidence.observed_at must include a timezone")
+        validator = FIELD_VALIDATORS.get(self.key)
+        if validator is None:
+            raise ValueError(f"unsupported OracleEvidence.key: {self.key}")
+        if not validator(self.value):
+            raise ValueError(f"OracleEvidence.value violates field contract: {self.key}")
+        object.__setattr__(self, "value", _freeze_json(self.value))
+
+
+@dataclass(frozen=True)
+class OracleResult:
+    report_id: str | None
+    matches: tuple[dict[str, Any], ...]
+    mismatches: tuple[dict[str, Any], ...]
+    unknowns: tuple[dict[str, Any], ...]
+    unsupported_claims: tuple[dict[str, Any], ...]
+
+
+def evaluate_oracle(
+    report: Any,
+    evidence: Iterable[OracleEvidence] | None,
+    *,
+    trusted_source_ids: Iterable[str] | None = None,
+    now: datetime | None = None,
+    max_age: timedelta | None = None,
+) -> OracleResult:
+    """Compare report facts against explicitly trusted, fresh independent evidence.
+
+    A caller must supply a reviewed source allowlist, an aware current time,
+    and a positive evidence age limit. Missing/invalid policy fails closed.
+    No evidence source is inferred or discovered by this function.
+    """
+    report_id = _get(report, "report_id")
+    if type(report_id) is not str or not report_id.strip():
+        report_id = None
+
+    matches: list[dict[str, Any]] = []
+    mismatches: list[dict[str, Any]] = []
+    unknowns: list[dict[str, Any]] = []
+    unsupported: list[dict[str, Any]] = []
+
+    try:
+        facts = tuple(_get(report, "facts", ()) or ())
+    except Exception:
+        facts = ()
+        unknowns.append(_entry("unknown", report_id, None, "report facts unavailable"))
+
+    if not facts and not unknowns:
+        unknowns.append(_entry("unknown", report_id, None, "report contains no facts"))
+
+    batch_status = _get(report, "batch_status")
+    policy_error = None
+    if batch_status != "complete":
+        policy_error = "report batch is not complete"
+    elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        policy_error = "an explicit timezone-aware evaluation time is required"
+    elif not isinstance(max_age, timedelta) or max_age <= timedelta(0):
+        policy_error = "an explicit positive max_age policy is required"
+
+    trusted: set[str] = set()
+    if policy_error is None:
+        try:
+            supplied_sources = tuple(trusted_source_ids or ())
+            if any(type(source) is not str or not source.strip() for source in supplied_sources):
+                policy_error = "trusted_source_ids contains an invalid source identifier"
+            else:
+                trusted = set(supplied_sources) - _FORBIDDEN_SOURCE_IDS
+                if not trusted:
+                    policy_error = "no independent Oracle source is registered"
+        except Exception:
+            policy_error = "trusted source registry is unavailable"
+
+    try:
+        supplied_evidence = tuple(evidence or ())
+    except Exception:
+        supplied_evidence = ()
+        policy_error = policy_error or "Oracle evidence input is unavailable"
+
+    id_counts: dict[str, int] = {}
+    for item in supplied_evidence:
+        evidence_id = _get(item, "evidence_id")
+        if type(evidence_id) is str:
+            id_counts[evidence_id] = id_counts.get(evidence_id, 0) + 1
+
+    by_key: dict[str, list[Any]] = {}
+    for item in supplied_evidence:
+        key = _get(item, "key")
+        if type(key) is str:
+            by_key.setdefault(key, []).append(item)
+
+    for fact in facts:
+        key = _get(fact, "key")
+        if type(key) is not str or key not in FIELD_VALIDATORS:
+            unsupported.append(_entry(
+                "unsupported_claim", report_id, key,
+                "report contains a claim outside the frozen I1 field contract",
+            ))
+            continue
+
+        if policy_error is not None:
+            unknowns.append(_entry("unknown", report_id, key, policy_error))
+            continue
+
+        candidates = by_key.get(key, [])
+        if not candidates:
+            unknowns.append(_entry("unknown", report_id, key,
+                                   "no independent evidence for report fact"))
+            continue
+
+        valid: list[Any] = []
+        invalid_reasons: list[tuple[Any, str]] = []
+        for item in candidates:
+            if not isinstance(item, OracleEvidence):
+                invalid_reasons.append((item, "evidence is not a validated OracleEvidence record"))
+                continue
+            if id_counts.get(item.evidence_id, 0) != 1:
+                invalid_reasons.append((item, "duplicate evidence_id"))
+                continue
+            if item.source_id not in trusted:
+                invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
+                continue
+            if item.source_id in _FORBIDDEN_SOURCE_IDS or item.evidence_ref.startswith(_FORBIDDEN_EVIDENCE_PREFIXES):
+                invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
+                continue
+            observed = _parse_aware_time(item.observed_at)
+            evaluated_at = now
+            if observed is None:
+                invalid_reasons.append((item, "evidence timestamp is missing or timezone-naive"))
+                continue
+            age = evaluated_at.astimezone(observed.tzinfo) - observed
+            if age < timedelta(0):
+                invalid_reasons.append((item, "evidence timestamp is in the future"))
+                continue
+            if age > max_age:
+                invalid_reasons.append((item, "evidence is expired under the supplied max_age policy"))
+                continue
+            valid.append(item)
+
+        if invalid_reasons:
+            for item, reason in invalid_reasons:
+                unknowns.append(_entry("unknown", report_id, key, reason, item))
+            continue
+        if not valid:
+            unknowns.append(_entry("unknown", report_id, key, "no usable independent evidence"))
+            continue
+
+        first_value = valid[0].value
+        if any(not _strict_equal(first_value, item.value) for item in valid[1:]):
+            for item in valid:
+                unknowns.append(_entry(
+                    "unknown", report_id, key,
+                    "independent evidence conflicts for this key", item,
+                ))
+            continue
+
+        report_value = _get(fact, "value")
+        if _strict_equal(report_value, first_value):
+            for item in valid:
+                matches.append(_entry("match", report_id, key,
+                                      "report fact agrees with independent evidence", item))
+        else:
+            for item in valid:
+                mismatches.append(_entry("mismatch", report_id, key,
+                                         "report fact conflicts with independent evidence", item))
+
+    return OracleResult(
+        report_id=report_id,
+        matches=tuple(matches),
+        mismatches=tuple(mismatches),
+        unknowns=tuple(unknowns),
+        unsupported_claims=tuple(unsupported),
+    )
