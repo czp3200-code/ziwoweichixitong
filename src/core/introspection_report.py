@@ -13,6 +13,7 @@ from .introspection import FIELD_MAP, FIELD_VALIDATORS, Observation, SCHEMA_VERS
 REPORT_SCHEMA_VERSION = "1.0"
 EXPECTED_KEYS = tuple(key for key, _ in FIELD_MAP)
 EXPECTED_KEY_SET = frozenset(EXPECTED_KEYS)
+_MAX_OBSERVATION_COUNT = len(EXPECTED_KEYS)
 _OBSERVATION_FIELDS = (
     "observation_id", "source", "key", "value", "cycle",
     "schema_version", "observed_at", "status", "error", "evidence_ref",
@@ -78,6 +79,10 @@ def _materialize_observations(observations: Iterable[Observation]):
         except Exception as exc:
             return tuple(items), (f"observation iteration failed: {type(exc).__name__}",)
         items.append(item)
+        if len(items) > _MAX_OBSERVATION_COUNT:
+            return tuple(items), (
+                f"observation batch exceeds maximum size ({_MAX_OBSERVATION_COUNT})",
+            )
     return tuple(items), ()
 
 
