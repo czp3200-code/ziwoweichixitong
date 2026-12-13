@@ -297,17 +297,16 @@ def build_report(
         source_cycle = None
         source_observed_at = None
         facts: tuple[Fact, ...] = ()
-        unknowns_list = []
-        seen_unknown_keys: set[str] = set()
+        unknowns_by_key = {}
         for item in items:
             key = item["key"]
-            if (
-                item["status"] == "ok"
-                or key not in EXPECTED_KEY_SET
-                or key in seen_unknown_keys
-            ):
+            if item["status"] != "ok" and key in EXPECTED_KEY_SET:
+                unknowns_by_key.setdefault(key, item)
+        unknowns_list = []
+        for key in EXPECTED_KEYS:
+            item = unknowns_by_key.get(key)
+            if item is None:
                 continue
-            seen_unknown_keys.add(key)
             unknowns_list.append(Unknown(
                 key, item["status"],
                 item["error"] or "invalid batch; fact suppressed",
