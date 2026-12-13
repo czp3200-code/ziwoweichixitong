@@ -374,13 +374,28 @@ def check_report(observations: Iterable[Observation], report: Any) -> CheckResul
     by_key = {}
     for item in items:
         by_key.setdefault(item["key"], item)
-    for key in sorted({item["key"] for item in items if item["key"] not in EXPECTED_KEY_SET}):
-        source_item = by_key[key]
-        unknowns.append(_entry(
-            "unknown", key, "observation.key", None, key,
+    unknown_source_by_key = {}
+    unknown_status_by_key = {}
+    for item in items:
+        key = item["key"]
+        if key not in EXPECTED_KEY_SET:
+            unknown_source_by_key.setdefault(key, item)
+            if item["status"] != "ok":
+                unknown_status_by_key.setdefault(key, item)
+    for key in sorted(unknown_source_by_key):
+        source_item = unknown_source_by_key[key]
+        unsupported.append(_entry(
+            "unsupported_claim", key, "observation.key", None, key,
             "Observation key has no I1 field contract",
             evidence_ref=source_item["evidence_ref"],
         ))
+        status_item = unknown_status_by_key.get(key)
+        if status_item is not None:
+            unknowns.append(_entry(
+                "unknown", key, "source_status", status_item["status"],
+                status_item["status"], status_item["error"],
+                evidence_ref=status_item["evidence_ref"],
+            ))
 
     facts = _get(report, "facts", ())
     report_unknowns = _get(report, "unknowns", ())
