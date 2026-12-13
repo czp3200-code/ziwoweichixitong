@@ -40,6 +40,9 @@ def report(value=True, *, key="system.alive", batch_status="complete", facts=Non
     )
 
 
+# TEST-ONLY helper: this verifier checks a caller-provided source_id string.
+# It does not create or validate a signature and must never be treated as a
+# production authenticity implementation.
 def evidence(value=True, *, key="system.alive", evidence_id="e-1",
              source_id="independent.sensor", observed_at=STAMP,
              evidence_ref="sensor://device-a/reading/1"):
