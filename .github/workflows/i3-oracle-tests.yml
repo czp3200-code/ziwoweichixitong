@@ -8,6 +8,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  id-token: write
+  attestations: write
 
 concurrency:
   group: i3-oracle-tests-${{ github.ref }}
@@ -22,6 +25,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.11"]
     runs-on: ${{ matrix.os }}
+    env:
+      I3_WORKFLOW_PATH: .github/workflows/i3-oracle-tests.yml
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -45,10 +50,75 @@ jobs:
       - name: Install pinned independent Node JCS implementation
         run: npm install --prefix .ci/jcs-node --no-save --package-lock=false --ignore-scripts canonicalize@5.1.0
       - name: Run complete unittest suite
-        run: python -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee i3-validation.log
       - name: Verify vectors with upstream Python JCS
+        shell: bash
         env:
           PYTHONPATH: ${{ github.workspace }}/.ci/jcs-reference/python3/src
-        run: python scripts/verify_jcs_vectors_python.py
+        run: |
+          set -o pipefail
+          python scripts/verify_jcs_vectors_python.py 2>&1 | tee -a i3-validation.log
       - name: Verify vectors with Node canonicalize
-        run: node scripts/verify_jcs_vectors_node.js
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/verify_jcs_vectors_node.js 2>&1 | tee -a i3-validation.log
+      - name: Package run evidence payload
+        run: python scripts/create_i3_run_evidence.py pack --log i3-validation.log --output i3-evidence-payload.zip
+      - name: Upload run evidence payload
+        id: upload-payload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: i3-evidence-payload-${{ matrix.os }}
+          path: i3-evidence-payload.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Read uploaded artifact identity and digest from GitHub API
+        id: artifact-metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          metadata="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${ARTIFACT_NAME}\") | [.id, .digest] | @tsv")"
+          test -n "$metadata"
+          IFS=$'\t' read -r artifact_id artifact_digest <<< "$metadata"
+          test -n "$artifact_id"
+          test -n "$artifact_digest"
+          echo "artifact_id=$artifact_id" >> "$GITHUB_OUTPUT"
+          echo "artifact_digest=$artifact_digest" >> "$GITHUB_OUTPUT"
+      - name: Create run identity manifest bound to artifact digest
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ steps.artifact-metadata.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ steps.artifact-metadata.outputs.artifact_digest }}
+          ARTIFACT_NAME: i3-evidence-payload-${{ matrix.os }}
+        run: |
+          python scripts/create_i3_run_evidence.py manifest \
+            --payload i3-evidence-payload.zip \
+            --output i3-evidence-manifest.json \
+            --artifact-id "$ARTIFACT_ID" \
+            --artifact-digest "$ARTIFACT_DIGEST" \
+            --artifact-name "$ARTIFACT_NAME"
+      - name: Attest run identity manifest
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: i3-evidence-manifest.json
+      - name: Independently verify manifest attestation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh attestation verify i3-evidence-manifest.json --repo "$GITHUB_REPOSITORY"
+      - name: Upload signed run identity manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: i3-evidence-manifest-${{ matrix.os }}
+          path: i3-evidence-manifest.json
+          if-no-files-found: error
+          retention-days: 30
