@@ -116,7 +116,11 @@ class CheckerTests(unittest.TestCase):
                 facts[0] = replace(facts[0], **{field: value})
                 result = check_report(self.observations,
                                       replace(self.report, facts=tuple(facts)))
-                self.assertTrue(any(x["field"] == field for x in result.mismatches))
+                self.assertTrue(any(
+                    x["field"] == field
+                    and x["evidence_ref"] == self.observations[0].evidence_ref
+                    for x in result.mismatches
+                ))
 
     def test_forged_fact_key_is_unsupported(self):
         forged = replace(self.report.facts[0], key="invented.fact")
@@ -139,8 +143,14 @@ class CheckerTests(unittest.TestCase):
                 forged = replace(report.facts[0], key=KEYS[0], value=VALUES[KEYS[0]])
                 result = check_report(records, replace(report, facts=(forged,) + report.facts))
                 self.assertTrue(any(x["key"] == KEYS[0] for x in result.unsupported_claims))
-                self.assertTrue(any(x["key"] == KEYS[0] for x in result.unknowns))
-                self.assertEqual(sum(x["key"] == KEYS[0] for x in result.unknowns), 1)
+                source_unknown = [
+                    x for x in result.unknowns if x["key"] == KEYS[0]
+                ]
+                self.assertEqual(len(source_unknown), 1)
+                self.assertEqual(
+                    source_unknown[0]["evidence_ref"],
+                    records[0].evidence_ref,
+                )
 
     def test_observation_schema_uses_i1_version_not_report_version(self):
         with patch("src.core.introspection_consistency.REPORT_SCHEMA_VERSION", "2.0"):
@@ -227,6 +237,7 @@ class CheckerTests(unittest.TestCase):
         ):
             for entry in getattr(result, group_name):
                 self.assertEqual(entry["kind"], expected_kind)
+                self.assertIn("evidence_ref", entry)
 
     def test_exception_mapping_report_and_entries_never_escape(self):
         report_result = check_report(self.observations, ExplodingMapping())
