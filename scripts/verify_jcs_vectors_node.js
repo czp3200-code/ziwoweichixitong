@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const canonicalize = require("../.ci/jcs-node/node_modules/canonicalize");
+const canonicalize = require("../.ci/jcs-node/node_modules/canonicalize").default;
 
 const root = path.resolve(__dirname, "..");
 const vectors = JSON.parse(
