@@ -654,6 +654,33 @@ class OracleTests(unittest.TestCase):
                     for item in result.unknowns
                 ))
 
+    def test_i3_t51_verifier_cannot_mutate_later_candidate_before_snapshot(self):
+        first = evidence(True, evidence_id="e-first")
+        second = evidence(False, evidence_id="e-second")
+        verifier_inputs = []
+
+        def mutating_verifier(item):
+            verifier_inputs.append((item.evidence_id, item.value))
+            if item.evidence_id == "e-first":
+                object.__setattr__(second, "value", True)
+            return True
+
+        result = self.evaluate(
+            records=[first, second],
+            evidence_verifier=mutating_verifier,
+        )
+        self.assertEqual(verifier_inputs, [
+            ("e-first", True),
+            ("e-second", False),
+        ])
+        self.assertTrue(second.value)
+        self.assertFalse(result.matches)
+        self.assertFalse(result.mismatches)
+        self.assertTrue(any(
+            item["reason"] == "independent evidence conflicts for this key"
+            for item in result.unknowns
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
