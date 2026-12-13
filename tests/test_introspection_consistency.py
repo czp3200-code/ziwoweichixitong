@@ -240,6 +240,20 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(any(x["field"] == "fact.key" for x in fact_result.unsupported_claims))
         self._assert_result_groups_are_well_formed(fact_result)
 
+    def test_hostile_class_accessor_value_is_classified_without_raising(self):
+        class HostileClass:
+            @property
+            def __class__(self):
+                raise RuntimeError("class access failed")
+
+        corrupted = replace(self.observations[0])
+        object.__setattr__(corrupted, "value", HostileClass())
+        result = check_report((corrupted,) + self.observations[1:], self.report)
+        self.assertTrue(any(
+            item["field"] == "observation.input" for item in result.unknowns
+        ))
+        self._assert_result_groups_are_well_formed(result)
+
     def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
         class InfiniteMapping(Mapping):
             def __iter__(self):
