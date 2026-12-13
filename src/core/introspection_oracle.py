@@ -129,6 +129,11 @@ def _is_supervised_snapshot_ref(value: str) -> bool:
         if decoded == normalized:
             break
         normalized = decoded
+    # Do not guess that a still-encoded reference is independent. Residual
+    # percent escapes may conceal another layer of snapshot-path encoding.
+    # Quarantine ambiguous references rather than extending decode depth.
+    if "%" in normalized:
+        return True
     normalized = normalized.replace("\\", "/").casefold()
     return "snapshot.json" in normalized or "provided.snapshot" in normalized
 
