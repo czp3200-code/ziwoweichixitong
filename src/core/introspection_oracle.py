@@ -485,6 +485,11 @@ def evaluate_oracle(
             if _normalize_source_id(item.source_id) not in trusted:
                 invalid_reasons.append((item, "evidence source is not in the trusted independent-source registry"))
                 continue
+            # Reject supervised/self-referential inputs before invoking a verifier
+            # callback, which may have external side effects.
+            if _is_forbidden_source_id(item.source_id) or _is_supervised_snapshot_ref(item.evidence_ref):
+                invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
+                continue
             try:
                 authenticated = evidence_verifier(item)
             except Exception:
@@ -492,9 +497,6 @@ def evaluate_oracle(
                 continue
             if authenticated is not True:
                 invalid_reasons.append((item, "independent evidence authenticity was not verified"))
-                continue
-            if _is_forbidden_source_id(item.source_id) or _is_supervised_snapshot_ref(item.evidence_ref):
-                invalid_reasons.append((item, "evidence reuses the supervised snapshot source"))
                 continue
             observed = _parse_aware_time(item.observed_at)
             evaluated_at = now
