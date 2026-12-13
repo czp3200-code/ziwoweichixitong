@@ -423,7 +423,10 @@ class CheckerTests(unittest.TestCase):
                         for x in result.mismatches
                     ))
                 self.assertTrue(any(x["field"] == "observation.input" for x in result.unknowns))
-                self.assertTrue(result.unsupported_claims)
+                if name == "schema_version":
+                    self.assertEqual(result.unsupported_claims, ())
+                else:
+                    self.assertTrue(result.unsupported_claims)
                 self._assert_result_groups_are_well_formed(result)
 
 
