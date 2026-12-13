@@ -113,9 +113,11 @@ class ReportTests(unittest.TestCase):
         report = build_report(records, generated_at=NOW)
         self.assertEqual(report.batch_status, "invalid")
         self.assertEqual(report.facts, ())
+        self.assertTrue(any("Observation schema_version is unsupported" in issue
+                            for issue in report.batch_issues))
         self.assertEqual(
             len([item for item in report.batch_issues if item.startswith("mixed ")]),
-            3,
+            2,
         )
 
     def test_cycle_none_is_valid_if_uniform(self):
@@ -191,7 +193,7 @@ class ReportTests(unittest.TestCase):
             ("status", "invented"),
             ("source", "forged.source"),
             ("observation_id", "not-a-uuid"),
-            ("observed_at", "2026-12-13T00:00:01+00:00"),
+            ("observed_at", "2026-12-13T00:00:01+01:00"),
             ("cycle", True),
             ("value", "true"),
         ):
