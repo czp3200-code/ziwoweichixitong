@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T37: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T38: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -424,7 +424,21 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(any("contains batch_issues" in item["reason"]
                             for item in result.unknowns))
 
-    def test_i3_t37_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t37_all_stale_report_produces_only_unknowns(self):
+        stale_unknowns = tuple(
+            Unknown(
+                key=f"stale.field.{index}", status="stale",
+                reason="snapshot source expired", evidence_ref="state/snapshot.json",
+            )
+            for index in range(16)
+        )
+        target = replace(report(), facts=(), unknowns=stale_unknowns)
+        result = self.evaluate(target=target)
+        self.assertFalse(result.matches)
+        self.assertFalse(result.mismatches)
+        self.assertEqual(len(result.unknowns), 16)
+
+    def test_i3_t38_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
