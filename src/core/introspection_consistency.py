@@ -112,7 +112,12 @@ def _valid_json_value(
             return False
         active.add(identity)
         try:
-            return all(_valid_json_value(item, active, depth + 1) for item in value)
+            for index, item in enumerate(value):
+                if index >= _MAX_CONTAINER_ITEMS:
+                    return False
+                if not _valid_json_value(item, active, depth + 1):
+                    return False
+            return True
         except Exception:
             return False
         finally:
