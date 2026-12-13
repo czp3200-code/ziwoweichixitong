@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T27: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T28: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -301,7 +301,21 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(result.matches)
         self.assertEqual(len(result.unsupported_claims), 1)
 
-    def test_i3_t27_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t27_frozen_report_array_matches_independent_array(self):
+        fact = Fact(
+            key="boundary.present", value=("disk", "memory"), cycle=1,
+            schema_version=SCHEMA_VERSION, observed_at=STAMP,
+            evidence_ref="state/snapshot.json@2026-12-13T11:59:00+00:00",
+        )
+        record = evidence(
+            ["disk", "memory"], key="boundary.present",
+            evidence_ref="sensor://inventory/reading/3",
+        )
+        result = self.evaluate(target=report(facts=(fact,)), records=[record])
+        self.assertEqual(len(result.matches), 1)
+        self.assertFalse(result.unsupported_claims)
+
+    def test_i3_t28_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
