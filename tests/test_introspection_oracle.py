@@ -1,4 +1,4 @@
-"""I3-T01 .. I3-T15: independent Oracle provenance, comparison, and isolation."""
+"""I3-T01 .. I3-T18: independent Oracle provenance, comparison, and isolation."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -17,6 +17,7 @@ def report(value=True, *, key="system.alive", batch_status="complete"):
         report_id="report-i3-test",
         batch_status=batch_status,
         facts=(SimpleNamespace(key=key, value=value),),
+        unknowns=(),
     )
 
 
@@ -187,7 +188,22 @@ class OracleTests(unittest.TestCase):
             result = self.evaluate()
         self.assertEqual(len(result.matches), 1)
 
-    def test_i3_t17_evidence_value_is_detached_and_immutable(self):
+    def test_i3_t17_report_unknowns_remain_unknown(self):
+        target = report()
+        target.unknowns = (
+            SimpleNamespace(key="metabolism.mem_available_mb", status="stale",
+                            reason="source snapshot expired", evidence_ref="state/snapshot.json"),
+        )
+        result = self.evaluate(target=target)
+        self.assertEqual(len(result.matches), 1)
+        self.assertTrue(any(
+            item["key"] == "metabolism.mem_available_mb"
+            and item["kind"] == "unknown"
+            and "expired" in item["reason]
+            for item in result.unknowns
+        ))
+
+    def test_i3_t18_evidence_value_is_detached_and_immutable(self):
         source = ["disk", "memory"]
         item = evidence(source, key="boundary.present",
                         evidence_ref="sensor://inventory/reading/2")
