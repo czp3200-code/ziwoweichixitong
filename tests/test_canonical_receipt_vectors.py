@@ -63,7 +63,7 @@ def _enforce_max_nesting_depth(text, max_depth=256):
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
@@ -137,6 +137,9 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
                 with self.assertRaises((ValueError, UnicodeError)):
                     strict_profile_loads(raw)
 
+    def test_maximum_allowed_nesting_depth_is_accepted(self):
+        self.assertEqual(strict_profile_loads("[" * 256 + "0" + "]" * 256),
+                         0 if False else [[[[0]]]])
     def test_invalid_utf8_vector_rejects_before_json_parse(self):
         item = next(
             item for item in self.vectors["negative_vectors"]
