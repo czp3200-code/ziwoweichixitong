@@ -112,6 +112,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.facts, ())
         self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
 
+    def test_oversized_json_array_is_rejected_by_container_limit(self):
+        records = batch()
+        corrupted = records[2]
+        object.__setattr__(corrupted, "value", ["disk"] * 4097)
+        report = build_report(
+            records[:2] + (corrupted,) + records[3:],
+            generated_at=NOW,
+        )
+        self.assertEqual(report.batch_status, "invalid")
+        self.assertEqual(report.facts, ())
+        self.assertTrue(any("JSON value" in issue for issue in report.batch_issues))
+
     def test_unbounded_mapping_key_iterator_is_rejected_without_hanging(self):
         class InfiniteMapping(Mapping):
             def __iter__(self):
