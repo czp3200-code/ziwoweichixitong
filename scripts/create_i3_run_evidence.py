@@ -37,7 +37,7 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _identity_from_env() -> dict[str, Any]:
+def _identity_from_env(*, require_workflow_id: bool = True) -> dict[str, Any]:
     required = {
         "repository": "GITHUB_REPOSITORY",
         "workflow_name": "GITHUB_WORKFLOW",
@@ -48,7 +48,6 @@ def _identity_from_env() -> dict[str, Any]:
         "run_number": "GITHUB_RUN_NUMBER",
         "head_sha": "GITHUB_SHA",
         "workflow_path": "I3_WORKFLOW_PATH",
-        "workflow_id": "I3_WORKFLOW_ID",
         "runner_os": "RUNNER_OS",
         "job": "GITHUB_JOB",
     }
@@ -60,6 +59,11 @@ def _identity_from_env() -> dict[str, Any]:
             missing.append(env_name)
         else:
             values[key] = value
+    workflow_id = os.environ.get("I3_WORKFLOW_ID")
+    if workflow_id:
+        values["workflow_id"] = workflow_id
+    elif require_workflow_id:
+        missing.append("I3_WORKFLOW_ID")
     if missing:
         raise ValueError("missing GitHub identity environment: " + ", ".join(missing))
     for key in ("run_id", "run_attempt", "run_number", "workflow_id"):
@@ -74,7 +78,7 @@ def _identity_from_env() -> dict[str, Any]:
 def pack_evidence(log_path: Path, output_path: Path) -> None:
     if not log_path.is_file():
         raise FileNotFoundError(log_path)
-    identity = _identity_from_env()
+    identity = _identity_from_env(require_workflow_id=False)
     payload_metadata = {
         "schema_version": SCHEMA_VERSION,
         "identity": identity,
