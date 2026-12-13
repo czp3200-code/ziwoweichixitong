@@ -14,7 +14,7 @@ import uuid
 from urllib.parse import unquote
 
 from .introspection import FIELD_VALIDATORS, SCHEMA_VERSION
-from .introspection_report import IntrospectionReport, REPORT_SCHEMA_VERSION
+from .introspection_report import Fact, IntrospectionReport, REPORT_SCHEMA_VERSION, Unknown
 
 _FORBIDDEN_SOURCE_IDS = frozenset({"loop.snapshot", "provided.snapshot"})
 
@@ -207,6 +207,37 @@ def evaluate_oracle(
             mismatches=(),
             unknowns=(_entry("unknown", None, None,
                              "input is not a validated IntrospectionReport"),),
+            unsupported_claims=(),
+        )
+    if type(report.facts) is not tuple or any(
+        not isinstance(item, Fact) for item in report.facts
+    ):
+        return OracleResult(
+            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            matches=(),
+            mismatches=(),
+            unknowns=(_entry("unknown", report.report_id, None,
+                             "report facts do not match the frozen Fact tuple contract"),),
+            unsupported_claims=(),
+        )
+    if type(report.unknowns) is not tuple or any(
+        not isinstance(item, Unknown) for item in report.unknowns
+    ):
+        return OracleResult(
+            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            matches=(),
+            mismatches=(),
+            unknowns=(_entry("unknown", report.report_id, None,
+                             "report unknowns do not match the frozen Unknown tuple contract"),),
+            unsupported_claims=(),
+        )
+    if type(report.batch_issues) is not tuple:
+        return OracleResult(
+            report_id=report.report_id if _is_uuid(report.report_id) else None,
+            matches=(),
+            mismatches=(),
+            unknowns=(_entry("unknown", report.report_id, None,
+                             "report batch_issues do not match the frozen tuple contract"),),
             unsupported_claims=(),
         )
 
