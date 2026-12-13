@@ -3,7 +3,7 @@
 日期：2026-12-13  
 仓库：`czp3200-code/ziwoweichixitong`  
 目标分支：`fix/i2-report-builder-observation-validation`  
-当前代码提交：`e0db246f41b265d5b99e07f58b2c02f13e9788b1`
+当前代码提交：`1eff495adfb4b139be8b47d32a1c3dbe56cacd87`
 
 ## 1. 新发现
 
@@ -27,16 +27,28 @@ https://github.com/czp3200-code/ziwoweichixitong/actions/runs/49073812704
 - 新增 unknowns 测试夹具错误：完整成功报告没有 Unknown 项，测试错误访问空 tuple。
 - 新集合上限过严：原有重复 Fact 测试被提前截断，未能产生预期的 duplicate-key mismatch。
 
-随后已修正测试夹具，并将上限调整为字段数的两倍，以保留重复声明检测。当前 HEAD 为 `e0db246f41b265d5b99e07f58b2c02f13e9788b1`。
+随后已修正测试夹具，并将上限调整为字段数的两倍，以保留重复声明检测。进一步复核发现 unknowns 测试数据仍未超过新上限，已将该用例输入扩大到严格超过两倍字段数。最终验证提交为 `1eff495adfb4b139be8b47d32a1c3dbe56cacd87`。
 
-**重要：上述修正后的 HEAD 尚无对应的成功 Actions 运行证据。** 当前不可将本项记为测试通过；必须在当前 HEAD 上重新运行完整仓库测试并核对原始日志。
+最终提交的真实双平台完整仓库运行：  
+https://github.com/czp3200-code/ziwoweichixitong/actions/runs/49074164138
+
+- Ubuntu / Python 3.11：105 tests，OK。
+- Windows / Python 3.11：105 tests，OK。
+- 两个平台均运行完整 `python -m unittest discover -s tests -v`，不是目标测试子集。
+- 两个平台均上传原始测试日志。
+
+Artifact ZIP SHA256：
+- Ubuntu：`9b708b19feb31a31acda2f66492a499dee38e50ee15d4ae1c2aedf581c9d087a`
+- Windows：`7d63bfe35f24fe16ee51323d2e3f1c035895c9e9a3fb7d87ec5f18169cc5ba6e`
+
+两份原始日志均明确记录 `Ran 105 tests` 和 `OK`。这只证明该提交在上述两个托管 runner 的完整 unittest 测试通过，不替代真实运行主机的状态目录审计。
 
 ## 4. 当前状态
 
 - Checker 集合边界代码已提交。
 - 超量 facts / unknowns 回归测试已提交。
 - 初次双平台运行失败及其两类原因已保留。
-- 修正后代码尚未获得新的双平台验证。
+- 最终修正提交已在 Ubuntu / Windows 两个平台通过 105 项完整 unittest，并保留日志 artifact。
 - 真实运行主机 `state/` 前后文件清单、SHA256 与 mtime 审计仍未完成。
 - I2 整体仍未验收；I3/I4 仍受前置验收门槛约束。
 
