@@ -64,8 +64,8 @@
       "input_utf8": "{\"n\":-0}",
       "canonical_utf8": "{\"n\":0}",
       "canonical_utf8_hex": "7b226e223a307d",
-      "signing_input_sha256": "REQUIRES_INDEPENDENT_JCS_REFERENCE",
-      "notes": "Expected JCS negative-zero serialization is 0. Digest deliberately withheld until independently verified."
+      "signing_input_sha256": "8a75b271de1bd650f6502a8dff5505cdf347d2611cf462df9e658b7ffd813fd6",
+      "notes": "Expected JCS serialization of negative zero is 0; digest independently checked over the exact canonical UTF-8 bytes."
     },
     {
       "id": "G-009-utf16-property-sort-boundary",
