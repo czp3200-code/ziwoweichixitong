@@ -352,6 +352,30 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(any("authenticity was not verified" in item["reason"]
                             for item in result.unknowns))
 
+    def test_i3_t44_verifier_requires_exact_boolean_true(self):
+        class Truthy:
+            def __bool__(self):
+                return True
+
+        for accepted in (1, "true", Truthy()):
+            with self.subTest(accepted_type=type(accepted).__name__):
+                result = self.evaluate(evidence_verifier=lambda item, value=accepted: value)
+                self.assertFalse(result.matches)
+                self.assertTrue(any(
+                    "authenticity was not verified" in item["reason"]
+                    for item in result.unknowns
+                ))
+
+    def test_i3_t45_untrusted_source_is_rejected_before_verifier_call(self):
+        calls = []
+        result = self.evaluate(
+            records=[evidence(source_id="unregistered.sensor")],
+            evidence_verifier=lambda item: calls.append(item) or True,
+        )
+        self.assertFalse(result.matches)
+        self.assertEqual(calls, [])
+        self.assertTrue(result.unknowns)
+
     def test_i3_t31_authenticity_verifier_exception_is_unknown(self):
         def broken_verifier(item):
             raise RuntimeError("verifier unavailable")
