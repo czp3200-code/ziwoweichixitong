@@ -147,6 +147,8 @@ def _json_snapshot(
         try:
             result = []
             for child in value:
+                if len(result) >= _MAX_CONTAINER_ITEMS:
+                    return False, None
                 valid, copied = _json_snapshot(child, active, depth + 1)
                 if not valid:
                     return False, None
