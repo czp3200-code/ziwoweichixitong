@@ -195,10 +195,19 @@ def evaluate_oracle(
 
     A caller must supply a reviewed source allowlist, an authenticity verifier,
     an aware current time, and positive evidence/report age limits. Missing or
-    invalid policy fails closed. The verifier must be a pure, read-only
-    in-memory function that authenticates the source and signed evidence
-    envelope. Python callbacks are not sandboxed; verifier side effects need
-    separate audit. No evidence source is inferred by this function.
+    invalid policy fails closed.
+
+    SECURITY BOUNDARY: this function does not itself authenticate signatures,
+    bind source identifiers to public keys, establish source independence, or
+    persist replay state. It trusts the caller-supplied verifier's exact
+    boolean True result. A permissive callback (including a test stub that
+    compares only source_id) can cause a Match without cryptographic
+    authentication. Such callbacks are test seams only, not a production
+    trust root. Production authentication requires a separately reviewed
+    verifier, trust registry, and persistent atomic replay protection.
+
+    Python callbacks are not sandboxed; verifier side effects need separate
+    audit. No evidence source is inferred by this function.
     """
     if not isinstance(report, IntrospectionReport):
         return OracleResult(
