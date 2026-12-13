@@ -590,5 +590,24 @@ class OracleTests(unittest.TestCase):
                 self.assertIn("Mapping", str(hints[field]))
 
 
+    def test_i3_t48_stale_or_future_evidence_never_reaches_verifier(self):
+        for observed_at, expected_reason in (
+            ((NOW - timedelta(minutes=6)).isoformat(), "evidence is expired"),
+            ((NOW + timedelta(minutes=1)).isoformat(), "evidence timestamp is in the future"),
+        ):
+            calls = []
+            candidate = evidence(observed_at=observed_at)
+            result = self.evaluate(
+                records=[candidate],
+                evidence_verifier=lambda item: calls.append(item) or True,
+            )
+            with self.subTest(observed_at=observed_at):
+                self.assertFalse(result.matches)
+                self.assertEqual(calls, [])
+                self.assertTrue(any(
+                    expected_reason in item["reason"] for item in result.unknowns
+                ))
+
+
 if __name__ == "__main__":
     unittest.main()
