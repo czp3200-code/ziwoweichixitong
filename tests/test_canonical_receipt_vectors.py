@@ -54,6 +54,29 @@ def _reject_surrogates(value):
             _reject_surrogates(item)
 
 
+def _enforce_max_nesting_depth(text, max_depth=256):
+    """Keep Python and Node raw-parser profile limits aligned."""
+    depth = 0
+    in_string = False
+    escaped = False
+    for char in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in "[{":
+            depth += 1
+            if depth > max_depth:
+                raise ValueError("JSON nesting limit exceeded")
+        elif char in "]}":
+            depth -= 1
+
 def strict_profile_loads(raw):
     """Parse raw UTF-8 JSON while enforcing the proposal's parser boundaries."""
     if isinstance(raw, bytes):
@@ -62,6 +85,7 @@ def strict_profile_loads(raw):
         text = raw
     if text.startswith("\ufeff"):
         raise ValueError("UTF-8 BOM is not permitted")
+    _enforce_max_nesting_depth(text)
     value = json.loads(
         text,
         object_pairs_hook=_unique_object,
@@ -101,6 +125,7 @@ class CanonicalReceiptVectorTests(unittest.TestCase):
             "N-005-positive-infinity",
             "N-008-unpaired-surrogate",
             "N-009-duplicate-key-escaped-equivalent",
+            "N-010-excessive-nesting",
         )
         for vector_id in parser_cases:
             with self.subTest(vector=vector_id):
