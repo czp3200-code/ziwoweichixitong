@@ -267,10 +267,23 @@ def evaluate_oracle(
     unsupported: list[Mapping[str, Any]] = []
 
     try:
-        facts = tuple(_get(report, "facts", ()) or ())
+        supplied_facts = tuple(_get(report, "facts", ()) or ())
+        # Detach the complete report-fact batch before any verifier callback.
+        # A callback may close over a later Fact and mutate it with
+        # object.__setattr__; per-fact reads during the loop would then observe
+        # a report different from the one initially validated.
+        facts = tuple(Fact(
+            key=item.key,
+            value=_thaw_json(item.value),
+            cycle=item.cycle,
+            schema_version=item.schema_version,
+            observed_at=item.observed_at,
+            evidence_ref=item.evidence_ref,
+        ) for item in supplied_facts)
     except Exception:
         facts = ()
-        unknowns.append(_entry("unknown", report_id, None, "report facts unavailable"))
+        unknowns.append(_entry("unknown", report_id, None,
+                               "report facts could not be isolated before verification"))
 
     try:
         report_unknowns = tuple(_get(report, "unknowns", ()) or ())
