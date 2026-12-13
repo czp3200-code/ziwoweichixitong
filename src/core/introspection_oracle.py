@@ -238,6 +238,16 @@ def evaluate_oracle(
         policy_error = "report_id is unavailable; result cannot be traced"
     elif report.report_schema_version != REPORT_SCHEMA_VERSION:
         policy_error = "unsupported introspection report schema version"
+    elif report.source_cycle is not None and (
+        type(report.source_cycle) is not int or report.source_cycle < 0
+    ):
+        policy_error = "report source_cycle is invalid"
+    elif _parse_aware_time(report.source_observed_at) is None:
+        policy_error = "report source_observed_at is missing or timezone-naive"
+    elif type(report.source_evidence) is not tuple or any(
+        type(ref) is not str or not ref.strip() for ref in report.source_evidence
+    ):
+        policy_error = "report source_evidence is malformed"
     elif batch_status != "complete":
         policy_error = "report batch is not complete"
     elif now is None or not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
@@ -352,7 +362,8 @@ def evaluate_oracle(
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact evidence reference is absent from report source_evidence"))
             continue
-        if _get(fact, "cycle") != report.source_cycle:
+        fact_cycle = _get(fact, "cycle")
+        if type(fact_cycle) is not type(report.source_cycle) or fact_cycle != report.source_cycle:
             unknowns.append(_entry("unknown", report_id, key,
                                    "report fact cycle differs from report source_cycle"))
             continue
