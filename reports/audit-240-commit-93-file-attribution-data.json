@@ -1705,6 +1705,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "f552d2de19f3ed32daa4fa679d8695966f24cd0e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c41e2c134da74b709dcb286040105ef89573d211",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4bcf47f6054c8ebc0e6735f0c63812b97fbcb439",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b8b013065bdbeeb3c682220021f83fe54d4dece3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fd7a780afd44ce5c58a0d3499a89fdd5611f7afe",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "23fbaca555c58e433c33203723e7f15a0a7ef32c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "3cdec05311797d2ddb1bc542d90fc01b161c3a2c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "340d9bc2d3727858a2b4bf8a2cbb59322fae008d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
