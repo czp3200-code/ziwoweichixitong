@@ -131,7 +131,12 @@ class EvolutionStore:
         return pointer
 
     def _read_version(self, asset_id: str, version: int) -> dict[str, Any]:
-        record = self._read(self._version_path(asset_id, version))
+        try:
+            record = self._read(self._version_path(asset_id, version))
+        except FileNotFoundError as exc:
+            raise StoreCorruption(
+                f"version record is missing: {asset_id}@{version}"
+            ) from exc
         required = {
             "schema_version", "asset_id", "version", "created_at",
             "payload", "payload_digest", "provenance",
