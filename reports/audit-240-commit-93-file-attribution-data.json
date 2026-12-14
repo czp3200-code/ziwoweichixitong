@@ -2185,6 +2185,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "fcbc3d97fe3374a3fcd636654c9f1b5e0ad7a145",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "36710fccb9a1a18fe4f66d873f86f73695904a09",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "170a3c7fb8d328d11052ba5bef53cf17f1c802e6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2533cea2e3f4ad0b01790f8ed517db0ed71327bc",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_oracle_revocation_attacks.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "3867cba1c1f2188f7513ecefc93071de7dae7d3a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1bf5734c3406c91f2fca80ede6ebe83c2faef163",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.3-补充审计-Python入口Unknown传播与T01-T54追踪.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6aba0f23a37394b7b998bc12eb7cb4a452913a45",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.3-机器可读双向追踪矩阵.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "46758dc5b101cd3664fa9032e17c7b4ff3da8742",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.3-traceability-T01-T54-PT17-PT24.json",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
