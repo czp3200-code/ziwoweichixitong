@@ -2761,6 +2761,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "a2a9d29ebae2bee0b07980d58c5a677a847d4f25",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_experience_pipeline.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2a163545b6f7df790c38da132e09f7764be3bb43",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i5-experience-pipeline-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6b5afb64682efb11e85490d086ded4995fc7cf2b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_experience_pipeline.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ca1b4e63f6a935523285a3234384857e8c3c22b5",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.5-I5-01-经验采集与技能候选首段实现.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "cf2c9f615010bc4051073b9ca47f9864058c200a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.5-I5-02-技能候选验证批准发布与反馈协议草案.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "97e02fdd2dc0b26e898b032b8ae97b73e6879b6e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.5-I5-00-总体实施计划-审计前草案.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "59e91461c1b32a7c972f65dd478a334f96bbcfad",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.5-I5-00-总体实施计划独立审计报告.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "65359c6d94d368ed56270a3df2482501b8ef0af4",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.5-I5-00-总体实施计划-v3修订草案.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
