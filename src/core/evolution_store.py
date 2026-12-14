@@ -17,6 +17,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import boundary
+from .state import STATE_DIR
+
 
 SCHEMA_VERSION = 1
 _ASSET_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -57,8 +60,8 @@ def _digest(value: Any) -> str:
 class EvolutionStore:
     """Atomic local versions, immutable snapshots, and monotonic rollback."""
 
-    def __init__(self, root: str | os.PathLike[str]):
-        self.root = Path(root)
+    def __init__(self, root: str | os.PathLike[str] | None = None):
+        self.root = Path(root) if root is not None else Path(STATE_DIR) / "evolution"
 
     def _asset_id(self, asset_id: str) -> str:
         if not isinstance(asset_id, str) or not _ASSET_ID.fullmatch(asset_id):
@@ -88,8 +91,19 @@ class EvolutionStore:
             raise StoreCorruption(f"expected JSON object in {path}")
         return value
 
-    @staticmethod
-    def _atomic_replace(path: Path, data: bytes) -> None:
+    def _authorize_write(self, path: Path, data: bytes) -> None:
+        try:
+            relative = path.relative_to(self.root).as_posix()
+        except ValueError as exc:
+            raise EvolutionStoreError("write path escapes evolution store root") from exc
+        allowed, reason = boundary.can_write(
+            f"state/evolution/{relative}", data.decode("utf-8")
+        )
+        if not allowed:
+            raise EvolutionStoreError(f"boundary rejected write: {reason}")
+
+    def _atomic_replace(self, path: Path, data: bytes) -> None:
+        self._authorize_write(path, data)
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, temp_name = tempfile.mkstemp(prefix=".tmp-", dir=str(path.parent))
         try:
@@ -105,8 +119,8 @@ class EvolutionStore:
                 pass
             raise
 
-    @staticmethod
-    def _write_immutable(path: Path, data: bytes) -> None:
+    def _write_immutable(self, path: Path, data: bytes) -> None:
+        self._authorize_write(path, data)
         path.parent.mkdir(parents=True, exist_ok=True)
         try:
             with path.open("xb") as stream:
