@@ -31,6 +31,13 @@ class EvolutionStoreTests(unittest.TestCase):
         self.assertEqual([v["version"] for v in versions], [1, 2])
         self.assertEqual(self.store.load_asset("skill-alpha")["version"], 2)
 
+    def test_immutable_record_cannot_be_replaced(self):
+        path = self.root / "snapshots" / "fixed.json"
+        self.store._write_immutable(path, b'{"v":1}')
+        with self.assertRaises(VersionConflict):
+            self.store._write_immutable(path, b'{"v":2}')
+        self.assertEqual(path.read_bytes(), b'{"v":1}')
+
     def test_expected_version_prevents_stale_writer(self):
         self.store.save_asset("skill-alpha", {"v": 1}, expected_version=0)
         with self.assertRaises(VersionConflict):
