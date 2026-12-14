@@ -57,6 +57,19 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(_canonical(value)).hexdigest()
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_constant(value):
+    raise ValueError(f"non-finite JSON constant: {value}")
+
+
 class EvolutionStore:
     """Atomic local versions, immutable snapshots, and monotonic rollback."""
 
@@ -82,7 +95,11 @@ class EvolutionStore:
     @staticmethod
     def _read(path: Path) -> dict[str, Any]:
         try:
-            value = json.loads(path.read_text(encoding="utf-8"))
+            value = json.loads(
+                path.read_text(encoding="utf-8"),
+                object_pairs_hook=_unique_object,
+                parse_constant=_reject_constant,
+            )
         except FileNotFoundError:
             raise
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -132,7 +149,9 @@ class EvolutionStore:
         except FileNotFoundError:
             return None
         required = {"schema_version", "asset_id", "version", "digest", "updated_at"}
-        if set(pointer) != required or pointer.get("schema_version") != SCHEMA_VERSION:
+        if (set(pointer) != required
+                or type(pointer.get("schema_version")) is not int
+                or pointer.get("schema_version") != SCHEMA_VERSION):
             raise StoreCorruption("invalid current pointer schema")
         if pointer.get("asset_id") != asset_id or type(pointer.get("version")) is not int or pointer["version"] < 1:
             raise StoreCorruption("invalid current pointer identity/version")
@@ -151,7 +170,9 @@ class EvolutionStore:
             "schema_version", "asset_id", "version", "created_at",
             "payload", "payload_digest", "provenance",
         }
-        if set(record) != required or record.get("schema_version") != SCHEMA_VERSION:
+        if (set(record) != required
+                or type(record.get("schema_version")) is not int
+                or record.get("schema_version") != SCHEMA_VERSION):
             raise StoreCorruption("invalid version record schema")
         if record.get("asset_id") != asset_id or type(record.get("version")) is not int or record["version"] != version:
             raise StoreCorruption("version record identity mismatch")
@@ -188,7 +209,9 @@ class EvolutionStore:
         with _LOCK:
             current = self._current(asset_id)
             current_version = current["version"] if current else 0
-            if expected_version is not None and expected_version != current_version:
+            if type(expected_version) is not int or expected_version < 0:
+                raise EvolutionStoreError("expected_version must be a non-negative integer")
+            if expected_version != current_version:
                 raise VersionConflict(
                     f"expected version {expected_version}, current version is {current_version}"
                 )
@@ -283,12 +306,16 @@ class EvolutionStore:
             raise EvolutionStoreError("invalid snapshot_id") from exc
         snapshot = self._read(self.root / "snapshots" / f"{parsed}.json")
         required = {"schema_version", "snapshot_id", "asset_id", "version", "digest", "created_at"}
-        if set(snapshot) != required or snapshot.get("schema_version") != SCHEMA_VERSION:
+        if (set(snapshot) != required
+                or type(snapshot.get("schema_version")) is not int
+                or snapshot.get("schema_version") != SCHEMA_VERSION):
             raise StoreCorruption("invalid snapshot schema")
         if snapshot.get("snapshot_id") != parsed:
             raise StoreCorruption("snapshot identity mismatch")
         asset_id = self._asset_id(snapshot.get("asset_id"))
-        source = self._read_version(asset_id, snapshot.get("version"))
+        if type(snapshot.get("version")) is not int or snapshot["version"] < 1:
+            raise StoreCorruption("invalid snapshot version")
+        source = self._read_version(asset_id, snapshot["version"])
         if source["payload_digest"] != snapshot.get("digest"):
             raise StoreCorruption("snapshot digest does not match source version")
         return self.save_asset(
@@ -333,12 +360,16 @@ class EvolutionStore:
                 try:
                     snapshot = self._read(path)
                     required = {"schema_version", "snapshot_id", "asset_id", "version", "digest", "created_at"}
-                    if set(snapshot) != required or snapshot.get("schema_version") != SCHEMA_VERSION:
+                    if (set(snapshot) != required
+                            or type(snapshot.get("schema_version")) is not int
+                            or snapshot.get("schema_version") != SCHEMA_VERSION):
                         raise StoreCorruption("invalid snapshot schema")
                     if snapshot.get("snapshot_id") != path.stem:
                         raise StoreCorruption("snapshot filename/identity mismatch")
                     asset_id = self._asset_id(snapshot.get("asset_id"))
-                    source = self._read_version(asset_id, snapshot.get("version"))
+                    if type(snapshot.get("version")) is not int or snapshot["version"] < 1:
+                        raise StoreCorruption("invalid snapshot version")
+                    source = self._read_version(asset_id, snapshot["version"])
                     if source["payload_digest"] != snapshot.get("digest"):
                         raise StoreCorruption("snapshot digest mismatch")
                 except (EvolutionStoreError, OSError, ValueError, TypeError) as exc:
