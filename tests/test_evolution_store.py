@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from src.core.evolution_store import (
     EvolutionStore,
@@ -53,6 +54,12 @@ class EvolutionStoreTests(unittest.TestCase):
     def test_load_missing_asset_raises(self):
         with self.assertRaises(FileNotFoundError):
             self.store.load_asset("missing")
+
+    def test_all_persistence_writes_pass_existing_boundary_gate(self):
+        with patch("src.core.evolution_store.boundary.can_write", return_value=(False, "blocked")):
+            with self.assertRaises(EvolutionStoreError):
+                self.store.save_asset("skill-alpha", {"v": 1}, expected_version=0)
+        self.assertFalse(self.root.exists())
 
     def test_snapshot_and_rollback_create_new_monotonic_version(self):
         self.store.save_asset("skill-alpha", {"steps": ["old"]}, expected_version=0)
