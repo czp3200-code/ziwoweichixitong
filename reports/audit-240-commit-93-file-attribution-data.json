@@ -2089,6 +2089,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "59d7e38da6837d2bf5c056322d70083f3fe3c067",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.37-验证器回调期间报告Fact与元数据快照隔离.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9aa30e31ae454d9468d62dad83443f02c8d1032a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c36d2c2ecf582f313710fcc44f0f40c6840ca91c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "bc5606d8067373daa9aec875fa11b0c5eaf94a42",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.38-Oracle审计结果字段可变输入隔离修复与回归验证.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "67efd83b721ba622c8d7d7e260737af31744851b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.39-撤销持久性与防回滚实现前源码边界复核.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fd7415b2c1250c491ada92dfe9a7e040aad34088",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/oracle_revocation_model.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "20aa3b74d9da9bc73356180da8fe4413b1476042",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_oracle_revocation_model.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "589644e28248fbeed27911ef0144f60d6c2553ad",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_oracle_revocation_attacks.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
