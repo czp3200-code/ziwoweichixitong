@@ -1417,6 +1417,102 @@
       "date": "",
       "message": "",
       "files": []
+    },
+    {
+      "sha": "f02b5fe4358a73560b607c6e295a653933c5d709",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/verify_jcs_vectors_python.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ed50689ad8d6be8e9f312fd445f5696ff6b5f30b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/verify_jcs_vectors_node.js",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "09b8472dddc2832fe9cdc2e7d38b253a303de14a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6f67168226033273b10b6cb818d5c3645af73c6b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "5f390e8cb873a09bc158c5872495d75a9dc12148",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.20-双实现JCS验证框架与原始解析器边界.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "e7c91fa7f0df8786346c03cdb037c68a192e9096",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/verify_jcs_vectors_node.js",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "232f926d06131319497c6ab92f21ac8c1d2a4e9e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2dfd2462101a3a9bf7376e1e0fc99b5d26350964",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.21-双实现JCS验证双平台通过记录.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
