@@ -1134,6 +1134,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "bc726c9076d87f1a34472b7eccee7d2ffe5b474d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.9-独立Witness与CheckpointGossip及SplitView检测边界复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c6ce0ab1bcdcbeb4cf2fa3988b931c65af95b731",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.10-下游消费者撤销高水位与缓存Verdict新鲜度独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "63263210d33407bb827f7a4f55832bd8a7588f64",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.11-事件总线ConsumerCursor与撤销传播闭包独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "10ea881cbc907dbb2af248d876986a87e1fcacc0",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.12-ConsumerPublisherSubscriptionInventory三向追踪审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4f0ea19f92551e050e749e200d050b0dd010305b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.13-OracleAPI入口与Verdict传播边界独立审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "021960e7b315255cae9c0f69f35185877b5fe182",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.14-OracleResult不可变性与CanonicalReceipt完整性审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "eb031c6f1eea7bde7235ec7c203e9a2abe7a32c5",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "a0a65b3dab3267f0f0d575ada6fac98a6039fdd3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.15-双平台运行基线与验证边界记录.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
