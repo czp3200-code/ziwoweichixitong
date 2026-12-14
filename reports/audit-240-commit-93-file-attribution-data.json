@@ -1,0 +1,100 @@
+{
+  "base": "9cd1585341ea7d96e71508dbe7b7e3112c7700f6",
+  "head": "18c0ab17e6ff0bdc4e07ac5f2c741831ac210ff8",
+  "total": 240,
+  "final_file_count": 93,
+  "records": [
+    {
+      "sha": "0521f56ce606b246d0e2a14f3ed85808e684df14",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/I2-01-实现前源码差距审计.md",
+          "previous": ""
+        },
+        {
+          "path": "src/core/introspection_report.py",
+          "previous": ""
+        },
+        {
+          "path": "tests/test_introspection_report.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "0135cb232a1daa8120578079c585b822fdeb055d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_report.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c7fbf058d1a5c5399ce48ea54b58eeb57f400c08",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/I2-01-实现前源码差距审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "8e02f7e07c887fd5b8935d4963230fa6e26c6b79",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_consistency.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "cd6e795c6655c29771e1f156f9b72bb9447c1d82",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_consistency.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "44304da94a3cd57d691814705d08d3616e22c5b6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/I2-01-实现前源码差距审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9bd2fefcfbba550765177073018c7931666eba0c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_consistency.py",
+          "previous": ""
+        }
+      ]
+    }
+  ]
+}
