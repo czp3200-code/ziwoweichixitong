@@ -120,15 +120,11 @@ class EvolutionStore:
             raise
 
     def _write_immutable(self, path: Path, data: bytes) -> None:
-        self._authorize_write(path, data)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with path.open("xb") as stream:
-                stream.write(data)
-                stream.flush()
-                os.fsync(stream.fileno())
-        except FileExistsError as exc:
-            raise VersionConflict(f"immutable record already exists: {path.name}") from exc
+        # Publish only a fully written temporary file. The adapter is single-writer;
+        # the existence check prevents accidental replacement of prior immutable data.
+        if path.exists():
+            raise VersionConflict(f"immutable record already exists: {path.name}")
+        self._atomic_replace(path, data)
 
     def _current(self, asset_id: str) -> dict[str, Any] | None:
         try:
