@@ -11,24 +11,25 @@
       ],
       "date": "2026-12-13T00:44:29Z",
       "message": "feat(i2): add deterministic observation report builder",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0521f56ce606b246d0e2a14f3ed85808e684df14",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "reports/I2-01-实现前源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         },
         {
           "path": "src/core/introspection_report.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         },
         {
           "path": "tests/test_introspection_report.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -39,12 +40,15 @@
       ],
       "date": "2026-12-13T00:44:55Z",
       "message": "test(i2): exercise uniform null cycle metadata",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0135cb232a1daa8120578079c585b822fdeb055d",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_report.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -55,12 +59,15 @@
       ],
       "date": "2026-12-13T00:45:01Z",
       "message": "docs(i2): update targeted test evidence count",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c7fbf058d1a5c5399ce48ea54b58eeb57f400c08",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "reports/I2-01-实现前源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -71,12 +78,15 @@
       ],
       "date": "2026-12-13T00:53:13Z",
       "message": "feat(i2): add independent report consistency checker",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/8e02f7e07c887fd5b8935d4963230fa6e26c6b79",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "src/core/introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -87,12 +97,15 @@
       ],
       "date": "2026-12-13T00:53:44Z",
       "message": "test(i2): add adversarial consistency checker coverage",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cd6e795c6655c29771e1f156f9b72bb9447c1d82",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -103,12 +116,15 @@
       ],
       "date": "2026-12-13T00:54:18Z",
       "message": "docs(i2): record independent checker implementation and evidence",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/44304da94a3cd57d691814705d08d3616e22c5b6",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "reports/I2-01-实现前源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -119,12 +135,15 @@
       ],
       "date": "2026-12-13T00:54:41Z",
       "message": "fix(i2): avoid duplicate unknown checker entries",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9bd2fefcfbba550765177073018c7931666eba0c",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "src/core/introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -135,12 +154,15 @@
       ],
       "date": "2026-12-13T00:54:52Z",
       "message": "test(i2): assert unique unknown classification",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4b5addeff9b16b7493e161e79a02ca71772a16b1",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -151,12 +173,15 @@
       ],
       "date": "2026-12-13T01:22:07Z",
       "message": "test(i2): harden checker filesystem isolation guard",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ba86715574517fa0b776e45bfbdcff6d916cd5e3",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -167,12 +192,15 @@
       ],
       "date": "2026-12-13T03:16:44Z",
       "message": "fix(i2): harden checker against malformed observations and reports",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/bb34f5c8644e8ad09e337efa4aeb5ed8b4e182a6",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "src/core/introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -183,12 +211,15 @@
       ],
       "date": "2026-12-13T03:16:52Z",
       "message": "test(i2): add adversarial checker input and classification coverage",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e832b9ba3175e99dc63c7fdd677f2a75e27f8a38",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_consistency.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -199,12 +230,15 @@
       ],
       "date": "2026-12-13T03:17:08Z",
       "message": "ci(i2): add temporary validation workflow for target branch",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/00ec757adfddd824bf2ad7333f54daeb5334b924",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": ".github/workflows/i2-checker-validation.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -215,12 +249,15 @@
       ],
       "date": "2026-12-13T03:17:35Z",
       "message": "ci(i2): remove temporary checker validation workflow",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6f069b08759d06f3dd235de209136c6f84e59ed5",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": ".github/workflows/i2-checker-validation.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -231,12 +268,15 @@
       ],
       "date": "2026-12-13T06:38:47Z",
       "message": "docs: add mandatory continuity and engineering execution rules",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f7ec5be3bd72adc67f2ee30351f21c69fcfa16e7",
+      "stages": [
+        "SHARED"
+      ],
       "files": [
         {
           "path": "每次必读.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "SHARED"
         }
       ]
     },
@@ -247,12 +287,15 @@
       ],
       "date": "2026-12-13T07:30:42Z",
       "message": "docs(i3): record independent oracle source gap audit",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7e3649704c554b7a311600c38401cc463a8e8b34",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -263,12 +306,15 @@
       ],
       "date": "2026-12-13T07:31:18Z",
       "message": "feat(i3): add fail-closed independent oracle evaluator",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0ef0ac0da0c5cef548d2b2aeea168cbda92195e9",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -279,12 +325,15 @@
       ],
       "date": "2026-12-13T07:31:37Z",
       "message": "test(i3): cover independent oracle fail-closed contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/503e0cd109f806f182435151fa6e18e5a20a04f8",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -295,12 +344,15 @@
       ],
       "date": "2026-12-13T07:31:50Z",
       "message": "test(i3): harden source spoofing and isolation checks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/57f327b9ba1d3e0f9fd6aecf1a35ccf62e1adefd",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -311,12 +363,15 @@
       ],
       "date": "2026-12-13T07:32:18Z",
       "message": "fix(i3): isolate malformed evidence and preserve report unknowns",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/67141d3ee9e59ade065845572c307db281a71190",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -327,12 +382,15 @@
       ],
       "date": "2026-12-13T07:33:10Z",
       "message": "test(i3): preserve unknown report fields in oracle results",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f972ed1d3dc43d38dc73305adae9fdb6ebc976d0",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -343,12 +401,15 @@
       ],
       "date": "2026-12-13T07:33:16Z",
       "message": "fix(test): correct I3 unknown assertion",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b0bed71e44dc59c927df76960b24fe54e5d80d49",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -359,12 +420,15 @@
       ],
       "date": "2026-12-13T07:33:21Z",
       "message": "fix(i3): normalize snapshot evidence references before rejection",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/45248941181a0297bbc60e16575d121e7b2f2b76",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -375,12 +439,15 @@
       ],
       "date": "2026-12-13T07:33:30Z",
       "message": "docs(i3): update oracle implementation and verification status",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/8c14f379a6caecd247673f2af04a6a260ac9215d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -391,12 +458,15 @@
       ],
       "date": "2026-12-13T07:33:55Z",
       "message": "fix(i3): require traceable report identity",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7d31213dc5517b41854e6cb60bc103e72106db49",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -407,12 +477,15 @@
       ],
       "date": "2026-12-13T07:34:18Z",
       "message": "docs(i3): record current oracle branch and test status",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/da5e21e46ba8fa97dda5713d5a97413739405477",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -423,12 +496,15 @@
       ],
       "date": "2026-12-13T07:34:22Z",
       "message": "docs(i3): keep audit report independent of moving branch head",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/08af5ded841c17aea5512370f315d2212bb0b94c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -439,12 +515,15 @@
       ],
       "date": "2026-12-13T07:37:42Z",
       "message": "fix(i3): validate report schema and fact freshness before comparison",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7f9e4ade702a2dc458deee009a059bec32343236",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -455,12 +534,15 @@
       ],
       "date": "2026-12-13T07:37:50Z",
       "message": "test(i3): exercise Oracle against validated I2 report contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/194f4b4ff5554fd3b6a3806d28ccb35bf857bc4c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -471,12 +553,15 @@
       ],
       "date": "2026-12-13T07:38:01Z",
       "message": "test(i3): cover stale and malformed reports before Oracle matching",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a435121d94ae5b9181fea7ec09c7f3efed2023d6",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -487,12 +572,15 @@
       ],
       "date": "2026-12-13T07:38:33Z",
       "message": "fix(i3): enforce report UUID and fact provenance consistency",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/560d7c123d3223a2f1966cea611e329f98c23139",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -503,12 +591,15 @@
       ],
       "date": "2026-12-13T07:38:40Z",
       "message": "test(i3): verify report source and fact metadata consistency",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a5d23de217312a19baa506bc480ee7664c2fc590",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -519,12 +610,15 @@
       ],
       "date": "2026-12-13T07:38:50Z",
       "message": "docs(i3): record oracle hardening and trust limitations",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3c193390c1d0f863631ede185489b6e0c2a98286",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -535,12 +629,15 @@
       ],
       "date": "2026-12-13T07:38:57Z",
       "message": "fix(i3): validate frozen report arrays through JSON thawing",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a52ac6bddff5b2221c1d36f08ef1f8cb0a279e0b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -551,12 +648,15 @@
       ],
       "date": "2026-12-13T07:39:03Z",
       "message": "test(i3): cover immutable I1 array values in report facts",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/63d0176c4cb54e8ccd4567d9e5e7883656e70de7",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -567,12 +667,15 @@
       ],
       "date": "2026-12-13T07:39:19Z",
       "message": "test(i3): verify UUID reporting and strict numeric type comparison",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a742b6ea3d414facd6c5ac9a0e8d372103d0ea91",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -583,12 +686,15 @@
       ],
       "date": "2026-12-13T07:39:34Z",
       "message": "fix(i3): validate report-level cycle and evidence metadata",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/01ccec61af7474cbfd11f2d5248ff641ed486f69",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -599,12 +705,15 @@
       ],
       "date": "2026-12-13T07:39:40Z",
       "message": "docs(i3): update oracle adversarial coverage count",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/dd6c389f418c73d116bfe992154cc5622f0667aa",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -615,12 +724,15 @@
       ],
       "date": "2026-12-13T07:40:14Z",
       "message": "feat(i3): require an explicit independent evidence verifier",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0c24a8ce8d5d3031246617bae63d14c23f2be45c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -631,12 +743,15 @@
       ],
       "date": "2026-12-13T07:40:21Z",
       "message": "test(i3): require evidence authenticity verifier for match results",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cf732ae6ae3d7459b6901ef24b17c60eaa71e3a8",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -647,12 +762,15 @@
       ],
       "date": "2026-12-13T07:40:27Z",
       "message": "docs(i3): specify independent evidence verifier contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/45f13792d874d630e055e9f4c3c4a0217a99fdee",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -663,12 +781,15 @@
       ],
       "date": "2026-12-13T07:40:36Z",
       "message": "docs(i3): record mandatory authenticity verifier and 32 test cases",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/abff05da002f316b9c147e3312a7fb27af4549f6",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -679,12 +800,15 @@
       ],
       "date": "2026-12-13T07:41:02Z",
       "message": "fix(i3): separate report freshness from oracle evidence freshness",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1ef812e3c6ef3a59ba18e7149c134ec7abd1ba7b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -695,12 +819,15 @@
       ],
       "date": "2026-12-13T07:41:10Z",
       "message": "test(i3): separate report and evidence freshness policies",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fe628582c9a76474d97c919af0bd8480cec4f787",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -711,12 +838,15 @@
       ],
       "date": "2026-12-13T07:41:24Z",
       "message": "docs(i3): document separate report and evidence freshness policies",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fa5d507bd2582244b98ae540fea07fe2d982cc74",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -727,12 +857,15 @@
       ],
       "date": "2026-12-13T07:41:36Z",
       "message": "fix(i3): reject report keys marked as both fact and unknown",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f175a3ee062b0ae92e884cb55acddcc516186b35",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -743,12 +876,15 @@
       ],
       "date": "2026-12-13T07:41:41Z",
       "message": "test(i3): reject contradictory fact and unknown report entries",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2aa639692c853aa2c49ed89441a8d8caa24cc562",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -759,12 +895,15 @@
       ],
       "date": "2026-12-13T07:41:46Z",
       "message": "docs(i3): record contradictory report-entry rejection test",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f83d4926235057a0052da53feb212a56ff9d297c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -775,12 +914,15 @@
       ],
       "date": "2026-12-13T07:42:01Z",
       "message": "fix(i3): normalize forbidden source identities and snapshot references",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7008c24c2d5a6655bf7762d3f885da6a642e3fb8",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -791,12 +933,15 @@
       ],
       "date": "2026-12-13T07:42:07Z",
       "message": "test(i3): reject normalized and URL-encoded snapshot aliases",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/01aae58ae4c4990f1dc5445f6773979ac50d236a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -807,12 +952,15 @@
       ],
       "date": "2026-12-13T07:42:12Z",
       "message": "docs(i3): record normalized provenance alias tests",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fa03c295e8b32a1df1b90151b1289f185cbcda8e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -823,12 +971,15 @@
       ],
       "date": "2026-12-13T07:42:27Z",
       "message": "fix(i3): decode nested URL aliases before snapshot-source rejection",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/399dedae1d71233c279e64483eddac01b592e86c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -839,12 +990,15 @@
       ],
       "date": "2026-12-13T07:42:32Z",
       "message": "test(i3): reject double-encoded snapshot evidence paths",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ac1b916bd5d086e1968f3e87f5e36172cf365832",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -855,12 +1009,15 @@
       ],
       "date": "2026-12-13T07:43:04Z",
       "message": "docs(i3): define independent evidence authentication boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/df4833351a55599c6cffd1bc3009f59712cbb742",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-02-证据认证与来源登记架构.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -871,12 +1028,15 @@
       ],
       "date": "2026-12-13T07:43:17Z",
       "message": "fix(i3): reject embedded aliases of supervised snapshot source IDs",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/15d44bc88e4d8e9f9e61fe7d34a52a3cd8153264",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -887,12 +1047,15 @@
       ],
       "date": "2026-12-13T07:43:22Z",
       "message": "test(i3): reject embedded supervised snapshot source aliases",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3f9c9085b835e7280e2859675fd9a6a427c2c956",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -903,12 +1066,15 @@
       ],
       "date": "2026-12-13T07:43:28Z",
       "message": "docs(i3): record embedded source alias rejection test",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c1b6ea69b7f0ab6a3c99b52a29286e443fb53484",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -919,12 +1085,15 @@
       ],
       "date": "2026-12-13T07:43:49Z",
       "message": "docs(i3): clarify verifier callback is trusted and unsandboxed",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e96f01a34657bcea1f4dfee4b6826cb0e1f5d24d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-02-证据认证与来源登记架构.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -935,6 +1104,8 @@
       ],
       "date": "2026-12-13T07:43:55Z",
       "message": "docs(i3): state verifier callback purity requirement",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/56ca98d548e56d323e036fd62c01832e35f8799b",
+      "stages": [],
       "files": []
     },
     {
@@ -944,12 +1115,15 @@
       ],
       "date": "2026-12-13T07:44:02Z",
       "message": "docs(i3): clarify verifier purity and unsandboxed callback boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2d0e1743baa0b78efe9c23941c1a067eb0ee606d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -960,12 +1134,15 @@
       ],
       "date": "2026-12-13T07:44:20Z",
       "message": "fix(i3): reject complete reports carrying batch issues",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e467b25979f99ff243c1c3e428116ecf01f61b51",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -976,12 +1153,15 @@
       ],
       "date": "2026-12-13T07:44:24Z",
       "message": "test(i3): reject inconsistent complete report metadata",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4cd29c1b8bc870acfebfcf5202d4c8b7580e5cc2",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -992,12 +1172,15 @@
       ],
       "date": "2026-12-13T07:44:29Z",
       "message": "docs(i3): record complete-batch metadata validation test",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/5c24694d5e6798648517fa9db583c52ffe716e24",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1008,12 +1191,15 @@
       ],
       "date": "2026-12-13T07:44:46Z",
       "message": "test(i3): keep all-stale I2 reports entirely unknown",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/509743bebae8fea93fb980c1abba3c177eccfd82",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1024,12 +1210,15 @@
       ],
       "date": "2026-12-13T07:44:52Z",
       "message": "test(i3): model the complete frozen I1 stale-key set",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/798274be11e7c579bb1ae4b0e34525ebbc2b8378",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1040,12 +1229,15 @@
       ],
       "date": "2026-12-13T07:44:57Z",
       "message": "docs(i3): record all-stale report behavior test",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/dcc0730450bf0314ac07728690abd63cd275ab8f",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1056,12 +1248,15 @@
       ],
       "date": "2026-12-13T07:45:19Z",
       "message": "fix(i3): validate frozen I2 report tuple and item contracts",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3a1b71ed91117c7056b6f9cca4d6b815a73df101",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1072,12 +1267,15 @@
       ],
       "date": "2026-12-13T07:45:27Z",
       "message": "fix(i3): sanitize report identity before malformed-shape returns",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/25758b12e9d7705e24e05074eed20d89ef3c444b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1088,12 +1286,15 @@
       ],
       "date": "2026-12-13T07:45:33Z",
       "message": "fix(i3): use sanitized report ID in malformed report returns",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f089076274bac814fd5fea322caf5b5340adb82d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1104,12 +1305,15 @@
       ],
       "date": "2026-12-13T07:45:39Z",
       "message": "test(i3): reject malformed I2 fact and unknown containers",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/d89dbf448a93815a9eb11779fea136710cfde790",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1120,12 +1324,15 @@
       ],
       "date": "2026-12-13T07:45:44Z",
       "message": "docs(i3): record malformed I2 report container tests",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/5f449c1f48f1ebcf953f820f280aef9b502ddb05",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-01-源码差距审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1136,12 +1343,15 @@
       ],
       "date": "2026-12-13T07:45:57Z",
       "message": "fix(i3): sanitize identity in malformed batch metadata result",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6ce97a4380d0fc1e606af6a229c9fa860261734e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1152,12 +1362,15 @@
       ],
       "date": "2026-12-13T07:48:17Z",
       "message": "docs(i3): audit evidence authenticity integrity and independence",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f8e83624309b7714bc7dcb802364aa4b31b7a111",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B-证据真实性完整性与独立性审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1168,12 +1381,15 @@
       ],
       "date": "2026-12-13T07:51:57Z",
       "message": "docs(i3): freeze signed evidence envelope v1 protocol candidate",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/87044740e036a5f3b45238fdde4704efd6e9434b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1184,12 +1400,15 @@
       ],
       "date": "2026-12-13T07:51:59Z",
       "message": "feat(i3): add machine-readable signed evidence envelope schema v1",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0f22ec4642ef5b5812356a8786f1a0c772b24b65",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1200,12 +1419,15 @@
       ],
       "date": "2026-12-13T07:52:20Z",
       "message": "docs(i3): specify bounded envelope parser limits",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b16a7ee8ef237be4f7e7931ccac97cd128b367db",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1216,12 +1438,15 @@
       ],
       "date": "2026-12-13T07:52:22Z",
       "message": "feat(i3): constrain signed evidence schema object shapes",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ff4472d04ceba90e5ce3488536ff428e2e5c2296",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1232,12 +1457,15 @@
       ],
       "date": "2026-12-13T08:00:01Z",
       "message": "docs(i3): record crypto dependency implementation gate",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4eceb1f8a676fec1991eec6de7fd4458a67169b3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B2-密码学依赖与生产认证边界决策.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1248,12 +1476,15 @@
       ],
       "date": "2026-12-13T08:01:42Z",
       "message": "docs(i3): clarify oracle verifier trust boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/8261faf58b5d4927bc70cb75c46f5b89a08e75f7",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1264,12 +1495,15 @@
       ],
       "date": "2026-12-13T08:01:45Z",
       "message": "test(i3): label source-id verifier as test-only",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7da198ab05cefd9d882e7b65ab6553a0e66bd6fd",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1280,12 +1514,15 @@
       ],
       "date": "2026-12-13T08:05:12Z",
       "message": "docs(i3): design independent trust registry governance",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cc12a6ef50a4a6415c0053216bdbb5f8a7bed0d1",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3-独立信任注册表与防回滚治理设计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1296,12 +1533,15 @@
       ],
       "date": "2026-12-13T08:21:54Z",
       "message": "docs(i3): add adversarial review of trust registry design",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/48024c587aad2f6ac93b2801ae18e988472287ef",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1312,12 +1552,15 @@
       ],
       "date": "2026-12-13T08:23:25Z",
       "message": "docs(i3): specify mandatory trust registry security invariants",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/dfca7e3a1569f53099841c2518302cacfc57b368",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1328,12 +1571,15 @@
       ],
       "date": "2026-12-13T08:30:33Z",
       "message": "docs(i3): add second-round trust infrastructure adversarial review",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/20d95cb8dee76c73d4dd8e03de11280b8d39ceb7",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.3-第二轮信任基础设施串谋与分布式状态复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1344,12 +1590,15 @@
       ],
       "date": "2026-12-13T08:49:29Z",
       "message": "docs(i3): consolidate end-to-end trust protocol candidate",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0c912af05bbc5482193f1c6da2f57aae4d970ea9",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1360,12 +1609,15 @@
       ],
       "date": "2026-12-13T08:52:26Z",
       "message": "docs(i3): add adversarial review of end-to-end trust protocol",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1e9d6d524564bd10599e43748dec7c27eece7dee",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5-端到端信任协议候选独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1376,12 +1628,15 @@
       ],
       "date": "2026-12-13T08:56:21Z",
       "message": "docs(i3): add B3.5.1 fail-closed protocol semantics",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ead6515205b8607098c978c03897090a4f6ac8b3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1392,12 +1647,15 @@
       ],
       "date": "2026-12-13T08:58:37Z",
       "message": "docs(i3): namespace protocol acceptance tests separately",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c170281b427fe908863fd1cab0c27c5148d38f3c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1408,12 +1666,15 @@
       ],
       "date": "2026-12-13T08:59:24Z",
       "message": "docs(i3): audit Oracle callers and test ID namespace",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/aca6c85651fb621651d4d93cc5d6fb497e192a89",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.2-Oracle调用点与验收编号命名空间审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1424,12 +1685,15 @@
       ],
       "date": "2026-12-13T09:02:53Z",
       "message": "docs(i3): audit Oracle entrypoints and protocol test traceability",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/72a19c8034f457368d96778aff216e93d7ba231d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-入口导出动态调用与验收双向追踪审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1440,12 +1704,15 @@
       ],
       "date": "2026-12-13T09:05:41Z",
       "message": "docs(i3): adversarial review of PT17 verdict aggregation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e091924aad2060b15a47770833759d3f0a818cd6",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.4-PT17分层Verdict聚合规则独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1456,12 +1723,15 @@
       ],
       "date": "2026-12-13T09:07:36Z",
       "message": "docs(i3): audit Oracle verdict signer and receipt trust boundaries",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/46fb2a45433db8f7bd1361181683abf11441978f",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.5-Oracle输出签名身份与VerdictReceipt独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1472,12 +1742,15 @@
       ],
       "date": "2026-12-13T09:16:09Z",
       "message": "docs(i3): adversarial review of root and recovery authority",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/bbeae3903e67a3c04511b16e640be7e483514844",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.6-Root授权与RecoveryAuthority独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1488,12 +1761,15 @@
       ],
       "date": "2026-12-13T09:20:28Z",
       "message": "docs(i3): audit recovery transaction linearization and uncertain commits",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e8aad67a846c72283c9653c2053aa1756d91a372",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.7-跨服务恢复事务与单调锚提交不确定性独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1504,12 +1780,15 @@
       ],
       "date": "2026-12-13T09:28:50Z",
       "message": "docs(i3): audit anchor consensus trust and disaster rollback",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/d089ec1db47b084ce9846d1c33c5fed42d58e06e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.8-单调锚信任根共识治理与灾备回滚独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1520,12 +1799,15 @@
       ],
       "date": "2026-12-13T10:06:54Z",
       "message": "docs(i3): audit independent witnesses and split-view detection",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/bc726c9076d87f1a34472b7eccee7d2ffe5b474d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.9-独立Witness与CheckpointGossip及SplitView检测边界复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1536,12 +1818,15 @@
       ],
       "date": "2026-12-13T10:54:59Z",
       "message": "docs(i3): review downstream revocation freshness and cached verdicts",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c6ce0ab1bcdcbeb4cf2fa3988b931c65af95b731",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.10-下游消费者撤销高水位与缓存Verdict新鲜度独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1552,12 +1837,15 @@
       ],
       "date": "2026-12-13T10:59:06Z",
       "message": "docs(i3): review event bus revocation propagation closure",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/63263210d33407bb827f7a4f55832bd8a7588f64",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.11-事件总线ConsumerCursor与撤销传播闭包独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1568,12 +1856,15 @@
       ],
       "date": "2026-12-13T11:01:26Z",
       "message": "docs(i3): audit publisher consumer subscription inventory",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/10ea881cbc907dbb2af248d876986a87e1fcacc0",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.12-ConsumerPublisherSubscriptionInventory三向追踪审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1584,12 +1875,15 @@
       ],
       "date": "2026-12-13T11:04:12Z",
       "message": "docs(i3): audit Oracle API and verdict propagation boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4f0ea19f92551e050e749e200d050b0dd010305b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.13-OracleAPI入口与Verdict传播边界独立审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1600,12 +1894,15 @@
       ],
       "date": "2026-12-13T11:06:32Z",
       "message": "docs(i3): audit Oracle immutability and canonical receipt boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/021960e7b315255cae9c0f69f35185877b5fe182",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.14-OracleResult不可变性与CanonicalReceipt完整性审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1616,12 +1913,15 @@
       ],
       "date": "2026-12-13T11:11:57Z",
       "message": "ci(i3): add dual-platform Oracle test workflow",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/eb031c6f1eea7bde7235ec7c203e9a2abe7a32c5",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1632,12 +1932,15 @@
       ],
       "date": "2026-12-13T11:12:33Z",
       "message": "docs(i3): record dual-platform Oracle test baseline",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a0a65b3dab3267f0f0d575ada6fac98a6039fdd3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.15-双平台运行基线与验证边界记录.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1648,12 +1951,15 @@
       ],
       "date": "2026-12-13T11:12:54Z",
       "message": "test(i3): add runtime PoCs for shallow immutability gaps",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/41a0494a96ccf10034d57ecd720d4f4c10395a7c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle_mutability_poc.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1664,12 +1970,15 @@
       ],
       "date": "2026-12-13T11:13:28Z",
       "message": "docs(i3): record dual-platform object mutability PoCs",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4b88b9d62b4e07ba3c019bb5c10cc2563c88319f",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.16-对象模型浅层冻结动态PoC复现报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1680,12 +1989,15 @@
       ],
       "date": "2026-12-13T11:15:39Z",
       "message": "fix(i3): recursively freeze report JSON values",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a7deca0990cfebaefdfbafc953e93b44efb9704a",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "src/core/introspection_report.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -1696,12 +2008,15 @@
       ],
       "date": "2026-12-13T11:15:47Z",
       "message": "fix(i3): freeze Oracle result entries recursively",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fb6bf28517a3c90972e8c8fe711a31ea83ae5139",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1712,12 +2027,15 @@
       ],
       "date": "2026-12-13T11:15:56Z",
       "message": "test(i3): replace mutability PoCs with immutable-boundary regressions",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/dbf8085d49c9454f8f77b2568d821d51eedf12f9",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle_mutability_poc.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1728,12 +2046,15 @@
       ],
       "date": "2026-12-13T11:16:17Z",
       "message": "fix(i3): quarantine invalid report values without retaining references",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9ebef4a14be2382fdd8394f4ee6133a24cad55b3",
+      "stages": [
+        "I2"
+      ],
       "files": [
         {
           "path": "src/core/introspection_report.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I2"
         }
       ]
     },
@@ -1744,12 +2065,15 @@
       ],
       "date": "2026-12-13T11:16:23Z",
       "message": "test(i3): assert invalid Fact values are detached and quarantined",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/408f15687f085867c1ce478948cf3d6a2ca19d01",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle_mutability_poc.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1760,12 +2084,15 @@
       ],
       "date": "2026-12-13T11:16:54Z",
       "message": "test(i3): assert inference snapshots reject nested mutation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9e4d75270bca2d2df04ad0a956e3b6223b0edeb1",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle_mutability_poc.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1776,12 +2103,15 @@
       ],
       "date": "2026-12-13T11:17:40Z",
       "message": "docs(i3): record immutable report and oracle result fix",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/5407a01d48930254e83951257051f88b24b2c1ee",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.17-递归不可变性修复与双平台验收.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1792,12 +2122,15 @@
       ],
       "date": "2026-12-13T11:53:15Z",
       "message": "docs(i3): specify canonical receipt byte profile proposal",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cfb300946cc413176c8f4648edd55125ab15a7c1",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.18-CanonicalReceipt字节规范与信任绑定提案.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1808,12 +2141,15 @@
       ],
       "date": "2026-12-13T11:55:16Z",
       "message": "test(i3): add canonical receipt proposal vectors",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/067ea4f679b106d050f58543039f857b356850bf",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1824,12 +2160,15 @@
       ],
       "date": "2026-12-13T11:56:50Z",
       "message": "test(i3): add independently checked JCS edge vectors",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c50d4969147e88e9c000e89b8c0da63f315a294a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1840,12 +2179,15 @@
       ],
       "date": "2026-12-13T11:57:00Z",
       "message": "docs(i3): record bounded JCS reference review",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c562d9b66e478ba90f78b9b0cb72c1dc102e2c31",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.19-JCS独立参考核查与边界向量补充.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1856,12 +2198,15 @@
       ],
       "date": "2026-12-13T12:01:51Z",
       "message": "fix(i3): remove duplicate canonical vector identifier",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/09e99c07b328bf6fa3740304fd8208d11804c0d4",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1872,12 +2217,15 @@
       ],
       "date": "2026-12-13T12:02:00Z",
       "message": "test(i3): add strict raw JSON vector checks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/de65dbda6e77912b7cfbea942ae8831a5ab0b9a8",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1888,6 +2236,8 @@
       ],
       "date": "2026-12-13T12:02:15Z",
       "message": "fix(i3): correct raw UTF-8 BOM test escapes",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/72c5ed80c2f47ed2327e29642b7e09b141a14c1b",
+      "stages": [],
       "files": []
     },
     {
@@ -1897,12 +2247,15 @@
       ],
       "date": "2026-12-13T12:02:48Z",
       "message": "test(i3): add pinned upstream Python JCS vector runner",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f02b5fe4358a73560b607c6e295a653933c5d709",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/verify_jcs_vectors_python.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1913,12 +2266,15 @@
       ],
       "date": "2026-12-13T12:02:50Z",
       "message": "test(i3): add pinned Node JCS vector runner",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ed50689ad8d6be8e9f312fd445f5696ff6b5f30b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/verify_jcs_vectors_node.js",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1929,12 +2285,15 @@
       ],
       "date": "2026-12-13T12:02:57Z",
       "message": "ci(i3): add pinned cross-language JCS vector checks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/09b8472dddc2832fe9cdc2e7d38b253a303de14a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1945,12 +2304,15 @@
       ],
       "date": "2026-12-13T12:03:18Z",
       "message": "fix(i3): retain verified negative-zero vector digest",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6f67168226033273b10b6cb818d5c3645af73c6b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1961,12 +2323,15 @@
       ],
       "date": "2026-12-13T12:03:36Z",
       "message": "docs(i3): record cross-language JCS validation harness",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/5f390e8cb873a09bc158c5872495d75a9dc12148",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.20-双实现JCS验证框架与原始解析器边界.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1977,12 +2342,15 @@
       ],
       "date": "2026-12-13T12:04:11Z",
       "message": "fix(i3): use canonicalize ESM default export",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e7c91fa7f0df8786346c03cdb037c68a192e9096",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/verify_jcs_vectors_node.js",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -1993,12 +2361,15 @@
       ],
       "date": "2026-12-13T12:04:14Z",
       "message": "ci(i3): use supported Node 22 runtime",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/232f926d06131319497c6ab92f21ac8c1d2a4e9e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2009,12 +2380,15 @@
       ],
       "date": "2026-12-13T12:12:09Z",
       "message": "docs(i3): record dual JCS verification on Ubuntu and Windows",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2dfd2462101a3a9bf7376e1e0fc99b5d26350964",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.21-双实现JCS验证双平台通过记录.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2025,12 +2399,15 @@
       ],
       "date": "2026-12-13T12:12:42Z",
       "message": "test(i3): add RFC 8785 Appendix B binary64 edge vectors",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/292099924b4b94ddfdc128d7a7b07071891d396a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2041,12 +2418,15 @@
       ],
       "date": "2026-12-13T12:20:04Z",
       "message": "docs(i3): record Appendix B vector verification",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/de2471528bf6ccc7171da32c4377ca29f9a73737",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.22-AppendixB浮点边界向量双平台验证记录.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2057,12 +2437,15 @@
       ],
       "date": "2026-12-13T12:31:04Z",
       "message": "docs(i3): define scoped Oracle failure and evolution boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c1abfe0122bada54eacdb83c4fdc37723592d04b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.23-Oracle验证失败与Nora进化可用性边界审查.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2073,12 +2456,15 @@
       ],
       "date": "2026-12-13T12:31:53Z",
       "message": "fix(i3): declare Oracle result entries as read-only mappings",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/62b523abaf4d1e879b835af5d2002f7de0967d24",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2089,12 +2475,15 @@
       ],
       "date": "2026-12-13T12:31:56Z",
       "message": "test(i3): enforce immutable Oracle result contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0c0018eba683ec174c0cda3b9624e7230afd9f27",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2105,12 +2494,15 @@
       ],
       "date": "2026-12-13T12:32:01Z",
       "message": "test(i3): assert Oracle result tuple immutability",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1a8928266931eff3923a4f71e9318740c91b5fbc",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2121,12 +2513,15 @@
       ],
       "date": "2026-12-13T12:32:10Z",
       "message": "refactor(i3): align Oracle entry annotations with immutable mappings",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/436b75ca01275565d03828c61d1b51d9647b0d3e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2137,12 +2532,15 @@
       ],
       "date": "2026-12-13T12:32:21Z",
       "message": "docs(i3): record immutable OracleResult contract hardening",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1877a430b9d53885ab0d08b64d1230e66c501585",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.24-OracleResult不可变结果契约加固记录.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2153,12 +2551,15 @@
       ],
       "date": "2026-12-13T12:34:02Z",
       "message": "fix(i3): reject actual UTF-8 BOM in Python JCS runner",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c0c8480ed3daa8730ebcbb182ec1f6b06a978828",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/verify_jcs_vectors_python.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2169,12 +2570,15 @@
       ],
       "date": "2026-12-13T12:34:04Z",
       "message": "test(i3): exercise real UTF-8 BOM bytes",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/65da4582c79e6edf80e406ee394a9392acfc8360",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2185,12 +2589,15 @@
       ],
       "date": "2026-12-13T12:34:43Z",
       "message": "test(i3): validate Node JCS inputs at strict raw JSON boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6bbe3fa088c5aeb63117e23d60ebd02c11466e7d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/verify_jcs_vectors_node.js",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2201,12 +2608,15 @@
       ],
       "date": "2026-12-13T12:35:33Z",
       "message": "docs(i3): record strict raw JSON boundary hardening",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c4bd2d5db7cb19a73f78c4adfdd4079e4a93e88f",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.25-JCS原始JSON输入边界修正与Node双实现验证.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2217,12 +2627,15 @@
       ],
       "date": "2026-12-13T12:39:13Z",
       "message": "test(i3): add escaped duplicate-key receipt vector",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/978f321be99859429bfa97e5ecc4bd11a5176c60",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2233,12 +2646,15 @@
       ],
       "date": "2026-12-13T12:39:18Z",
       "message": "test(i3): reject escaped duplicate JSON member names",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ae5aba197bcd7e777bd1ec7863b89fcde639c895",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2249,12 +2665,15 @@
       ],
       "date": "2026-12-13T12:40:55Z",
       "message": "test(i3): add excessive JSON nesting vector",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c39bee539cea49bac33f9fecd70e9390b9fd6fba",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/vectors/canonical-receipt-v1.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2265,12 +2684,15 @@
       ],
       "date": "2026-12-13T12:40:57Z",
       "message": "test(i3): align Python JSON nesting limit with Node",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/88a3a0f30940375e814a3e3450a6ab2a05aa2139",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2281,12 +2703,15 @@
       ],
       "date": "2026-12-13T12:41:08Z",
       "message": "test(i3): fix escape scan and cover nesting boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f552d2de19f3ed32daa4fa679d8695966f24cd0e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2297,12 +2722,15 @@
       ],
       "date": "2026-12-13T12:41:15Z",
       "message": "test(i3): assert accepted maximum JSON nesting depth",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c41e2c134da74b709dcb286040105ef89573d211",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2313,12 +2741,15 @@
       ],
       "date": "2026-12-13T12:42:37Z",
       "message": "test(i3): cover nesting scanner escaped string boundaries",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4bcf47f6054c8ebc0e6735f0c63812b97fbcb439",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2329,12 +2760,15 @@
       ],
       "date": "2026-12-13T12:42:51Z",
       "message": "test(i3): correct escaped-string nesting test",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b8b013065bdbeeb3c682220021f83fe54d4dece3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_canonical_receipt_vectors.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2345,12 +2779,15 @@
       ],
       "date": "2026-12-13T12:44:41Z",
       "message": "test(i3): harden verifier callback trust boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fd7a780afd44ce5c58a0d3499a89fdd5611f7afe",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2361,12 +2798,15 @@
       ],
       "date": "2026-12-13T12:45:43Z",
       "message": "fix(i3): reject supervised evidence before verifier callback",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/23fbaca555c58e433c33203723e7f15a0a7ef32c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2377,12 +2817,15 @@
       ],
       "date": "2026-12-13T12:45:47Z",
       "message": "test(i3): ensure supervised evidence never reaches verifier",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3cdec05311797d2ddb1bc542d90fc01b161c3a2c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2393,12 +2836,15 @@
       ],
       "date": "2026-12-13T12:46:01Z",
       "message": "docs(i3): record pre-verifier supervised source rejection",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/340d9bc2d3727858a2b4bf8a2cbb59322fae008d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2409,12 +2855,15 @@
       ],
       "date": "2026-12-13T12:46:20Z",
       "message": "docs(i3): correct B3.5.28 CI evidence status",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2bb95e08ffda03894d78852608736ce8e5095eb9",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2425,12 +2874,15 @@
       ],
       "date": "2026-12-13T12:47:57Z",
       "message": "fix(i3): classify supervised evidence before trust lookup",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fe05a8043809d32c96c6b34810de824662048c94",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2441,12 +2893,15 @@
       ],
       "date": "2026-12-13T12:49:25Z",
       "message": "test(i3): align T03 with supervised-source rejection order",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fda71cdfe77becd9a10da252c50b6fd020ada587",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2457,12 +2912,15 @@
       ],
       "date": "2026-12-13T12:58:23Z",
       "message": "docs(i3): audit registry rollback and cross-instance revocation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fa89674c91448c7307961c5471b2372b13a1f6ea",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.29-信任注册表回滚密钥复活与多实例撤销一致性独立攻击复审.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2473,12 +2931,15 @@
       ],
       "date": "2026-12-13T13:08:39Z",
       "message": "docs(i3): audit signed evidence runtime binding gap",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/70f68c371c3a5788207ed9f9ae1540e52135bbe5",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.30-签名证据信封与OracleEvidence绑定缺口独立审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2489,12 +2950,15 @@
       ],
       "date": "2026-12-13T13:16:59Z",
       "message": "fix(oracle): fail closed on deeply encoded snapshot refs",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/120941748b5d392016381d06fb3c48e6cf533e9a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2505,12 +2969,15 @@
       ],
       "date": "2026-12-13T13:17:01Z",
       "message": "test(oracle): reject deeply encoded snapshot reference bypass",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/7ebacd0d2b47577b9aacb6fcace8924629bc0461",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2521,12 +2988,15 @@
       ],
       "date": "2026-12-13T13:19:52Z",
       "message": "docs(i3): record deep-encoded snapshot reference fix",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4c99cea8f81445e8cf146a4d1a12d501b4844765",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.31-多重URL编码绕过监督快照引用检测修复与回归验证.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2537,12 +3007,15 @@
       ],
       "date": "2026-12-13T13:31:23Z",
       "message": "fix(oracle): validate evidence freshness before verifier callback",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c06b4c3f10799c651116c4ee45dcd6f6c5144126",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2553,12 +3026,15 @@
       ],
       "date": "2026-12-13T13:31:25Z",
       "message": "test(oracle): keep stale evidence away from verifier callbacks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9340de92c7d800357afbd06edc883532ebb490cd",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2569,12 +3045,15 @@
       ],
       "date": "2026-12-13T13:33:45Z",
       "message": "docs(i3): record verifier callback ordering hardening",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b47eaea0b321b168d5fc973f237dbd2b39552a6b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.32-验证器回调前置时间有效性检查与回归验证.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2585,12 +3064,15 @@
       ],
       "date": "2026-12-13T13:37:20Z",
       "message": "fix(oracle): detach evidence across verifier callback boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/050110cc1d1bce8e885f76733ef30a71a2aa8db2",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2601,12 +3083,15 @@
       ],
       "date": "2026-12-13T13:37:23Z",
       "message": "test(oracle): reject evidence mutation during verification",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/14a6f13492fe2aa15d027eda2a4082ace36c3276",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2617,12 +3102,15 @@
       ],
       "date": "2026-12-13T13:38:35Z",
       "message": "docs(i3): record verifier evidence mutation hardening",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/56ef71b871d838bf1ec28b16b68efb445c2d5638",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2633,12 +3121,15 @@
       ],
       "date": "2026-12-13T13:39:39Z",
       "message": "docs(i3): record T49 dual-platform verification",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e6e72783556e2604e8ba83d20bae89b617133b37",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2649,12 +3140,15 @@
       ],
       "date": "2026-12-13T13:41:36Z",
       "message": "test(oracle): cover mutation of every authenticated evidence field",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/af761acfe3a1e3dcfa31d585004f5704bd67435e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2665,12 +3159,15 @@
       ],
       "date": "2026-12-13T13:42:56Z",
       "message": "docs(i3): record complete verifier mutation field coverage",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1e47b6c91a41e7ed72de7478f69c7adc1609b0ec",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.34-验证器回调期间全部证据字段变异回归覆盖.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2681,12 +3178,15 @@
       ],
       "date": "2026-12-13T13:50:26Z",
       "message": "fix(oracle): isolate evidence batch before verifier callbacks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/8ac24aac899e4d136b1d233b95b03dcbfdc0dab3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2697,12 +3197,15 @@
       ],
       "date": "2026-12-13T13:50:52Z",
       "message": "test(oracle): prevent verifier cross-candidate mutation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cd8795b44825194743f7ab70f4423b2f3cddc89b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2713,12 +3216,15 @@
       ],
       "date": "2026-12-13T13:52:29Z",
       "message": "docs(i3): record cross-candidate verifier mutation fix",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/21ceb19e4f2952b5257e4459cb061b75b73512c2",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.35-验证器回调跨候选证据变异隔离修复.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2729,12 +3235,15 @@
       ],
       "date": "2026-12-13T14:00:10Z",
       "message": "Isolate complete report fact batch before verifier callbacks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/8145e6993d10da1653778ddc18eea48a279f78b2",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2745,12 +3254,15 @@
       ],
       "date": "2026-12-13T14:00:25Z",
       "message": "Add regression for verifier mutation of later report facts",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/240bdb12d9aa1f5d6a0bf457573817e62f5d7677",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2761,12 +3273,15 @@
       ],
       "date": "2026-12-13T14:05:45Z",
       "message": "Snapshot report metadata before verifier callbacks",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1219aa6ada9a2bda744aec849d1368ff7cedc186",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2777,12 +3292,15 @@
       ],
       "date": "2026-12-13T14:06:14Z",
       "message": "Add regression for verifier mutation of report metadata",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b08034c03973097b7c791e8ddd3740ea259f90a3",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2793,12 +3311,15 @@
       ],
       "date": "2026-12-13T14:07:47Z",
       "message": "Document B3.5.37 report metadata callback isolation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/59d7e38da6837d2bf5c056322d70083f3fe3c067",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.37-验证器回调期间报告Fact与元数据快照隔离.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2809,12 +3330,15 @@
       ],
       "date": "2026-12-13T14:12:51Z",
       "message": "Harden Oracle result fields against mutable malformed inputs",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9aa30e31ae454d9468d62dad83443f02c8d1032a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2825,12 +3349,15 @@
       ],
       "date": "2026-12-13T14:12:53Z",
       "message": "Add regression test for mutable malformed report unknown fields",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c36d2c2ecf582f313710fcc44f0f40c6840ca91c",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_introspection_oracle.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2841,12 +3368,15 @@
       ],
       "date": "2026-12-13T14:16:31Z",
       "message": "Document B3.5.38 Oracle result boundary hardening",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/bc5606d8067373daa9aec875fa11b0c5eaf94a42",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.38-Oracle审计结果字段可变输入隔离修复与回归验证.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2857,12 +3387,15 @@
       ],
       "date": "2026-12-13T14:20:45Z",
       "message": "docs(oracle): audit revocation persistence and rollback gaps",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/67efd83b721ba622c8d7d7e260737af31744851b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.39-撤销持久性与防回滚实现前源码边界复核.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2873,12 +3406,15 @@
       ],
       "date": "2026-12-13T14:23:49Z",
       "message": "test(oracle): add isolated revocation monotonicity model",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fd7415b2c1250c491ada92dfe9a7e040aad34088",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/oracle_revocation_model.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2889,12 +3425,15 @@
       ],
       "date": "2026-12-13T14:23:51Z",
       "message": "test(oracle): cover rollback tombstones and instance divergence",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/20aa3b74d9da9bc73356180da8fe4413b1476042",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_oracle_revocation_model.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2905,12 +3444,15 @@
       ],
       "date": "2026-12-13T14:29:13Z",
       "message": "test(i3): add adversarial in-memory revocation scenarios",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/589644e28248fbeed27911ef0144f60d6c2553ad",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_oracle_revocation_attacks.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2921,12 +3463,15 @@
       ],
       "date": "2026-12-13T14:29:49Z",
       "message": "docs(i3): record in-memory revocation attack tests",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/fcbc3d97fe3374a3fcd636654c9f1b5e0ad7a145",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2937,12 +3482,15 @@
       ],
       "date": "2026-12-13T14:31:33Z",
       "message": "docs(i3): record passing Ubuntu and Windows attack-test CI",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/36710fccb9a1a18fe4f66d873f86f73695904a09",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2953,12 +3501,15 @@
       ],
       "date": "2026-12-13T14:37:05Z",
       "message": "docs(i3): define durable revocation adapter and crash recovery contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/170a3c7fb8d328d11052ba5bef53cf17f1c802e6",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2969,12 +3520,15 @@
       ],
       "date": "2026-12-13T14:39:07Z",
       "message": "test(i3): cover ambiguous commit ACK and idempotent retry semantics",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2533cea2e3f4ad0b01790f8ed517db0ed71327bc",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_oracle_revocation_attacks.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -2985,12 +3539,15 @@
       ],
       "date": "2026-12-13T14:40:53Z",
       "message": "docs(i3): record idempotent retry tests and CI evidence",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3867cba1c1f2188f7513ecefc93071de7dae7d3a",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3001,12 +3558,15 @@
       ],
       "date": "2026-12-13T15:02:18Z",
       "message": "docs(i3): add B3.5.3 source and traceability supplement",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1bf5734c3406c91f2fca80ede6ebe83c2faef163",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-补充审计-Python入口Unknown传播与T01-T54追踪.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3017,12 +3577,15 @@
       ],
       "date": "2026-12-13T15:13:52Z",
       "message": "docs(i3): add machine-readable B3.5.3 traceability matrix",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6aba0f23a37394b7b998bc12eb7cb4a452913a45",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-机器可读双向追踪矩阵.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3033,12 +3596,15 @@
       ],
       "date": "2026-12-13T15:15:21Z",
       "message": "docs(i3): add machine-readable Oracle protocol traceability",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/46758dc5b101cd3664fa9032e17c7b4ff3da8742",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-traceability-T01-T54-PT17-PT24.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3049,12 +3615,15 @@
       ],
       "date": "2026-12-13T15:15:37Z",
       "message": "docs(i3): specify read-only ReportAssessment adapter contract",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ed199050a7e86fef6ba6378d9569d9a0e632e900",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-ReportAssessment与MappingProxy兼容边界审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3065,12 +3634,15 @@
       ],
       "date": "2026-12-13T15:15:43Z",
       "message": "docs(i3): normalize traceability test function identifiers",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/87d8bf64f3f834eaec9a8d6183ea27dc1e5a9747",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-traceability-T01-T54-PT17-PT24.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3081,12 +3653,15 @@
       ],
       "date": "2026-12-13T15:17:35Z",
       "message": "docs(i3): audit Oracle MappingProxyType serialization boundary",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6694d9aa3cd7f980f1d709703cc2ccef21152c58",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-B3.5.3-MappingProxyType序列化兼容边界审计.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3097,12 +3672,15 @@
       ],
       "date": "2026-12-13T15:25:17Z",
       "message": "docs(roadmap): freeze I3 closure and prioritize lightweight I4/I5",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4b26e05366a75510c350a04382c08f8783b3f2de",
+      "stages": [
+        "SHARED"
+      ],
       "files": [
         {
           "path": "reports/I3收官-轻量I4-I5主攻路线.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "SHARED"
         }
       ]
     },
@@ -3113,12 +3691,15 @@
       ],
       "date": "2026-12-13T15:29:26Z",
       "message": "feat(i3): add fail-closed ReportAssessment DTO adapter",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/3143870ea8a01d25ee9819b22256607b58b92633",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/report_assessment.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3129,12 +3710,15 @@
       ],
       "date": "2026-12-13T15:29:28Z",
       "message": "test(i3): cover UNKNOWN preservation and DTO round trips",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/bf19af596587f4d4dab1cd41fdb60811d1657913",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_report_assessment.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3145,12 +3729,15 @@
       ],
       "date": "2026-12-13T15:31:20Z",
       "message": "fix(i3): preserve incomplete UNKNOWN assessments across JSON DTO",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/10a751f1d2cc5494cea5b81d9421a2a98993f7e9",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "src/core/report_assessment.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3161,12 +3748,15 @@
       ],
       "date": "2026-12-13T15:31:33Z",
       "message": "test(i3): cover empty observation UNKNOWN round trip",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2ea0fd94a4bb3367ef17e3f9ece8b687f078aa53",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_report_assessment.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3177,12 +3767,15 @@
       ],
       "date": "2026-12-13T15:33:53Z",
       "message": "docs(i3): record C2 DTO and UNKNOWN preservation verification",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/5626bc4874a34fc6d5cb8d8d88ebeb64a82255f1",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-C2-ReportAssessment与UNKNOWN保真验收报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3193,12 +3786,15 @@
       ],
       "date": "2026-12-13T15:40:06Z",
       "message": "feat(i3-c3): attest run identity and artifact digest",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/05ae9c835c1407db3806f69cb1009814f44a646b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3209,12 +3805,15 @@
       ],
       "date": "2026-12-13T15:40:08Z",
       "message": "feat(i3-c3): create signed run evidence manifest",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/9c0a6f7a0b64ed2297c28549bf7157f208015bd7",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/create_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3225,12 +3824,15 @@
       ],
       "date": "2026-12-13T15:40:11Z",
       "message": "test(i3-c3): verify GitHub run and artifact binding",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/497249a4d19b7e7e29c6b14f5697748a960f7c8f",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3241,12 +3843,15 @@
       ],
       "date": "2026-12-13T15:41:24Z",
       "message": "test(i3-c3): expose signed manifest for independent audit",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2d6900da70ad26d587f7fa327d5d10d7b65fe2cb",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3257,12 +3862,15 @@
       ],
       "date": "2026-12-13T15:42:10Z",
       "message": "fix(i3-c3): accept full SHA-1 or SHA-256 commit identities",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/321b5c0c7d6e8cb264cc74a3c7e42b29162777f4",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/create_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3273,12 +3881,15 @@
       ],
       "date": "2026-12-13T15:43:29Z",
       "message": "fix(i3-c3): avoid Windows Git Bash API path rewriting",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/e3dd9ab85a32efb837eb24ff32d18fb5759c30a5",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3289,12 +3900,15 @@
       ],
       "date": "2026-12-13T15:45:19Z",
       "message": "feat(i3-c3): bind workflow id and artifact repository identity",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1c2fcd9ff5219d6c9c0aab161d293fbb45165f0b",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/create_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3305,12 +3919,15 @@
       ],
       "date": "2026-12-13T15:45:33Z",
       "message": "feat(i3-c3): include independently fetched workflow id",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/503eca6a561d269931f8da2fcea39748a233771e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3321,12 +3938,15 @@
       ],
       "date": "2026-12-13T15:45:53Z",
       "message": "fix(i3-c3): pass workflow id to manifest generation step",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/d9d70e5150f8438a1ded50ac4a2e884b1096055d",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": ".github/workflows/i3-oracle-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3337,12 +3957,15 @@
       ],
       "date": "2026-12-13T15:46:08Z",
       "message": "test(i3-c3): assert workflow id and artifact repository binding",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/36896580ace2037db90e7b8f5ce2b1aef97e8d02",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "tests/test_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3353,12 +3976,15 @@
       ],
       "date": "2026-12-13T15:47:17Z",
       "message": "fix(i3-c3): fetch workflow id after payload upload",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/dc192b82774370a9c4e5c1355453c34a12f545ae",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/create_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3369,12 +3995,15 @@
       ],
       "date": "2026-12-13T15:48:26Z",
       "message": "fix(i3-c3): allow payload packaging before workflow metadata lookup",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/da8b6cb8f28c688b686d91dec955af43d4fc4645",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "scripts/create_i3_run_evidence.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3385,12 +4014,15 @@
       ],
       "date": "2026-12-13T15:51:36Z",
       "message": "docs(i3-c3): record verified GitHub run and artifact provenance",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/4abcd481c90a8fa6189192665ab94e3713d1bc3e",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-C3-GitHub运行身份与Artifact签名证据验收报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3401,12 +4033,15 @@
       ],
       "date": "2026-12-14T04:06:47Z",
       "message": "audit(i3-c4): publish final bidirectional traceability matrix",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/263f26066b14af5bf96a566dcef3bc7b77d7ecda",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-C4-最终双向追踪矩阵.json",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3417,12 +4052,15 @@
       ],
       "date": "2026-12-14T04:07:08Z",
       "message": "docs(i3-c4): publish final scoped closure audit",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6c7de7d9425b0fc767c4e9dfcc468527ceac07ee",
+      "stages": [
+        "I3"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I3-C4-最终收官审计报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I3"
         }
       ]
     },
@@ -3433,12 +4071,15 @@
       ],
       "date": "2026-12-14T04:16:58Z",
       "message": "feat(i4): add minimal versioned evolution asset store",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/0aef641b4af72e26174a2ad056609b21831339c6",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3449,12 +4090,15 @@
       ],
       "date": "2026-12-14T04:17:09Z",
       "message": "test(i4): cover versioned asset persistence and rollback",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6397e2b923f835382db13b4990ae6af979fa9f83",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "tests/test_evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3465,12 +4109,15 @@
       ],
       "date": "2026-12-14T04:17:15Z",
       "message": "ci(i4): add cross-platform lightweight validation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6eef8eed71308c4247aa1d5cc5fa37941fd9286d",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": ".github/workflows/i4-lightweight-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3481,12 +4128,15 @@
       ],
       "date": "2026-12-14T04:17:32Z",
       "message": "fix(i4): require version preconditions and detect incomplete stores",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/f5b63e2d877d0c91f4b92c167d7cc4ae892129f1",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3497,12 +4147,15 @@
       ],
       "date": "2026-12-14T04:17:46Z",
       "message": "fix(i4): normalize missing version records as corruption",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/772c3b47e9387e5fd07b643aed5f2fb12f697a47",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3513,12 +4166,15 @@
       ],
       "date": "2026-12-14T04:18:07Z",
       "message": "feat(i4): route evolution writes through existing boundary gate",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/d9b1cd4942f82b2f5b661956507174ccd27fcd40",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3529,12 +4185,15 @@
       ],
       "date": "2026-12-14T04:18:13Z",
       "message": "test(i4): verify evolution writes respect boundary gate",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b5766f4e21ffa90da2dfbf1fa264c339a910eeb4",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "tests/test_evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3545,12 +4204,15 @@
       ],
       "date": "2026-12-14T04:18:32Z",
       "message": "test(i4): pass explicit version preconditions in negative cases",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/1c085742e0b6effc72ea5da399acbef2fa2eabeb",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "tests/test_evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3561,12 +4223,15 @@
       ],
       "date": "2026-12-14T04:18:58Z",
       "message": "fix(i4): publish immutable records atomically",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/61fa349924bc8f57401c8c7f03cb422f2b7821ad",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3577,12 +4242,15 @@
       ],
       "date": "2026-12-14T04:19:05Z",
       "message": "test(i4): ensure immutable snapshot records cannot be replaced",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/d399b66fdac11174c2ab1d084991a54a96ff1574",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "tests/test_evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3593,12 +4261,15 @@
       ],
       "date": "2026-12-14T04:19:22Z",
       "message": "fix(i4): reject ambiguous JSON and weakly typed version guards",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/81eee256dc9bb017387345be4692a1ec65701b37",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3609,12 +4280,15 @@
       ],
       "date": "2026-12-14T04:19:30Z",
       "message": "fix(i4): classify duplicate-key JSON as store corruption",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/c1fd670b9deac68dd11aff75e1e861c2c87ac36c",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "src/core/evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3625,12 +4299,15 @@
       ],
       "date": "2026-12-14T04:19:37Z",
       "message": "test(i4): reject bool versions and duplicate persisted JSON keys",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/493d37f7ebbad9ca25ebbd30b41ab78ed24bc3a0",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "tests/test_evolution_store.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3641,12 +4318,15 @@
       ],
       "date": "2026-12-14T04:20:20Z",
       "message": "docs(i4): record lightweight asset persistence implementation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ec73ec073aa0303261e53818a768d3ea9ead4463",
+      "stages": [
+        "I4"
+      ],
       "files": [
         {
           "path": "reports/v0.4-I4-01-轻量进化资产持久化接口实现与双平台验证.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I4"
         }
       ]
     },
@@ -3657,12 +4337,15 @@
       ],
       "date": "2026-12-14T04:21:26Z",
       "message": "feat(i5): capture attributable experience and draft skill candidates",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/b5f24f6dcfca19c82c5c857db6da4c56acd86ea4",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "src/core/experience_pipeline.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3673,12 +4356,15 @@
       ],
       "date": "2026-12-14T04:21:35Z",
       "message": "fix(i5): enforce strict experience and candidate schema types",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2dde3aafd8f394c438546afddc01bd59e4745ca6",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "src/core/experience_pipeline.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3689,12 +4375,15 @@
       ],
       "date": "2026-12-14T04:21:48Z",
       "message": "test(i5): cover experience lineage and draft candidate lifecycle",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/a2a9d29ebae2bee0b07980d58c5a677a847d4f25",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "tests/test_experience_pipeline.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3705,12 +4394,15 @@
       ],
       "date": "2026-12-14T04:21:54Z",
       "message": "ci(i5): add cross-platform experience pipeline validation",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/2a163545b6f7df790c38da132e09f7764be3bb43",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": ".github/workflows/i5-experience-pipeline-tests.yml",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3721,12 +4413,15 @@
       ],
       "date": "2026-12-14T04:22:28Z",
       "message": "test(i5): correct evidence-free candidate rejection fixture",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/6b5afb64682efb11e85490d086ded4995fc7cf2b",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "tests/test_experience_pipeline.py",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3737,12 +4432,15 @@
       ],
       "date": "2026-12-14T04:23:15Z",
       "message": "docs(i5): record experience capture and candidate slice",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/ca1b4e63f6a935523285a3234384857e8c3c22b5",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-01-经验采集与技能候选首段实现.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3753,12 +4451,15 @@
       ],
       "date": "2026-12-14T04:23:58Z",
       "message": "docs(i5): define candidate verification approval and release protocol",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cf2c9f615010bc4051073b9ca47f9864058c200a",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-02-技能候选验证批准发布与反馈协议草案.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3769,12 +4470,15 @@
       ],
       "date": "2026-12-14T05:41:40Z",
       "message": "docs(i5): draft overall implementation plan before audit",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/97e02fdd2dc0b26e898b032b8ae97b73e6879b6e",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-00-总体实施计划-审计前草案.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3785,12 +4489,15 @@
       ],
       "date": "2026-12-14T05:42:28Z",
       "message": "docs(i5): audit overall plan and record implementation blockers",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/59e91461c1b32a7c972f65dd478a334f96bbcfad",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-00-总体实施计划独立审计报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3801,12 +4508,15 @@
       ],
       "date": "2026-12-14T06:42:26Z",
       "message": "docs(i5): add v3 overall plan revision draft with blockers",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/65359c6d94d368ed56270a3df2482501b8ef0af4",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-00-总体实施计划-v3修订草案.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3817,12 +4527,15 @@
       ],
       "date": "2026-12-14T08:53:38Z",
       "message": "docs(i5): add source and CI verification findings for v3 plan",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/cb9e0e632c74a10cd0ef463b3ee5f8317fbb3687",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-00-v3源码与CI独立核验补充报告.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     },
@@ -3833,12 +4546,15 @@
       ],
       "date": "2026-12-14T09:02:04Z",
       "message": "docs(i5): record Nora final V3 review amendments and hold conditions",
+      "url": "https://github.com/czp3200-code/ziwoweichixitong/commit/18c0ab17e6ff0bdc4e07ac5f2c741831ac210ff8",
+      "stages": [
+        "I5"
+      ],
       "files": [
         {
           "path": "reports/v0.5-I5-00-V3.1-Nora最后一轮复审修订记录.md",
-          "previous": "",
-          "change_kind": "UNKNOWN",
-          "rename_from": "UNKNOWN"
+          "previous": null,
+          "stage": "I5"
         }
       ]
     }
@@ -4559,5 +5275,1284 @@
     "multi_parent_commits": 0,
     "historical_unique_paths": 94,
     "rename_lineage": "UNKNOWN: not retained in per-commit connector response"
-  }
+  },
+  "touched_path_count": 94,
+  "summary": {
+    "base": "9cd1585341ea7d96e71508dbe7b7e3112c7700f6",
+    "head": "18c0ab17e6ff0bdc4e07ac5f2c741831ac210ff8",
+    "total_commits": 240,
+    "parent_graph": "single-parent linear chain",
+    "parent_records_complete": true,
+    "merge_commit_count": 0,
+    "parent_chain_breaks": 0,
+    "net_final_file_count": 93,
+    "net_final_statuses": {
+      "added": 93
+    },
+    "distinct_touched_paths": 94,
+    "transient_paths": [
+      ".github/workflows/i2-checker-validation.yml"
+    ],
+    "rename_count": 0,
+    "empty_delta_commits": [
+      "56ca98d548e56d323e036fd62c01832e35f8799b",
+      "72c5ed80c2f47ed2327e29642b7e09b141a14c1b"
+    ],
+    "repeated_file_count": 34,
+    "multi_stage_commit_count": 0,
+    "stage_commit_counts": {
+      "I2": 15,
+      "I3": 195,
+      "I4": 14,
+      "I5": 12,
+      "SHARED": 2
+    },
+    "stage_final_file_counts": {
+      "I2": 5,
+      "I3": 72,
+      "I4": 4,
+      "I5": 10,
+      "SHARED": 2
+    },
+    "stage_touched_path_counts": {
+      "I2": 6,
+      "I3": 72,
+      "I4": 4,
+      "I5": 10,
+      "SHARED": 2
+    },
+    "notes": [
+      "Stage attribution is path-and-module based; it is an ownership aid, not proof of exclusive dependency.",
+      "The I2 validation workflow was added and later removed; it is a transient touched path, not part of the final net diff.",
+      "EvolutionStore is an I4-owned file with an I5 consumer dependency; preserve that dependency when planning any future split.",
+      "No rename was surfaced in the inspected per-commit file records or net compare; previous is null where no prior path was recorded."
+    ]
+  },
+  "file_attribution": [
+    {
+      "path": "reports/I2-01-实现前源码差距审计.md",
+      "stage": "I2",
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "c7fbf058d1a5c5399ce48ea54b58eeb57f400c08",
+        "44304da94a3cd57d691814705d08d3616e22c5b6"
+      ]
+    },
+    {
+      "path": "src/core/introspection_report.py",
+      "stage": "I2",
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "a7deca0990cfebaefdfbafc953e93b44efb9704a",
+        "9ebef4a14be2382fdd8394f4ee6133a24cad55b3"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_report.py",
+      "stage": "I2",
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "0135cb232a1daa8120578079c585b822fdeb055d"
+      ]
+    },
+    {
+      "path": "src/core/introspection_consistency.py",
+      "stage": "I2",
+      "commits": [
+        "8e02f7e07c887fd5b8935d4963230fa6e26c6b79",
+        "9bd2fefcfbba550765177073018c7931666eba0c",
+        "bb34f5c8644e8ad09e337efa4aeb5ed8b4e182a6"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_consistency.py",
+      "stage": "I2",
+      "commits": [
+        "cd6e795c6655c29771e1f156f9b72bb9447c1d82",
+        "4b5addeff9b16b7493e161e79a02ca71772a16b1",
+        "ba86715574517fa0b776e45bfbdcff6d916cd5e3",
+        "e832b9ba3175e99dc63c7fdd677f2a75e27f8a38"
+      ]
+    },
+    {
+      "path": ".github/workflows/i2-checker-validation.yml",
+      "stage": "I2",
+      "commits": [
+        "00ec757adfddd824bf2ad7333f54daeb5334b924",
+        "6f069b08759d06f3dd235de209136c6f84e59ed5"
+      ]
+    },
+    {
+      "path": "每次必读.md",
+      "stage": "SHARED",
+      "commits": [
+        "f7ec5be3bd72adc67f2ee30351f21c69fcfa16e7"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-01-源码差距审计.md",
+      "stage": "I3",
+      "commits": [
+        "7e3649704c554b7a311600c38401cc463a8e8b34",
+        "8c14f379a6caecd247673f2af04a6a260ac9215d",
+        "da5e21e46ba8fa97dda5713d5a97413739405477",
+        "08af5ded841c17aea5512370f315d2212bb0b94c",
+        "3c193390c1d0f863631ede185489b6e0c2a98286",
+        "dd6c389f418c73d116bfe992154cc5622f0667aa",
+        "abff05da002f316b9c147e3312a7fb27af4549f6",
+        "fa5d507bd2582244b98ae540fea07fe2d982cc74",
+        "f83d4926235057a0052da53feb212a56ff9d297c",
+        "fa03c295e8b32a1df1b90151b1289f185cbcda8e",
+        "c1b6ea69b7f0ab6a3c99b52a29286e443fb53484",
+        "5c24694d5e6798648517fa9db583c52ffe716e24",
+        "dcc0730450bf0314ac07728690abd63cd275ab8f",
+        "5f449c1f48f1ebcf953f820f280aef9b502ddb05"
+      ]
+    },
+    {
+      "path": "src/core/introspection_oracle.py",
+      "stage": "I3",
+      "commits": [
+        "0ef0ac0da0c5cef548d2b2aeea168cbda92195e9",
+        "67141d3ee9e59ade065845572c307db281a71190",
+        "45248941181a0297bbc60e16575d121e7b2f2b76",
+        "7d31213dc5517b41854e6cb60bc103e72106db49",
+        "7f9e4ade702a2dc458deee009a059bec32343236",
+        "560d7c123d3223a2f1966cea611e329f98c23139",
+        "a52ac6bddff5b2221c1d36f08ef1f8cb0a279e0b",
+        "01ccec61af7474cbfd11f2d5248ff641ed486f69",
+        "0c24a8ce8d5d3031246617bae63d14c23f2be45c",
+        "45f13792d874d630e055e9f4c3c4a0217a99fdee",
+        "1ef812e3c6ef3a59ba18e7149c134ec7abd1ba7b",
+        "f175a3ee062b0ae92e884cb55acddcc516186b35",
+        "7008c24c2d5a6655bf7762d3f885da6a642e3fb8",
+        "399dedae1d71233c279e64483eddac01b592e86c",
+        "15d44bc88e4d8e9f9e61fe7d34a52a3cd8153264",
+        "2d0e1743baa0b78efe9c23941c1a067eb0ee606d",
+        "e467b25979f99ff243c1c3e428116ecf01f61b51",
+        "3a1b71ed91117c7056b6f9cca4d6b815a73df101",
+        "25758b12e9d7705e24e05074eed20d89ef3c444b",
+        "f089076274bac814fd5fea322caf5b5340adb82d",
+        "6ce97a4380d0fc1e606af6a229c9fa860261734e",
+        "8261faf58b5d4927bc70cb75c46f5b89a08e75f7",
+        "fb6bf28517a3c90972e8c8fe711a31ea83ae5139",
+        "62b523abaf4d1e879b835af5d2002f7de0967d24",
+        "436b75ca01275565d03828c61d1b51d9647b0d3e",
+        "23fbaca555c58e433c33203723e7f15a0a7ef32c",
+        "fe05a8043809d32c96c6b34810de824662048c94",
+        "120941748b5d392016381d06fb3c48e6cf533e9a",
+        "c06b4c3f10799c651116c4ee45dcd6f6c5144126",
+        "050110cc1d1bce8e885f76733ef30a71a2aa8db2",
+        "8ac24aac899e4d136b1d233b95b03dcbfdc0dab3",
+        "8145e6993d10da1653778ddc18eea48a279f78b2",
+        "1219aa6ada9a2bda744aec849d1368ff7cedc186",
+        "9aa30e31ae454d9468d62dad83443f02c8d1032a"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_oracle.py",
+      "stage": "I3",
+      "commits": [
+        "503e0cd109f806f182435151fa6e18e5a20a04f8",
+        "57f327b9ba1d3e0f9fd6aecf1a35ccf62e1adefd",
+        "f972ed1d3dc43d38dc73305adae9fdb6ebc976d0",
+        "b0bed71e44dc59c927df76960b24fe54e5d80d49",
+        "194f4b4ff5554fd3b6a3806d28ccb35bf857bc4c",
+        "a435121d94ae5b9181fea7ec09c7f3efed2023d6",
+        "a5d23de217312a19baa506bc480ee7664c2fc590",
+        "63d0176c4cb54e8ccd4567d9e5e7883656e70de7",
+        "a742b6ea3d414facd6c5ac9a0e8d372103d0ea91",
+        "cf732ae6ae3d7459b6901ef24b17c60eaa71e3a8",
+        "fe628582c9a76474d97c919af0bd8480cec4f787",
+        "2aa639692c853aa2c49ed89441a8d8caa24cc562",
+        "01aae58ae4c4990f1dc5445f6773979ac50d236a",
+        "ac1b916bd5d086e1968f3e87f5e36172cf365832",
+        "3f9c9085b835e7280e2859675fd9a6a427c2c956",
+        "4cd29c1b8bc870acfebfcf5202d4c8b7580e5cc2",
+        "509743bebae8fea93fb980c1abba3c177eccfd82",
+        "798274be11e7c579bb1ae4b0e34525ebbc2b8378",
+        "d89dbf448a93815a9eb11779fea136710cfde790",
+        "7da198ab05cefd9d882e7b65ab6553a0e66bd6fd",
+        "0c0018eba683ec174c0cda3b9624e7230afd9f27",
+        "1a8928266931eff3923a4f71e9318740c91b5fbc",
+        "fd7a780afd44ce5c58a0d3499a89fdd5611f7afe",
+        "3cdec05311797d2ddb1bc542d90fc01b161c3a2c",
+        "fda71cdfe77becd9a10da252c50b6fd020ada587",
+        "7ebacd0d2b47577b9aacb6fcace8924629bc0461",
+        "9340de92c7d800357afbd06edc883532ebb490cd",
+        "14a6f13492fe2aa15d027eda2a4082ace36c3276",
+        "af761acfe3a1e3dcfa31d585004f5704bd67435e",
+        "cd8795b44825194743f7ab70f4423b2f3cddc89b",
+        "240bdb12d9aa1f5d6a0bf457573817e62f5d7677",
+        "b08034c03973097b7c791e8ddd3740ea259f90a3",
+        "c36d2c2ecf582f313710fcc44f0f40c6840ca91c"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-02-证据认证与来源登记架构.md",
+      "stage": "I3",
+      "commits": [
+        "df4833351a55599c6cffd1bc3009f59712cbb742",
+        "e96f01a34657bcea1f4dfee4b6826cb0e1f5d24d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B-证据真实性完整性与独立性审计.md",
+      "stage": "I3",
+      "commits": [
+        "f8e83624309b7714bc7dcb802364aa4b31b7a111"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
+      "stage": "I3",
+      "commits": [
+        "87044740e036a5f3b45238fdde4704efd6e9434b",
+        "b16a7ee8ef237be4f7e7931ccac97cd128b367db"
+      ]
+    },
+    {
+      "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
+      "stage": "I3",
+      "commits": [
+        "0f22ec4642ef5b5812356a8786f1a0c772b24b65",
+        "ff4472d04ceba90e5ce3488536ff428e2e5c2296"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B2-密码学依赖与生产认证边界决策.md",
+      "stage": "I3",
+      "commits": [
+        "4eceb1f8a676fec1991eec6de7fd4458a67169b3"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3-独立信任注册表与防回滚治理设计.md",
+      "stage": "I3",
+      "commits": [
+        "cc12a6ef50a4a6415c0053216bdbb5f8a7bed0d1"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
+      "stage": "I3",
+      "commits": [
+        "48024c587aad2f6ac93b2801ae18e988472287ef",
+        "dfca7e3a1569f53099841c2518302cacfc57b368"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.3-第二轮信任基础设施串谋与分布式状态复审.md",
+      "stage": "I3",
+      "commits": [
+        "20d95cb8dee76c73d4dd8e03de11280b8d39ceb7"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+      "stage": "I3",
+      "commits": [
+        "0c912af05bbc5482193f1c6da2f57aae4d970ea9",
+        "ead6515205b8607098c978c03897090a4f6ac8b3",
+        "c170281b427fe908863fd1cab0c27c5148d38f3c"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5-端到端信任协议候选独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "1e9d6d524564bd10599e43748dec7c27eece7dee"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.2-Oracle调用点与验收编号命名空间审计.md",
+      "stage": "I3",
+      "commits": [
+        "aca6c85651fb621651d4d93cc5d6fb497e192a89"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-入口导出动态调用与验收双向追踪审计.md",
+      "stage": "I3",
+      "commits": [
+        "72a19c8034f457368d96778aff216e93d7ba231d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.4-PT17分层Verdict聚合规则独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "e091924aad2060b15a47770833759d3f0a818cd6"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.5-Oracle输出签名身份与VerdictReceipt独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "46fb2a45433db8f7bd1361181683abf11441978f"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.6-Root授权与RecoveryAuthority独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "bbeae3903e67a3c04511b16e640be7e483514844"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.7-跨服务恢复事务与单调锚提交不确定性独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "e8aad67a846c72283c9653c2053aa1756d91a372"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.8-单调锚信任根共识治理与灾备回滚独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "d089ec1db47b084ce9846d1c33c5fed42d58e06e"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.9-独立Witness与CheckpointGossip及SplitView检测边界复审.md",
+      "stage": "I3",
+      "commits": [
+        "bc726c9076d87f1a34472b7eccee7d2ffe5b474d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.10-下游消费者撤销高水位与缓存Verdict新鲜度独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "c6ce0ab1bcdcbeb4cf2fa3988b931c65af95b731"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.11-事件总线ConsumerCursor与撤销传播闭包独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "63263210d33407bb827f7a4f55832bd8a7588f64"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.12-ConsumerPublisherSubscriptionInventory三向追踪审计.md",
+      "stage": "I3",
+      "commits": [
+        "10ea881cbc907dbb2af248d876986a87e1fcacc0"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.13-OracleAPI入口与Verdict传播边界独立审计.md",
+      "stage": "I3",
+      "commits": [
+        "4f0ea19f92551e050e749e200d050b0dd010305b"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.14-OracleResult不可变性与CanonicalReceipt完整性审计.md",
+      "stage": "I3",
+      "commits": [
+        "021960e7b315255cae9c0f69f35185877b5fe182"
+      ]
+    },
+    {
+      "path": ".github/workflows/i3-oracle-tests.yml",
+      "stage": "I3",
+      "commits": [
+        "eb031c6f1eea7bde7235ec7c203e9a2abe7a32c5",
+        "09b8472dddc2832fe9cdc2e7d38b253a303de14a",
+        "232f926d06131319497c6ab92f21ac8c1d2a4e9e",
+        "05ae9c835c1407db3806f69cb1009814f44a646b",
+        "2d6900da70ad26d587f7fa327d5d10d7b65fe2cb",
+        "e3dd9ab85a32efb837eb24ff32d18fb5759c30a5",
+        "503eca6a561d269931f8da2fcea39748a233771e",
+        "d9d70e5150f8438a1ded50ac4a2e884b1096055d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.15-双平台运行基线与验证边界记录.md",
+      "stage": "I3",
+      "commits": [
+        "a0a65b3dab3267f0f0d575ada6fac98a6039fdd3"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_oracle_mutability_poc.py",
+      "stage": "I3",
+      "commits": [
+        "41a0494a96ccf10034d57ecd720d4f4c10395a7c",
+        "dbf8085d49c9454f8f77b2568d821d51eedf12f9",
+        "408f15687f085867c1ce478948cf3d6a2ca19d01",
+        "9e4d75270bca2d2df04ad0a956e3b6223b0edeb1"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.16-对象模型浅层冻结动态PoC复现报告.md",
+      "stage": "I3",
+      "commits": [
+        "4b88b9d62b4e07ba3c019bb5c10cc2563c88319f"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.17-递归不可变性修复与双平台验收.md",
+      "stage": "I3",
+      "commits": [
+        "5407a01d48930254e83951257051f88b24b2c1ee"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.18-CanonicalReceipt字节规范与信任绑定提案.md",
+      "stage": "I3",
+      "commits": [
+        "cfb300946cc413176c8f4648edd55125ab15a7c1"
+      ]
+    },
+    {
+      "path": "tests/vectors/canonical-receipt-v1.json",
+      "stage": "I3",
+      "commits": [
+        "067ea4f679b106d050f58543039f857b356850bf",
+        "c50d4969147e88e9c000e89b8c0da63f315a294a",
+        "09e99c07b328bf6fa3740304fd8208d11804c0d4",
+        "6f67168226033273b10b6cb818d5c3645af73c6b",
+        "292099924b4b94ddfdc128d7a7b07071891d396a",
+        "978f321be99859429bfa97e5ecc4bd11a5176c60",
+        "c39bee539cea49bac33f9fecd70e9390b9fd6fba"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.19-JCS独立参考核查与边界向量补充.md",
+      "stage": "I3",
+      "commits": [
+        "c562d9b66e478ba90f78b9b0cb72c1dc102e2c31"
+      ]
+    },
+    {
+      "path": "tests/test_canonical_receipt_vectors.py",
+      "stage": "I3",
+      "commits": [
+        "de65dbda6e77912b7cfbea942ae8831a5ab0b9a8",
+        "65da4582c79e6edf80e406ee394a9392acfc8360",
+        "ae5aba197bcd7e777bd1ec7863b89fcde639c895",
+        "88a3a0f30940375e814a3e3450a6ab2a05aa2139",
+        "f552d2de19f3ed32daa4fa679d8695966f24cd0e",
+        "c41e2c134da74b709dcb286040105ef89573d211",
+        "4bcf47f6054c8ebc0e6735f0c63812b97fbcb439",
+        "b8b013065bdbeeb3c682220021f83fe54d4dece3"
+      ]
+    },
+    {
+      "path": "scripts/verify_jcs_vectors_python.py",
+      "stage": "I3",
+      "commits": [
+        "f02b5fe4358a73560b607c6e295a653933c5d709",
+        "c0c8480ed3daa8730ebcbb182ec1f6b06a978828"
+      ]
+    },
+    {
+      "path": "scripts/verify_jcs_vectors_node.js",
+      "stage": "I3",
+      "commits": [
+        "ed50689ad8d6be8e9f312fd445f5696ff6b5f30b",
+        "e7c91fa7f0df8786346c03cdb037c68a192e9096",
+        "6bbe3fa088c5aeb63117e23d60ebd02c11466e7d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.20-双实现JCS验证框架与原始解析器边界.md",
+      "stage": "I3",
+      "commits": [
+        "5f390e8cb873a09bc158c5872495d75a9dc12148"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.21-双实现JCS验证双平台通过记录.md",
+      "stage": "I3",
+      "commits": [
+        "2dfd2462101a3a9bf7376e1e0fc99b5d26350964"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.22-AppendixB浮点边界向量双平台验证记录.md",
+      "stage": "I3",
+      "commits": [
+        "de2471528bf6ccc7171da32c4377ca29f9a73737"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.23-Oracle验证失败与Nora进化可用性边界审查.md",
+      "stage": "I3",
+      "commits": [
+        "c1abfe0122bada54eacdb83c4fdc37723592d04b"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.24-OracleResult不可变结果契约加固记录.md",
+      "stage": "I3",
+      "commits": [
+        "1877a430b9d53885ab0d08b64d1230e66c501585"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.25-JCS原始JSON输入边界修正与Node双实现验证.md",
+      "stage": "I3",
+      "commits": [
+        "c4bd2d5db7cb19a73f78c4adfdd4079e4a93e88f"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
+      "stage": "I3",
+      "commits": [
+        "340d9bc2d3727858a2b4bf8a2cbb59322fae008d",
+        "2bb95e08ffda03894d78852608736ce8e5095eb9"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.29-信任注册表回滚密钥复活与多实例撤销一致性独立攻击复审.md",
+      "stage": "I3",
+      "commits": [
+        "fa89674c91448c7307961c5471b2372b13a1f6ea"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.30-签名证据信封与OracleEvidence绑定缺口独立审计.md",
+      "stage": "I3",
+      "commits": [
+        "70f68c371c3a5788207ed9f9ae1540e52135bbe5"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.31-多重URL编码绕过监督快照引用检测修复与回归验证.md",
+      "stage": "I3",
+      "commits": [
+        "4c99cea8f81445e8cf146a4d1a12d501b4844765"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.32-验证器回调前置时间有效性检查与回归验证.md",
+      "stage": "I3",
+      "commits": [
+        "b47eaea0b321b168d5fc973f237dbd2b39552a6b"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
+      "stage": "I3",
+      "commits": [
+        "56ef71b871d838bf1ec28b16b68efb445c2d5638",
+        "e6e72783556e2604e8ba83d20bae89b617133b37"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.34-验证器回调期间全部证据字段变异回归覆盖.md",
+      "stage": "I3",
+      "commits": [
+        "1e47b6c91a41e7ed72de7478f69c7adc1609b0ec"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.35-验证器回调跨候选证据变异隔离修复.md",
+      "stage": "I3",
+      "commits": [
+        "21ceb19e4f2952b5257e4459cb061b75b73512c2"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.37-验证器回调期间报告Fact与元数据快照隔离.md",
+      "stage": "I3",
+      "commits": [
+        "59d7e38da6837d2bf5c056322d70083f3fe3c067"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.38-Oracle审计结果字段可变输入隔离修复与回归验证.md",
+      "stage": "I3",
+      "commits": [
+        "bc5606d8067373daa9aec875fa11b0c5eaf94a42"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.39-撤销持久性与防回滚实现前源码边界复核.md",
+      "stage": "I3",
+      "commits": [
+        "67efd83b721ba622c8d7d7e260737af31744851b"
+      ]
+    },
+    {
+      "path": "src/core/oracle_revocation_model.py",
+      "stage": "I3",
+      "commits": [
+        "fd7415b2c1250c491ada92dfe9a7e040aad34088"
+      ]
+    },
+    {
+      "path": "tests/test_oracle_revocation_model.py",
+      "stage": "I3",
+      "commits": [
+        "20aa3b74d9da9bc73356180da8fe4413b1476042"
+      ]
+    },
+    {
+      "path": "tests/test_oracle_revocation_attacks.py",
+      "stage": "I3",
+      "commits": [
+        "589644e28248fbeed27911ef0144f60d6c2553ad",
+        "2533cea2e3f4ad0b01790f8ed517db0ed71327bc"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
+      "stage": "I3",
+      "commits": [
+        "fcbc3d97fe3374a3fcd636654c9f1b5e0ad7a145",
+        "36710fccb9a1a18fe4f66d873f86f73695904a09"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
+      "stage": "I3",
+      "commits": [
+        "170a3c7fb8d328d11052ba5bef53cf17f1c802e6",
+        "3867cba1c1f2188f7513ecefc93071de7dae7d3a"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-补充审计-Python入口Unknown传播与T01-T54追踪.md",
+      "stage": "I3",
+      "commits": [
+        "1bf5734c3406c91f2fca80ede6ebe83c2faef163"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-机器可读双向追踪矩阵.json",
+      "stage": "I3",
+      "commits": [
+        "6aba0f23a37394b7b998bc12eb7cb4a452913a45"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-traceability-T01-T54-PT17-PT24.json",
+      "stage": "I3",
+      "commits": [
+        "46758dc5b101cd3664fa9032e17c7b4ff3da8742",
+        "87d8bf64f3f834eaec9a8d6183ea27dc1e5a9747"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-ReportAssessment与MappingProxy兼容边界审计.md",
+      "stage": "I3",
+      "commits": [
+        "ed199050a7e86fef6ba6378d9569d9a0e632e900"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-MappingProxyType序列化兼容边界审计.md",
+      "stage": "I3",
+      "commits": [
+        "6694d9aa3cd7f980f1d709703cc2ccef21152c58"
+      ]
+    },
+    {
+      "path": "reports/I3收官-轻量I4-I5主攻路线.md",
+      "stage": "SHARED",
+      "commits": [
+        "4b26e05366a75510c350a04382c08f8783b3f2de"
+      ]
+    },
+    {
+      "path": "src/core/report_assessment.py",
+      "stage": "I3",
+      "commits": [
+        "3143870ea8a01d25ee9819b22256607b58b92633",
+        "10a751f1d2cc5494cea5b81d9421a2a98993f7e9"
+      ]
+    },
+    {
+      "path": "tests/test_report_assessment.py",
+      "stage": "I3",
+      "commits": [
+        "bf19af596587f4d4dab1cd41fdb60811d1657913",
+        "2ea0fd94a4bb3367ef17e3f9ece8b687f078aa53"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-C2-ReportAssessment与UNKNOWN保真验收报告.md",
+      "stage": "I3",
+      "commits": [
+        "5626bc4874a34fc6d5cb8d8d88ebeb64a82255f1"
+      ]
+    },
+    {
+      "path": "scripts/create_i3_run_evidence.py",
+      "stage": "I3",
+      "commits": [
+        "9c0a6f7a0b64ed2297c28549bf7157f208015bd7",
+        "321b5c0c7d6e8cb264cc74a3c7e42b29162777f4",
+        "1c2fcd9ff5219d6c9c0aab161d293fbb45165f0b",
+        "dc192b82774370a9c4e5c1355453c34a12f545ae",
+        "da8b6cb8f28c688b686d91dec955af43d4fc4645"
+      ]
+    },
+    {
+      "path": "tests/test_i3_run_evidence.py",
+      "stage": "I3",
+      "commits": [
+        "497249a4d19b7e7e29c6b14f5697748a960f7c8f",
+        "36896580ace2037db90e7b8f5ce2b1aef97e8d02"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-C3-GitHub运行身份与Artifact签名证据验收报告.md",
+      "stage": "I3",
+      "commits": [
+        "4abcd481c90a8fa6189192665ab94e3713d1bc3e"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-C4-最终双向追踪矩阵.json",
+      "stage": "I3",
+      "commits": [
+        "263f26066b14af5bf96a566dcef3bc7b77d7ecda"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-C4-最终收官审计报告.md",
+      "stage": "I3",
+      "commits": [
+        "6c7de7d9425b0fc767c4e9dfcc468527ceac07ee"
+      ]
+    },
+    {
+      "path": "src/core/evolution_store.py",
+      "stage": "I4",
+      "commits": [
+        "0aef641b4af72e26174a2ad056609b21831339c6",
+        "f5b63e2d877d0c91f4b92c167d7cc4ae892129f1",
+        "772c3b47e9387e5fd07b643aed5f2fb12f697a47",
+        "d9b1cd4942f82b2f5b661956507174ccd27fcd40",
+        "61fa349924bc8f57401c8c7f03cb422f2b7821ad",
+        "81eee256dc9bb017387345be4692a1ec65701b37",
+        "c1fd670b9deac68dd11aff75e1e861c2c87ac36c"
+      ]
+    },
+    {
+      "path": "tests/test_evolution_store.py",
+      "stage": "I4",
+      "commits": [
+        "6397e2b923f835382db13b4990ae6af979fa9f83",
+        "b5766f4e21ffa90da2dfbf1fa264c339a910eeb4",
+        "1c085742e0b6effc72ea5da399acbef2fa2eabeb",
+        "d399b66fdac11174c2ab1d084991a54a96ff1574",
+        "493d37f7ebbad9ca25ebbd30b41ab78ed24bc3a0"
+      ]
+    },
+    {
+      "path": ".github/workflows/i4-lightweight-tests.yml",
+      "stage": "I4",
+      "commits": [
+        "6eef8eed71308c4247aa1d5cc5fa37941fd9286d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I4-01-轻量进化资产持久化接口实现与双平台验证.md",
+      "stage": "I4",
+      "commits": [
+        "ec73ec073aa0303261e53818a768d3ea9ead4463"
+      ]
+    },
+    {
+      "path": "src/core/experience_pipeline.py",
+      "stage": "I5",
+      "commits": [
+        "b5f24f6dcfca19c82c5c857db6da4c56acd86ea4",
+        "2dde3aafd8f394c438546afddc01bd59e4745ca6"
+      ]
+    },
+    {
+      "path": "tests/test_experience_pipeline.py",
+      "stage": "I5",
+      "commits": [
+        "a2a9d29ebae2bee0b07980d58c5a677a847d4f25",
+        "6b5afb64682efb11e85490d086ded4995fc7cf2b"
+      ]
+    },
+    {
+      "path": ".github/workflows/i5-experience-pipeline-tests.yml",
+      "stage": "I5",
+      "commits": [
+        "2a163545b6f7df790c38da132e09f7764be3bb43"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-01-经验采集与技能候选首段实现.md",
+      "stage": "I5",
+      "commits": [
+        "ca1b4e63f6a935523285a3234384857e8c3c22b5"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-02-技能候选验证批准发布与反馈协议草案.md",
+      "stage": "I5",
+      "commits": [
+        "cf2c9f615010bc4051073b9ca47f9864058c200a"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-00-总体实施计划-审计前草案.md",
+      "stage": "I5",
+      "commits": [
+        "97e02fdd2dc0b26e898b032b8ae97b73e6879b6e"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-00-总体实施计划独立审计报告.md",
+      "stage": "I5",
+      "commits": [
+        "59e91461c1b32a7c972f65dd478a334f96bbcfad"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-00-总体实施计划-v3修订草案.md",
+      "stage": "I5",
+      "commits": [
+        "65359c6d94d368ed56270a3df2482501b8ef0af4"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-00-v3源码与CI独立核验补充报告.md",
+      "stage": "I5",
+      "commits": [
+        "cb9e0e632c74a10cd0ef463b3ee5f8317fbb3687"
+      ]
+    },
+    {
+      "path": "reports/v0.5-I5-00-V3.1-Nora最后一轮复审修订记录.md",
+      "stage": "I5",
+      "commits": [
+        "18c0ab17e6ff0bdc4e07ac5f2c741831ac210ff8"
+      ]
+    }
+  ],
+  "repeated_files": [
+    {
+      "path": "reports/I2-01-实现前源码差距审计.md",
+      "stage": "I2",
+      "commit_count": 3,
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "c7fbf058d1a5c5399ce48ea54b58eeb57f400c08",
+        "44304da94a3cd57d691814705d08d3616e22c5b6"
+      ]
+    },
+    {
+      "path": "src/core/introspection_report.py",
+      "stage": "I2",
+      "commit_count": 3,
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "a7deca0990cfebaefdfbafc953e93b44efb9704a",
+        "9ebef4a14be2382fdd8394f4ee6133a24cad55b3"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_report.py",
+      "stage": "I2",
+      "commit_count": 2,
+      "commits": [
+        "0521f56ce606b246d0e2a14f3ed85808e684df14",
+        "0135cb232a1daa8120578079c585b822fdeb055d"
+      ]
+    },
+    {
+      "path": "src/core/introspection_consistency.py",
+      "stage": "I2",
+      "commit_count": 3,
+      "commits": [
+        "8e02f7e07c887fd5b8935d4963230fa6e26c6b79",
+        "9bd2fefcfbba550765177073018c7931666eba0c",
+        "bb34f5c8644e8ad09e337efa4aeb5ed8b4e182a6"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_consistency.py",
+      "stage": "I2",
+      "commit_count": 4,
+      "commits": [
+        "cd6e795c6655c29771e1f156f9b72bb9447c1d82",
+        "4b5addeff9b16b7493e161e79a02ca71772a16b1",
+        "ba86715574517fa0b776e45bfbdcff6d916cd5e3",
+        "e832b9ba3175e99dc63c7fdd677f2a75e27f8a38"
+      ]
+    },
+    {
+      "path": ".github/workflows/i2-checker-validation.yml",
+      "stage": "I2",
+      "commit_count": 2,
+      "commits": [
+        "00ec757adfddd824bf2ad7333f54daeb5334b924",
+        "6f069b08759d06f3dd235de209136c6f84e59ed5"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-01-源码差距审计.md",
+      "stage": "I3",
+      "commit_count": 14,
+      "commits": [
+        "7e3649704c554b7a311600c38401cc463a8e8b34",
+        "8c14f379a6caecd247673f2af04a6a260ac9215d",
+        "da5e21e46ba8fa97dda5713d5a97413739405477",
+        "08af5ded841c17aea5512370f315d2212bb0b94c",
+        "3c193390c1d0f863631ede185489b6e0c2a98286",
+        "dd6c389f418c73d116bfe992154cc5622f0667aa",
+        "abff05da002f316b9c147e3312a7fb27af4549f6",
+        "fa5d507bd2582244b98ae540fea07fe2d982cc74",
+        "f83d4926235057a0052da53feb212a56ff9d297c",
+        "fa03c295e8b32a1df1b90151b1289f185cbcda8e",
+        "c1b6ea69b7f0ab6a3c99b52a29286e443fb53484",
+        "5c24694d5e6798648517fa9db583c52ffe716e24",
+        "dcc0730450bf0314ac07728690abd63cd275ab8f",
+        "5f449c1f48f1ebcf953f820f280aef9b502ddb05"
+      ]
+    },
+    {
+      "path": "src/core/introspection_oracle.py",
+      "stage": "I3",
+      "commit_count": 34,
+      "commits": [
+        "0ef0ac0da0c5cef548d2b2aeea168cbda92195e9",
+        "67141d3ee9e59ade065845572c307db281a71190",
+        "45248941181a0297bbc60e16575d121e7b2f2b76",
+        "7d31213dc5517b41854e6cb60bc103e72106db49",
+        "7f9e4ade702a2dc458deee009a059bec32343236",
+        "560d7c123d3223a2f1966cea611e329f98c23139",
+        "a52ac6bddff5b2221c1d36f08ef1f8cb0a279e0b",
+        "01ccec61af7474cbfd11f2d5248ff641ed486f69",
+        "0c24a8ce8d5d3031246617bae63d14c23f2be45c",
+        "45f13792d874d630e055e9f4c3c4a0217a99fdee",
+        "1ef812e3c6ef3a59ba18e7149c134ec7abd1ba7b",
+        "f175a3ee062b0ae92e884cb55acddcc516186b35",
+        "7008c24c2d5a6655bf7762d3f885da6a642e3fb8",
+        "399dedae1d71233c279e64483eddac01b592e86c",
+        "15d44bc88e4d8e9f9e61fe7d34a52a3cd8153264",
+        "2d0e1743baa0b78efe9c23941c1a067eb0ee606d",
+        "e467b25979f99ff243c1c3e428116ecf01f61b51",
+        "3a1b71ed91117c7056b6f9cca4d6b815a73df101",
+        "25758b12e9d7705e24e05074eed20d89ef3c444b",
+        "f089076274bac814fd5fea322caf5b5340adb82d",
+        "6ce97a4380d0fc1e606af6a229c9fa860261734e",
+        "8261faf58b5d4927bc70cb75c46f5b89a08e75f7",
+        "fb6bf28517a3c90972e8c8fe711a31ea83ae5139",
+        "62b523abaf4d1e879b835af5d2002f7de0967d24",
+        "436b75ca01275565d03828c61d1b51d9647b0d3e",
+        "23fbaca555c58e433c33203723e7f15a0a7ef32c",
+        "fe05a8043809d32c96c6b34810de824662048c94",
+        "120941748b5d392016381d06fb3c48e6cf533e9a",
+        "c06b4c3f10799c651116c4ee45dcd6f6c5144126",
+        "050110cc1d1bce8e885f76733ef30a71a2aa8db2",
+        "8ac24aac899e4d136b1d233b95b03dcbfdc0dab3",
+        "8145e6993d10da1653778ddc18eea48a279f78b2",
+        "1219aa6ada9a2bda744aec849d1368ff7cedc186",
+        "9aa30e31ae454d9468d62dad83443f02c8d1032a"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_oracle.py",
+      "stage": "I3",
+      "commit_count": 33,
+      "commits": [
+        "503e0cd109f806f182435151fa6e18e5a20a04f8",
+        "57f327b9ba1d3e0f9fd6aecf1a35ccf62e1adefd",
+        "f972ed1d3dc43d38dc73305adae9fdb6ebc976d0",
+        "b0bed71e44dc59c927df76960b24fe54e5d80d49",
+        "194f4b4ff5554fd3b6a3806d28ccb35bf857bc4c",
+        "a435121d94ae5b9181fea7ec09c7f3efed2023d6",
+        "a5d23de217312a19baa506bc480ee7664c2fc590",
+        "63d0176c4cb54e8ccd4567d9e5e7883656e70de7",
+        "a742b6ea3d414facd6c5ac9a0e8d372103d0ea91",
+        "cf732ae6ae3d7459b6901ef24b17c60eaa71e3a8",
+        "fe628582c9a76474d97c919af0bd8480cec4f787",
+        "2aa639692c853aa2c49ed89441a8d8caa24cc562",
+        "01aae58ae4c4990f1dc5445f6773979ac50d236a",
+        "ac1b916bd5d086e1968f3e87f5e36172cf365832",
+        "3f9c9085b835e7280e2859675fd9a6a427c2c956",
+        "4cd29c1b8bc870acfebfcf5202d4c8b7580e5cc2",
+        "509743bebae8fea93fb980c1abba3c177eccfd82",
+        "798274be11e7c579bb1ae4b0e34525ebbc2b8378",
+        "d89dbf448a93815a9eb11779fea136710cfde790",
+        "7da198ab05cefd9d882e7b65ab6553a0e66bd6fd",
+        "0c0018eba683ec174c0cda3b9624e7230afd9f27",
+        "1a8928266931eff3923a4f71e9318740c91b5fbc",
+        "fd7a780afd44ce5c58a0d3499a89fdd5611f7afe",
+        "3cdec05311797d2ddb1bc542d90fc01b161c3a2c",
+        "fda71cdfe77becd9a10da252c50b6fd020ada587",
+        "7ebacd0d2b47577b9aacb6fcace8924629bc0461",
+        "9340de92c7d800357afbd06edc883532ebb490cd",
+        "14a6f13492fe2aa15d027eda2a4082ace36c3276",
+        "af761acfe3a1e3dcfa31d585004f5704bd67435e",
+        "cd8795b44825194743f7ab70f4423b2f3cddc89b",
+        "240bdb12d9aa1f5d6a0bf457573817e62f5d7677",
+        "b08034c03973097b7c791e8ddd3740ea259f90a3",
+        "c36d2c2ecf582f313710fcc44f0f40c6840ca91c"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-02-证据认证与来源登记架构.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "df4833351a55599c6cffd1bc3009f59712cbb742",
+        "e96f01a34657bcea1f4dfee4b6826cb0e1f5d24d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "87044740e036a5f3b45238fdde4704efd6e9434b",
+        "b16a7ee8ef237be4f7e7931ccac97cd128b367db"
+      ]
+    },
+    {
+      "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "0f22ec4642ef5b5812356a8786f1a0c772b24b65",
+        "ff4472d04ceba90e5ce3488536ff428e2e5c2296"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "48024c587aad2f6ac93b2801ae18e988472287ef",
+        "dfca7e3a1569f53099841c2518302cacfc57b368"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+      "stage": "I3",
+      "commit_count": 3,
+      "commits": [
+        "0c912af05bbc5482193f1c6da2f57aae4d970ea9",
+        "ead6515205b8607098c978c03897090a4f6ac8b3",
+        "c170281b427fe908863fd1cab0c27c5148d38f3c"
+      ]
+    },
+    {
+      "path": ".github/workflows/i3-oracle-tests.yml",
+      "stage": "I3",
+      "commit_count": 8,
+      "commits": [
+        "eb031c6f1eea7bde7235ec7c203e9a2abe7a32c5",
+        "09b8472dddc2832fe9cdc2e7d38b253a303de14a",
+        "232f926d06131319497c6ab92f21ac8c1d2a4e9e",
+        "05ae9c835c1407db3806f69cb1009814f44a646b",
+        "2d6900da70ad26d587f7fa327d5d10d7b65fe2cb",
+        "e3dd9ab85a32efb837eb24ff32d18fb5759c30a5",
+        "503eca6a561d269931f8da2fcea39748a233771e",
+        "d9d70e5150f8438a1ded50ac4a2e884b1096055d"
+      ]
+    },
+    {
+      "path": "tests/test_introspection_oracle_mutability_poc.py",
+      "stage": "I3",
+      "commit_count": 4,
+      "commits": [
+        "41a0494a96ccf10034d57ecd720d4f4c10395a7c",
+        "dbf8085d49c9454f8f77b2568d821d51eedf12f9",
+        "408f15687f085867c1ce478948cf3d6a2ca19d01",
+        "9e4d75270bca2d2df04ad0a956e3b6223b0edeb1"
+      ]
+    },
+    {
+      "path": "tests/vectors/canonical-receipt-v1.json",
+      "stage": "I3",
+      "commit_count": 7,
+      "commits": [
+        "067ea4f679b106d050f58543039f857b356850bf",
+        "c50d4969147e88e9c000e89b8c0da63f315a294a",
+        "09e99c07b328bf6fa3740304fd8208d11804c0d4",
+        "6f67168226033273b10b6cb818d5c3645af73c6b",
+        "292099924b4b94ddfdc128d7a7b07071891d396a",
+        "978f321be99859429bfa97e5ecc4bd11a5176c60",
+        "c39bee539cea49bac33f9fecd70e9390b9fd6fba"
+      ]
+    },
+    {
+      "path": "tests/test_canonical_receipt_vectors.py",
+      "stage": "I3",
+      "commit_count": 8,
+      "commits": [
+        "de65dbda6e77912b7cfbea942ae8831a5ab0b9a8",
+        "65da4582c79e6edf80e406ee394a9392acfc8360",
+        "ae5aba197bcd7e777bd1ec7863b89fcde639c895",
+        "88a3a0f30940375e814a3e3450a6ab2a05aa2139",
+        "f552d2de19f3ed32daa4fa679d8695966f24cd0e",
+        "c41e2c134da74b709dcb286040105ef89573d211",
+        "4bcf47f6054c8ebc0e6735f0c63812b97fbcb439",
+        "b8b013065bdbeeb3c682220021f83fe54d4dece3"
+      ]
+    },
+    {
+      "path": "scripts/verify_jcs_vectors_python.py",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "f02b5fe4358a73560b607c6e295a653933c5d709",
+        "c0c8480ed3daa8730ebcbb182ec1f6b06a978828"
+      ]
+    },
+    {
+      "path": "scripts/verify_jcs_vectors_node.js",
+      "stage": "I3",
+      "commit_count": 3,
+      "commits": [
+        "ed50689ad8d6be8e9f312fd445f5696ff6b5f30b",
+        "e7c91fa7f0df8786346c03cdb037c68a192e9096",
+        "6bbe3fa088c5aeb63117e23d60ebd02c11466e7d"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "340d9bc2d3727858a2b4bf8a2cbb59322fae008d",
+        "2bb95e08ffda03894d78852608736ce8e5095eb9"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "56ef71b871d838bf1ec28b16b68efb445c2d5638",
+        "e6e72783556e2604e8ba83d20bae89b617133b37"
+      ]
+    },
+    {
+      "path": "tests/test_oracle_revocation_attacks.py",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "589644e28248fbeed27911ef0144f60d6c2553ad",
+        "2533cea2e3f4ad0b01790f8ed517db0ed71327bc"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.40-撤销并发事件缺口旧缓存与Verdict竞态内存模型攻击测试.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "fcbc3d97fe3374a3fcd636654c9f1b5e0ad7a145",
+        "36710fccb9a1a18fe4f66d873f86f73695904a09"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.41-持久化撤销注册表适配器契约与崩溃恢复验收边界.md",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "170a3c7fb8d328d11052ba5bef53cf17f1c802e6",
+        "3867cba1c1f2188f7513ecefc93071de7dae7d3a"
+      ]
+    },
+    {
+      "path": "reports/v0.4-I3-B3.5.3-traceability-T01-T54-PT17-PT24.json",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "46758dc5b101cd3664fa9032e17c7b4ff3da8742",
+        "87d8bf64f3f834eaec9a8d6183ea27dc1e5a9747"
+      ]
+    },
+    {
+      "path": "src/core/report_assessment.py",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "3143870ea8a01d25ee9819b22256607b58b92633",
+        "10a751f1d2cc5494cea5b81d9421a2a98993f7e9"
+      ]
+    },
+    {
+      "path": "tests/test_report_assessment.py",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "bf19af596587f4d4dab1cd41fdb60811d1657913",
+        "2ea0fd94a4bb3367ef17e3f9ece8b687f078aa53"
+      ]
+    },
+    {
+      "path": "scripts/create_i3_run_evidence.py",
+      "stage": "I3",
+      "commit_count": 5,
+      "commits": [
+        "9c0a6f7a0b64ed2297c28549bf7157f208015bd7",
+        "321b5c0c7d6e8cb264cc74a3c7e42b29162777f4",
+        "1c2fcd9ff5219d6c9c0aab161d293fbb45165f0b",
+        "dc192b82774370a9c4e5c1355453c34a12f545ae",
+        "da8b6cb8f28c688b686d91dec955af43d4fc4645"
+      ]
+    },
+    {
+      "path": "tests/test_i3_run_evidence.py",
+      "stage": "I3",
+      "commit_count": 2,
+      "commits": [
+        "497249a4d19b7e7e29c6b14f5697748a960f7c8f",
+        "36896580ace2037db90e7b8f5ce2b1aef97e8d02"
+      ]
+    },
+    {
+      "path": "src/core/evolution_store.py",
+      "stage": "I4",
+      "commit_count": 7,
+      "commits": [
+        "0aef641b4af72e26174a2ad056609b21831339c6",
+        "f5b63e2d877d0c91f4b92c167d7cc4ae892129f1",
+        "772c3b47e9387e5fd07b643aed5f2fb12f697a47",
+        "d9b1cd4942f82b2f5b661956507174ccd27fcd40",
+        "61fa349924bc8f57401c8c7f03cb422f2b7821ad",
+        "81eee256dc9bb017387345be4692a1ec65701b37",
+        "c1fd670b9deac68dd11aff75e1e861c2c87ac36c"
+      ]
+    },
+    {
+      "path": "tests/test_evolution_store.py",
+      "stage": "I4",
+      "commit_count": 5,
+      "commits": [
+        "6397e2b923f835382db13b4990ae6af979fa9f83",
+        "b5766f4e21ffa90da2dfbf1fa264c339a910eeb4",
+        "1c085742e0b6effc72ea5da399acbef2fa2eabeb",
+        "d399b66fdac11174c2ab1d084991a54a96ff1574",
+        "493d37f7ebbad9ca25ebbd30b41ab78ed24bc3a0"
+      ]
+    },
+    {
+      "path": "src/core/experience_pipeline.py",
+      "stage": "I5",
+      "commit_count": 2,
+      "commits": [
+        "b5f24f6dcfca19c82c5c857db6da4c56acd86ea4",
+        "2dde3aafd8f394c438546afddc01bd59e4745ca6"
+      ]
+    },
+    {
+      "path": "tests/test_experience_pipeline.py",
+      "stage": "I5",
+      "commit_count": 2,
+      "commits": [
+        "a2a9d29ebae2bee0b07980d58c5a677a847d4f25",
+        "6b5afb64682efb11e85490d086ded4995fc7cf2b"
+      ]
+    }
+  ],
+  "multi_stage_commits": []
 }
