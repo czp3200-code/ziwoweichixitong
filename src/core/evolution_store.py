@@ -102,7 +102,7 @@ class EvolutionStore:
             )
         except FileNotFoundError:
             raise
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeError, ValueError) as exc:
             raise StoreCorruption(f"cannot read {path}: {exc}") from exc
         if not isinstance(value, dict):
             raise StoreCorruption(f"expected JSON object in {path}")
