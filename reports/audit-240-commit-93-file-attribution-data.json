@@ -1993,6 +1993,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "1e47b6c91a41e7ed72de7478f69c7adc1609b0ec",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.34-验证器回调期间全部证据字段变异回归覆盖.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "8ac24aac899e4d136b1d233b95b03dcbfdc0dab3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "cd8795b44825194743f7ab70f4423b2f3cddc89b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "21ceb19e4f2952b5257e4459cb061b75b73512c2",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.35-验证器回调跨候选证据变异隔离修复.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "8145e6993d10da1653778ddc18eea48a279f78b2",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "240bdb12d9aa1f5d6a0bf457573817e62f5d7677",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1219aa6ada9a2bda744aec849d1368ff7cedc186",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b08034c03973097b7c791e8ddd3740ea259f90a3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
