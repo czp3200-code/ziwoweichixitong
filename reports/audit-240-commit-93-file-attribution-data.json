@@ -2473,6 +2473,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "503eca6a561d269931f8da2fcea39748a233771e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "d9d70e5150f8438a1ded50ac4a2e884b1096055d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "36896580ace2037db90e7b8f5ce2b1aef97e8d02",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "dc192b82774370a9c4e5c1355453c34a12f545ae",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/create_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "da8b6cb8f28c688b686d91dec955af43d4fc4645",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/create_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4abcd481c90a8fa6189192665ab94e3713d1bc3e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-C3-GitHub运行身份与Artifact签名证据验收报告.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "263f26066b14af5bf96a566dcef3bc7b77d7ecda",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-C4-最终双向追踪矩阵.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6c7de7d9425b0fc767c4e9dfcc468527ceac07ee",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-C4-最终收官审计报告.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
