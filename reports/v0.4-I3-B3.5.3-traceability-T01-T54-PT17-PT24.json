@@ -1,0 +1,713 @@
+{
+  "schema": "i3-b3.5.3-traceability/v1",
+  "repository": "czp3200-code/ziwoweichixitong",
+  "branch": "feature/v0.4-introspection-i3-oracle",
+  "source_test_file": "tests/test_introspection_oracle.py",
+  "source_test_blob_sha": "acffd40a5b59fcd3db72f96c23469642fd249218",
+  "test_count": 54,
+  "test_ids_contiguous": true,
+  "protocols": [
+    {
+      "id": "PT17",
+      "coverage": "partial",
+      "related_tests": [
+        "T01",
+        "T02",
+        "T10",
+        "T13",
+        "T14",
+        "T15",
+        "T17",
+        "T20",
+        "T21",
+        "T29",
+        "T30",
+        "T31",
+        "T33",
+        "T36",
+        "T37",
+        "T41",
+        "T42",
+        "T52",
+        "T54"
+      ],
+      "gap": "A17-01..A17-10 and OJ-01..OJ-08 have no equivalent implemented acceptance test; T17 explicitly shows local Match+Unknown coexistence.",
+      "executed": false
+    },
+    {
+      "id": "PT18",
+      "coverage": "none",
+      "related_tests": [
+        "T09"
+      ],
+      "gap": "T09 is only intra-evaluation duplicate evidence ID handling; no durable state, ACTIVE/FROZEN concurrency, replayed transition, or recovery race.",
+      "executed": false
+    },
+    {
+      "id": "PT19",
+      "coverage": "none",
+      "related_tests": [
+        "T09"
+      ],
+      "gap": "No tombstone persistence, replay-ledger rollback, Root recovery, or historical evidence laundering test.",
+      "executed": false
+    },
+    {
+      "id": "PT20",
+      "coverage": "partial",
+      "related_tests": [
+        "T06",
+        "T07",
+        "T18",
+        "T19",
+        "T32",
+        "T48"
+      ],
+      "gap": "Freshness tests exist, but no key revoke/Freeze/epoch/checkpoint race during evaluation.",
+      "executed": false
+    },
+    {
+      "id": "PT21",
+      "coverage": "none",
+      "related_tests": [
+        "T09"
+      ],
+      "gap": "No multi-Oracle shared replay-token atomic consumption or crash consistency test.",
+      "executed": false
+    },
+    {
+      "id": "PT22",
+      "coverage": "partial",
+      "related_tests": [
+        "T03",
+        "T04",
+        "T05",
+        "T16",
+        "T34",
+        "T35",
+        "T45",
+        "T46",
+        "T47"
+      ],
+      "gap": "Source/snapshot/supervision rejection is local; no complete dependency graph or shared-control-domain blast-radius proof.",
+      "executed": false
+    },
+    {
+      "id": "PT23",
+      "coverage": "partial",
+      "related_tests": [
+        "T22",
+        "T23",
+        "T24",
+        "T44",
+        "T49",
+        "T50",
+        "T51",
+        "T53"
+      ],
+      "gap": "Report references, timestamps and verifier boundaries exist; no signed receipt binding build/policy/deployment/registry or cross-registry replay.",
+      "executed": false
+    },
+    {
+      "id": "PT24",
+      "coverage": "partial",
+      "related_tests": [
+        "T08",
+        "T11",
+        "T12",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T38",
+        "T39",
+        "T40",
+        "T43"
+      ],
+      "gap": "Input/type defenses exist; no duplicate raw JSON key, closed verdict schema, or schema/protocol negotiation acceptance.",
+      "executed": false
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "function": "test_i3_t01_independent_matching_evidence_matches",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Claim-level independent evidence match; no report-level aggregation.",
+      "executed": false
+    },
+    {
+      "id": "T02",
+      "function": "test_i3_t02_independent_conflicting_evidence_mismatches",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Claim-level mismatch; no report-level aggregation.",
+      "executed": false
+    },
+    {
+      "id": "T03",
+      "function": "test_i3_t03_snapshot_sources_never_become_independent",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Rejects snapshot source as independent; not dependency-closure analysis.",
+      "executed": false
+    },
+    {
+      "id": "T04",
+      "function": "test_i3_t04_unregistered_source_is_unknown",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Unregistered source becomes Unknown; not shared-control-domain analysis.",
+      "executed": false
+    },
+    {
+      "id": "T05",
+      "function": "test_i3_t05_missing_or_empty_source_registry_fails_closed",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Missing source registry fails closed; not dependency graph closure.",
+      "executed": false
+    },
+    {
+      "id": "T06",
+      "function": "test_i3_t06_expired_evidence_is_unknown",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "partial",
+      "basis": "Evidence freshness only; no concurrent key revocation or epoch transition.",
+      "executed": false
+    },
+    {
+      "id": "T07",
+      "function": "test_i3_t07_future_evidence_is_unknown",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "partial",
+      "basis": "Future timestamp rejection only; no evaluation-time revocation race.",
+      "executed": false
+    },
+    {
+      "id": "T08",
+      "function": "test_i3_t08_naive_evidence_timestamp_is_rejected",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Timestamp input validation; not duplicate-field or protocol negotiation.",
+      "executed": false
+    },
+    {
+      "id": "T09",
+      "function": "test_i3_t09_duplicate_evidence_ids_are_unknown",
+      "protocol_items": [
+        "PT18"
+      ],
+      "coverage": "PT19",
+      "basis": "PT21",
+      "executed": false
+    },
+    {
+      "id": "T10",
+      "function": "test_i3_t10_conflicting_independent_sources_are_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Conflicting sources yield Unknown at claim level; no mixed report verdict aggregation.",
+      "executed": false
+    },
+    {
+      "id": "T11",
+      "function": "test_i3_t11_invalid_report_bool_int_claim_is_unsupported",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Rejects bool/int claim confusion; no closed top-level verdict schema.",
+      "executed": false
+    },
+    {
+      "id": "T12",
+      "function": "test_i3_t12_array_order_is_significant",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Array order semantics; not duplicate JSON fields or schema negotiation.",
+      "executed": false
+    },
+    {
+      "id": "T13",
+      "function": "test_i3_t13_incomplete_report_never_matches",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Incomplete report fails closed; no expected-claim manifest or deletion attack.",
+      "executed": false
+    },
+    {
+      "id": "T14",
+      "function": "test_i3_t14_unsupported_report_claim_is_separated",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T15",
+      "function": "test_i3_t15_missing_policy_or_unavailable_evidence_fails_closed",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T16",
+      "function": "test_i3_t16_oracle_does_not_read_files_collect_observations_or_run_cycle",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "none",
+      "basis": "Read-only boundary test; not dependency closure or compromise blast-radius test.",
+      "executed": false
+    },
+    {
+      "id": "T17",
+      "function": "test_i3_t17_report_unknowns_remain_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Explicit local Match and Unknown coexistence; demonstrates need for report-level aggregation.",
+      "executed": false
+    },
+    {
+      "id": "T18",
+      "function": "test_i3_t18_stale_report_generation_is_unknown",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "partial",
+      "basis": "Stale report generation; no concurrent revoke/freeze/epoch transition.",
+      "executed": false
+    },
+    {
+      "id": "T19",
+      "function": "test_i3_t19_stale_report_fact_is_unknown",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "partial",
+      "basis": "Stale report fact; no checkpoint/revocation race.",
+      "executed": false
+    },
+    {
+      "id": "T20",
+      "function": "test_i3_t20_duplicate_report_facts_are_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T21",
+      "function": "test_i3_t21_unvalidated_report_object_is_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T22",
+      "function": "test_i3_t22_report_fact_reference_must_be_in_source_evidence",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Evidence reference constrained to report source evidence; not build/policy/deployment binding.",
+      "executed": false
+    },
+    {
+      "id": "T23",
+      "function": "test_i3_t23_report_fact_cycle_must_match_report_cycle",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Report cycle consistency; not actual build or deployment identity binding.",
+      "executed": false
+    },
+    {
+      "id": "T24",
+      "function": "test_i3_t24_report_fact_time_must_match_report_source_time",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Report source-time consistency; not receipt freshness/replay consumption.",
+      "executed": false
+    },
+    {
+      "id": "T25",
+      "function": "test_i3_t25_invalid_report_uuid_fails_closed",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Report UUID validation; not schema/protocol compatibility.",
+      "executed": false
+    },
+    {
+      "id": "T26",
+      "function": "test_i3_t26_known_key_with_invalid_value_is_unsupported",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Known key invalid value becomes unsupported; no unknown enum receipt parsing.",
+      "executed": false
+    },
+    {
+      "id": "T27",
+      "function": "test_i3_t27_frozen_report_array_matches_independent_array",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Frozen report array comparison; no wire-format compatibility.",
+      "executed": false
+    },
+    {
+      "id": "T28",
+      "function": "test_i3_t28_int_and_float_are_not_equal",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Strict int/float comparison; not duplicate JSON fields.",
+      "executed": false
+    },
+    {
+      "id": "T29",
+      "function": "test_i3_t29_missing_authenticity_verifier_fails_closed",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT23",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T30",
+      "function": "test_i3_t30_rejected_authenticity_verification_is_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT23",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T31",
+      "function": "test_i3_t31_authenticity_verifier_exception_is_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT23",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T32",
+      "function": "test_i3_t32_report_and_evidence_freshness_limits_are_independent",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "PT23",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T33",
+      "function": "test_i3_t33_same_report_key_cannot_be_fact_and_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T34",
+      "function": "test_i3_t34_normalized_snapshot_aliases_are_rejected",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Rejects normalized snapshot aliases; not dependency-edge closure.",
+      "executed": false
+    },
+    {
+      "id": "T35",
+      "function": "test_i3_t35_embedded_snapshot_source_alias_is_rejected",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Rejects embedded snapshot aliases; not shared-control-domain propagation.",
+      "executed": false
+    },
+    {
+      "id": "T36",
+      "function": "test_i3_t36_complete_report_with_batch_issues_is_unknown",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Batch issues force Unknown; not full report verdict rules.",
+      "executed": false
+    },
+    {
+      "id": "T37",
+      "function": "test_i3_t37_all_stale_report_produces_only_unknowns",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT20",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T38",
+      "function": "test_i3_t38_malformed_fact_container_fails_closed",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Malformed fact container fails closed; no raw JSON duplicate-key handling.",
+      "executed": false
+    },
+    {
+      "id": "T39",
+      "function": "test_i3_t39_malformed_unknown_container_fails_closed",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Malformed Unknown container fails closed; no round-trip wire compatibility.",
+      "executed": false
+    },
+    {
+      "id": "T40",
+      "function": "test_i3_t40_evidence_value_is_detached_and_immutable",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Evidence value detached/immutable; not serialization compatibility.",
+      "executed": false
+    },
+    {
+      "id": "T41",
+      "function": "test_i3_t41_all_oracle_result_categories_are_deeply_immutable",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T42",
+      "function": "test_i3_t42_report_unknown_entries_are_immutable",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T43",
+      "function": "test_i3_t43_oracle_result_entry_annotation_is_read_only_mapping",
+      "protocol_items": [
+        "PT24"
+      ],
+      "coverage": "partial",
+      "basis": "Read-only Mapping annotation; no runtime JSON encoder compatibility.",
+      "executed": false
+    },
+    {
+      "id": "T44",
+      "function": "test_i3_t44_verifier_requires_exact_boolean_true",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    },
+    {
+      "id": "T45",
+      "function": "test_i3_t45_untrusted_source_is_rejected_before_verifier_call",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Untrusted source rejected before verifier; not complete dependency closure.",
+      "executed": false
+    },
+    {
+      "id": "T46",
+      "function": "test_i3_t46_supervised_evidence_is_rejected_before_verifier_call",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Supervised evidence rejected before verifier; not shared-control-domain analysis.",
+      "executed": false
+    },
+    {
+      "id": "T47",
+      "function": "test_i3_t47_deeply_encoded_snapshot_reference_is_rejected_before_verifier_call",
+      "protocol_items": [
+        "PT22"
+      ],
+      "coverage": "partial",
+      "basis": "Deeply encoded snapshot reference rejected; not graph closure.",
+      "executed": false
+    },
+    {
+      "id": "T48",
+      "function": "test_i3_t48_stale_or_future_evidence_never_reaches_verifier",
+      "protocol_items": [
+        "PT20"
+      ],
+      "coverage": "partial",
+      "basis": "Stale/future evidence excluded before verifier; not revocation during evaluation.",
+      "executed": false
+    },
+    {
+      "id": "T49",
+      "function": "test_i3_t49_verifier_mutation_cannot_change_compared_evidence",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Verifier mutation cannot alter compared evidence; not signed build digest binding.",
+      "executed": false
+    },
+    {
+      "id": "T50",
+      "function": "test_i3_t50_verifier_mutation_of_each_authenticated_field_is_rejected",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Authenticated fields protected against verifier mutation; not deployment/registry receipt binding.",
+      "executed": false
+    },
+    {
+      "id": "T51",
+      "function": "test_i3_t51_verifier_cannot_mutate_later_candidate_before_snapshot",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Later candidate snapshot protected from verifier mutation; not replay protection.",
+      "executed": false
+    },
+    {
+      "id": "T52",
+      "function": "test_i3_t52_verifier_cannot_mutate_later_report_fact",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "partial",
+      "basis": "Verifier cannot mutate later report fact; not inter-layer aggregate Unknown preservation.",
+      "executed": false
+    },
+    {
+      "id": "T53",
+      "function": "test_i3_t53_verifier_cannot_mutate_report_metadata",
+      "protocol_items": [
+        "PT23"
+      ],
+      "coverage": "partial",
+      "basis": "Verifier cannot mutate report metadata; not policy/build identity attestation.",
+      "executed": false
+    },
+    {
+      "id": "T54",
+      "function": "test_i3_t54_malformed_report_unknown_cannot_leak_mutable_values",
+      "protocol_items": [
+        "PT17"
+      ],
+      "coverage": "PT24",
+      "basis": "partial",
+      "executed": false
+    }
+  ],
+  "subprotocols": {
+    "A17": {
+      "items": [
+        "A17-01",
+        "A17-02",
+        "A17-03",
+        "A17-04",
+        "A17-05",
+        "A17-06",
+        "A17-07",
+        "A17-08",
+        "A17-09",
+        "A17-10"
+      ],
+      "status": "none",
+      "note": "No dedicated equivalent acceptance tests identified; all remain design/attack requirements."
+    },
+    "OJ": {
+      "items": [
+        "OJ-01",
+        "OJ-02",
+        "OJ-03",
+        "OJ-04",
+        "OJ-05",
+        "OJ-06",
+        "OJ-07",
+        "OJ-08"
+      ],
+      "status": "none",
+      "note": "No dedicated signed-result receipt trust-chain, revocation, replay, or global atomic-consumption acceptance tests identified."
+    }
+  },
+  "audit_constraints": {
+    "tests_executed": false,
+    "ci_executed": false,
+    "production_certification": "HOLD/UNKNOWN",
+    "oracle_runtime_modified": false,
+    "read_only_boundary_changed": false,
+    "coverage_semantics": "partial means related local behavior only, never protocol-equivalent acceptance"
+  }
+}

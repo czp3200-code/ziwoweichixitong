@@ -1,0 +1,228 @@
+{
+  "profile_id": "maxhermes-i3-jcs-safe-v1",
+  "status": "proposal-vectors-not-runtime-conformance",
+  "domain_prefix_utf8_hex": "4d41584845524d45532d49332d43414e4f4e4943414c2d5245434549505400763100",
+  "golden_vectors": [
+    {
+      "id": "G-001-object-key-order",
+      "input_utf8": "{\"b\":2,\"a\":1}",
+      "canonical_utf8": "{\"a\":1,\"b\":2}",
+      "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+      "signing_input_sha256": "41f584a507274a3ae322601ce4a58e7c924550f036af619a142a5039c8a1af16",
+      "notes": "ASCII keys; confirms order-independent object member serialization."
+    },
+    {
+      "id": "G-002-unicode-nfc-codepoints",
+      "input_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8_hex": "7b2273223a22c3a9227d",
+      "signing_input_sha256": "78416d810a2cebe1b549e52ae818cfaba4d093de1ca117287c28a9a85c9f0ec0",
+      "notes": "U+00E9; no Unicode normalization."
+    },
+    {
+      "id": "G-003-unicode-nfd-codepoints",
+      "input_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8": "{\"s\":\"é\"}",
+      "canonical_utf8_hex": "7b2273223a2265cc81227d",
+      "signing_input_sha256": "5eadca15829c14f460b4fa1bd2a7bced12f2864ddc4265520aea9e67773ef7ec",
+      "notes": "U+0065 U+0301; must remain distinct from G-002."
+    },
+    {
+      "id": "G-004-explicit-null",
+      "input_utf8": "{\"x\":null}",
+      "canonical_utf8": "{\"x\":null}",
+      "canonical_utf8_hex": "7b2278223a6e756c6c7d",
+      "signing_input_sha256": "2e241ca25d4a59a8122e2f2bdef5078a50d813f5f6c884f66a6fee0037470f7d",
+      "notes": "Explicit null remains present; schema-required absence is a separate rejection."
+    },
+    {
+      "id": "G-005-array-order-12",
+      "input_utf8": "{\"x\":[1,2]}",
+      "canonical_utf8": "{\"x\":[1,2]}",
+      "canonical_utf8_hex": "7b2278223a5b312c325d7d",
+      "signing_input_sha256": "98755097777834c5a9d79811998f0e7ff4b3c1c3edc3fefce16f6b8bd63821da",
+      "notes": "Array order is significant."
+    },
+    {
+      "id": "G-006-array-order-21",
+      "input_utf8": "{\"x\":[2,1]}",
+      "canonical_utf8": "{\"x\":[2,1]}",
+      "canonical_utf8_hex": "7b2278223a5b322c315d7d",
+      "signing_input_sha256": "9c81e833b82ad2e2e138db53c7aec3d9847db76b2859806ec30309bacdf40b6b",
+      "notes": "Swapping array elements changes the digest."
+    },
+    {
+      "id": "G-007-safe-integer-upper-bound",
+      "input_utf8": "{\"n\":9007199254740991}",
+      "canonical_utf8": "{\"n\":9007199254740991}",
+      "canonical_utf8_hex": "7b226e223a393030373139393235343734303939317d",
+      "signing_input_sha256": "66344e4dc7cb81391391ff74953b73b21d26338e8f60290494a760210ae1f589",
+      "notes": "Largest positive IEEE-754 safe integer; no floating-point conversion."
+    },
+    {
+      "id": "G-008-negative-zero-profile-normalization",
+      "input_utf8": "{\"n\":-0}",
+      "canonical_utf8": "{\"n\":0}",
+      "canonical_utf8_hex": "7b226e223a307d",
+      "signing_input_sha256": "8a75b271de1bd650f6502a8dff5505cdf347d2611cf462df9e658b7ffd813fd6",
+      "notes": "Expected JCS serialization of negative zero is 0; digest independently checked over the exact canonical UTF-8 bytes."
+    },
+    {
+      "id": "G-009-utf16-property-sort-boundary",
+      "input_utf8": "{\"\\uE000\":\"bmp\",\"\\uD800\\uDC00\":\"supplementary\"}",
+      "canonical_utf8": "{\"𐀀\":\"supplementary\",\"\":\"bmp\"}",
+      "canonical_utf8_hex": "7b22f0908080223a22737570706c656d656e74617279222c22ee8080223a22626d70227d",
+      "signing_input_sha256": "907dd892cc96f82cda0cf7d79693f4601def027e0a438fdba56d47d0349215d7",
+      "notes": "UTF-16 code-unit ordering: U+10000 begins with D800 and sorts before U+E000. Confirmed with JavaScript UTF-16 string ordering; canonical bytes and digest recomputed with Node.js."
+    },
+    {
+      "id": "G-010-rfc8785-number-serialization-sample",
+      "input_utf8": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001]}",
+      "canonical_utf8": "{\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27]}",
+      "canonical_utf8_hex": "7b226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d7d",
+      "signing_input_sha256": "19860dd44c19e969da32dac5c60ee3854bc235ec1f1c7aed69d3c296526b8831",
+      "notes": "Canonical numeric spellings match RFC 8785 Section 3.2.2.3 worked example; bytes and domain-separated digest recomputed with Node.js."
+    },
+    {
+      "id": "G-011-min-positive-binary64",
+      "input_utf8": "{\"n\":5e-324}",
+      "canonical_utf8": "{\"n\":5e-324}",
+      "canonical_utf8_hex": "7b226e223a35652d3332347d",
+      "signing_input_sha256": "15b3c295516e4b68712651f1fd1788920051c025918ab69041ddce470ca20e65",
+      "notes": "RFC 8785 Appendix B minimum positive binary64 value."
+    },
+    {
+      "id": "G-012-min-negative-binary64",
+      "input_utf8": "{\"n\":-5e-324}",
+      "canonical_utf8": "{\"n\":-5e-324}",
+      "canonical_utf8_hex": "7b226e223a2d35652d3332347d",
+      "signing_input_sha256": "950bedc1174e68c8e6253d67e13003f02c3e57249130b0d0cafc897c41f2af37",
+      "notes": "RFC 8785 Appendix B minimum negative binary64 value."
+    },
+    {
+      "id": "G-013-max-positive-binary64",
+      "input_utf8": "{\"n\":1.7976931348623157e+308}",
+      "canonical_utf8": "{\"n\":1.7976931348623157e+308}",
+      "canonical_utf8_hex": "7b226e223a312e37393736393331333438363233313537652b3330387d",
+      "signing_input_sha256": "3ffc3558a805e600c80f77503a33c00e8f6bbdc32553510021f8976e0bb7e55a",
+      "notes": "RFC 8785 Appendix B maximum finite positive binary64 value."
+    },
+    {
+      "id": "G-014-max-negative-binary64",
+      "input_utf8": "{\"n\":-1.7976931348623157e+308}",
+      "canonical_utf8": "{\"n\":-1.7976931348623157e+308}",
+      "canonical_utf8_hex": "7b226e223a2d312e37393736393331333438363233313537652b3330387d",
+      "signing_input_sha256": "8b979743d6a53066d70743ef56874c3bf8f322b948249d35727dc3c1ec5c297e",
+      "notes": "RFC 8785 Appendix B maximum finite negative binary64 value."
+    },
+    {
+      "id": "G-015-neighbor-below-1e23",
+      "input_utf8": "{\"n\":9.999999999999997e+22}",
+      "canonical_utf8": "{\"n\":9.999999999999997e+22}",
+      "canonical_utf8_hex": "7b226e223a392e393939393939393939393939393937652b32327d",
+      "signing_input_sha256": "3b629dd8694aef9343f41ec6d4e4bb01acb2337c3d03e37f75c3e52a1a9bddb6",
+      "notes": "RFC 8785 Appendix B adjacent representable value below 1e+23."
+    },
+    {
+      "id": "G-016-exact-1e23",
+      "input_utf8": "{\"n\":1e+23}",
+      "canonical_utf8": "{\"n\":1e+23}",
+      "canonical_utf8_hex": "7b226e223a31652b32337d",
+      "signing_input_sha256": "ccc4ffc1b5a8ba86d1ee2b842ece2542f8ced487678a5a3d31d2dac632686b3b",
+      "notes": "RFC 8785 Appendix B serialization boundary at 1e+23."
+    },
+    {
+      "id": "G-017-neighbor-above-1e23",
+      "input_utf8": "{\"n\":1.0000000000000001e+23}",
+      "canonical_utf8": "{\"n\":1.0000000000000001e+23}",
+      "canonical_utf8_hex": "7b226e223a312e30303030303030303030303030303031652b32337d",
+      "signing_input_sha256": "100aa9866efebb2d02bea28302be596a2ab3f59d96001383a6a81412fb1ab247",
+      "notes": "RFC 8785 Appendix B adjacent representable value above 1e+23."
+    },
+    {
+      "id": "G-018-neighbor-below-1e-6",
+      "input_utf8": "{\"n\":9.999999999999997e-7}",
+      "canonical_utf8": "{\"n\":9.999999999999997e-7}",
+      "canonical_utf8_hex": "7b226e223a392e393939393939393939393939393937652d377d",
+      "signing_input_sha256": "b32c5445c51554ca13d73d56cabf4812ed7f5725ba56be3838a028bffa15e847",
+      "notes": "RFC 8785 Appendix B adjacent value below the fixed-decimal 1e-6 threshold."
+    },
+    {
+      "id": "G-019-at-1e-6",
+      "input_utf8": "{\"n\":0.000001}",
+      "canonical_utf8": "{\"n\":0.000001}",
+      "canonical_utf8_hex": "7b226e223a302e3030303030317d",
+      "signing_input_sha256": "5d82663696416ae039fc91e9f9529e212c5e4c59628af32ac7340b572c22c25b",
+      "notes": "RFC 8785 Appendix B fixed-decimal representation at 1e-6."
+    },
+    {
+      "id": "G-020-round-to-even",
+      "input_utf8": "{\"n\":1424953923781206.2}",
+      "canonical_utf8": "{\"n\":1424953923781206.2}",
+      "canonical_utf8_hex": "7b226e223a313432343935333932333738313230362e327d",
+      "signing_input_sha256": "7e2dbc5fd2079c0d1bdf35766ac7084e9a2b44fa4fa2d9d06a7c624a1617d358",
+      "notes": "RFC 8785 Appendix B round-to-even sample."
+    }
+  ],
+  "negative_vectors": [
+    {
+      "id": "N-001-duplicate-key-same-value",
+      "input_utf8": "{\"a\":1,\"a\":1}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
+    },
+    {
+      "id": "N-002-duplicate-key-different-value",
+      "input_utf8": "{\"a\":1,\"a\":2}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
+    },
+    {
+      "id": "N-003-unsafe-integer",
+      "input_utf8": "{\"n\":9007199254740992}",
+      "expected": "REJECT_NUMBER_OUT_OF_PROFILE"
+    },
+    {
+      "id": "N-004-nan",
+      "input_utf8": "{\"n\":NaN}",
+      "expected": "REJECT_NON_JSON_NUMBER"
+    },
+    {
+      "id": "N-005-positive-infinity",
+      "input_utf8": "{\"n\":Infinity}",
+      "expected": "REJECT_NON_JSON_NUMBER"
+    },
+    {
+      "id": "N-006-unknown-member",
+      "input_utf8": "{\"receipt_schema_version\":1,\"unexpected\":true}",
+      "expected": "REJECT_UNKNOWN_MEMBER"
+    },
+    {
+      "id": "N-007-invalid-utf8",
+      "input_utf8_hex": "7b2273223a22ff227d",
+      "expected": "REJECT_INVALID_UTF8"
+    },
+    {
+      "id": "N-008-unpaired-surrogate",
+      "input_utf8": "{\"s\":\"\\ud800\"}",
+      "expected": "REJECT_INVALID_UNICODE_SCALAR"
+    },
+    {
+      "id": "N-009-duplicate-key-escaped-equivalent",
+      "input_utf8": "{\"a\":1,\"\\u0061\":2}",
+      "expected": "REJECT_DUPLICATE_MEMBER"
+    },
+    {
+      "id": "N-010-excessive-nesting",
+      "input_utf8": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "expected": "REJECT_MAX_NESTING_DEPTH"
+    }
+  ],
+  "verification_notes": [
+    "The listed SHA-256 values cover domain_prefix || canonical_utf8 bytes.",
+    "G-001 through G-007 are restricted JSON cases; their expected encodings and digests are test fixtures, not cross-language JCS conformance evidence.",
+    "G-008 through G-010 were boundedly checked using Node.js V8 ECMAScript JSON.stringify behavior, UTF-16 property-name sorting, and Node.js crypto SHA-256. This is not a full JCS library certification.",
+    "G-010 reproduces the RFC 8785 Section 3.2.2.3 numeric example; it does not cover all binary64 boundaries.",
+    "Negative vectors specify profile/parser rejection expectations. Duplicate member names must be rejected from raw JSON before conversion to a normal map.",
+    "The vector corpus is data only; it does not implement a canonicalizer, signature verifier, trust registry, or replay protection.",
+    "G-011 through G-020 reproduce selected finite binary64 edge samples from RFC 8785 Appendix B using decimal/exponent JSON tokens so both implementations parse the values as binary64 numbers; integer-only Appendix B rows outside the proposed safe-integer input profile are intentionally not admitted as profile Golden vectors."
+  ]
+}
