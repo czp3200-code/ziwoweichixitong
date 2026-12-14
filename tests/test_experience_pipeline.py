@@ -34,7 +34,9 @@ class ExperiencePipelineTests(unittest.TestCase):
         values.update(overrides)
         return capture_experience(self.store, **values)
 
-    def candidate(self, experience_id):
+    def candidate(self, experience_id, evidence_refs=None):
+        if evidence_refs is None:
+            evidence_refs = ["review://candidate/1"]
         return propose_skill_candidate(
             self.store,
             experience_id=experience_id,
@@ -43,7 +45,7 @@ class ExperiencePipelineTests(unittest.TestCase):
             preconditions=["repository checked out"],
             steps=["capture exact error", "inspect dependency state", "rerun focused tests"],
             failure_modes=["network dependency unavailable"],
-            evidence_refs=["review://candidate/1"],
+            evidence_refs=evidence_refs,
             applicability=["same repository"],
             exclusions=["production deployment"],
         )
@@ -81,7 +83,7 @@ class ExperiencePipelineTests(unittest.TestCase):
     def test_candidate_without_source_or_new_evidence_is_rejected(self):
         experience = self.capture(evidence_refs=[])
         with self.assertRaises(ExperienceValidationError):
-            self.candidate(experience["experience_id"])
+            self.candidate(experience["experience_id"], evidence_refs=[])
 
     def test_invalid_source_type_is_rejected(self):
         with self.assertRaises(ExperienceValidationError):
