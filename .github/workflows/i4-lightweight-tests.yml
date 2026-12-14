@@ -1,0 +1,48 @@
+name: I4 lightweight tests
+
+on:
+  push:
+    branches:
+      - feature/v0.4-i4-lightweight
+  pull_request:
+    branches:
+      - feature/v0.4-i4-lightweight
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i4-lightweight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unittest:
+    name: unittest (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run complete unittest suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee i4-validation.log
+      - name: Upload validation log
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: i4-validation-${{ matrix.os }}
+          path: i4-validation.log
+          if-no-files-found: error
+          retention-days: 30
