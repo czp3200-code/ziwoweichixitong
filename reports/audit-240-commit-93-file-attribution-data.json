@@ -467,6 +467,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "cf732ae6ae3d7459b6901ef24b17c60eaa71e3a8",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "45f13792d874d630e055e9f4c3c4a0217a99fdee",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "abff05da002f316b9c147e3312a7fb27af4549f6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-01-源码差距审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1ef812e3c6ef3a59ba18e7149c134ec7abd1ba7b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fe628582c9a76474d97c919af0bd8480cec4f787",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fa5d507bd2582244b98ae540fea07fe2d982cc74",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-01-源码差距审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "f175a3ee062b0ae92e884cb55acddcc516186b35",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2aa639692c853aa2c49ed89441a8d8caa24cc562",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
