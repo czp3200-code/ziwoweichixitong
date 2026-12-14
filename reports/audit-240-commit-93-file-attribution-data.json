@@ -1513,6 +1513,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "292099924b4b94ddfdc128d7a7b07071891d396a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "de2471528bf6ccc7171da32c4377ca29f9a73737",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.22-AppendixB浮点边界向量双平台验证记录.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c1abfe0122bada54eacdb83c4fdc37723592d04b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.23-Oracle验证失败与Nora进化可用性边界审查.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "62b523abaf4d1e879b835af5d2002f7de0967d24",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "0c0018eba683ec174c0cda3b9624e7230afd9f27",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1a8928266931eff3923a4f71e9318740c91b5fbc",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "436b75ca01275565d03828c61d1b51d9647b0d3e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1877a430b9d53885ab0d08b64d1230e66c501585",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.24-OracleResult不可变结果契约加固记录.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
