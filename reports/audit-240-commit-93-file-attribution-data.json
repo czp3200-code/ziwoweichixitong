@@ -6554,5 +6554,63 @@
       ]
     }
   ],
-  "multi_stage_commits": []
+  "multi_stage_commits": [],
+  "approval_evidence": [
+    {
+      "stage": "I2",
+      "status": "NOT_APPROVED",
+      "evidence": [
+        "PR #2 is Draft/Open/Unmerged",
+        "GitHub formal review submissions: 0",
+        "PR conversation contains owner-authored progress notes, not independent approvals"
+      ],
+      "blockers": [
+        "Real host state/ before-after inventory, SHA256 and mtime audit remains outstanding"
+      ]
+    },
+    {
+      "stage": "I3",
+      "status": "NOT_APPROVED",
+      "evidence": [
+        "PR #3 is Draft/Open/Unmerged",
+        "GitHub formal review submissions: 0",
+        "PR conversation contains owner-authored technical/CI updates, not independent approvals"
+      ],
+      "blockers": [
+        "Production independent authenticator, trust-root, durable revocation and independent control-domain evidence are not established"
+      ]
+    },
+    {
+      "stage": "I4",
+      "status": "NOT_APPROVED",
+      "evidence": [
+        "No dedicated I4 pull request found in repository PR inventory",
+        "I4-01 report records limited implementation and dual-platform test success"
+      ],
+      "blockers": [
+        "I4 report explicitly states overall I4 is not accepted; local single-writer persistence and crash-recovery limits remain"
+      ]
+    },
+    {
+      "stage": "I5",
+      "status": "NOT_APPROVED",
+      "evidence": [
+        "No dedicated I5 pull request found in repository PR inventory",
+        "I5 overall-plan audit report explicitly says PLAN NOT YET APPROVED / IMPLEMENTATION HOLD",
+        "Nora V3.1 review record says direction acceptable but HOLD remains"
+      ],
+      "blockers": [
+        "R11 source text incomplete; V3 not frozen; no implementation authorization"
+      ]
+    }
+  ],
+  "split_risks": [
+    "I3 has the densest repeated modification history: introspection_oracle.py was touched by 34 commits and its main test file by 33; extracting only selected implementation commits risks losing paired regressions or later fixes.",
+    "I3 depends on the I2 report/consistency contract; a split must preserve the exact I2 baseline and contract compatibility.",
+    "I5 consumes the I4 EvolutionStore capability; splitting I5 without the compatible I4 implementation and tests creates an incomplete dependency.",
+    "The shared roadmap and mandatory engineering-rules file should remain visible to every resulting stage; they are not exclusively owned by one implementation stage.",
+    "The temporary I2 validation workflow was added then removed and must not be mistaken for a final deliverable.",
+    "Two commits have empty file deltas; their historical parent/message records should be retained, but no file ownership can be assigned.",
+    "No commit modifies files from multiple stage buckets under the recorded path taxonomy; this does not eliminate cross-stage dependency risk."
+  ]
 }
