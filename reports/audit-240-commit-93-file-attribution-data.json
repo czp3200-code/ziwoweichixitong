@@ -1609,6 +1609,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "c0c8480ed3daa8730ebcbb182ec1f6b06a978828",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/verify_jcs_vectors_python.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "65da4582c79e6edf80e406ee394a9392acfc8360",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6bbe3fa088c5aeb63117e23d60ebd02c11466e7d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/verify_jcs_vectors_node.js",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c4bd2d5db7cb19a73f78c4adfdd4079e4a93e88f",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.25-JCS原始JSON输入边界修正与Node双实现验证.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "978f321be99859429bfa97e5ecc4bd11a5176c60",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ae5aba197bcd7e777bd1ec7863b89fcde639c895",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c39bee539cea49bac33f9fecd70e9390b9fd6fba",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "88a3a0f30940375e814a3e3450a6ab2a05aa2139",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
