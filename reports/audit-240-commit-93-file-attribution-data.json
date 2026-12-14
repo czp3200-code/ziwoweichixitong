@@ -942,6 +942,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "7da198ab05cefd9d882e7b65ab6553a0e66bd6fd",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "cc12a6ef50a4a6415c0053216bdbb5f8a7bed0d1",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3-独立信任注册表与防回滚治理设计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "48024c587aad2f6ac93b2801ae18e988472287ef",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "dfca7e3a1569f53099841c2518302cacfc57b368",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.1-独立信任注册表对抗性复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "20d95cb8dee76c73d4dd8e03de11280b8d39ceb7",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.3-第二轮信任基础设施串谋与分布式状态复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "0c912af05bbc5482193f1c6da2f57aae4d970ea9",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1e9d6d524564bd10599e43748dec7c27eece7dee",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5-端到端信任协议候选独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ead6515205b8607098c978c03897090a4f6ac8b3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
