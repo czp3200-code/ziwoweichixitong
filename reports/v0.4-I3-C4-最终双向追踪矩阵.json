@@ -1,0 +1,1206 @@
+{
+  "matrix_schema": "i3.oracle.traceability.v2",
+  "audit_scope": {
+    "repository": "czp3200-code/ziwoweichixitong",
+    "branch": "feature/v0.4-introspection-i3-oracle",
+    "source_commit": "da8b6cb8f28c688b686d91dec955af43d4fc4645",
+    "oracle_test_path": "tests/test_introspection_oracle.py",
+    "oracle_test_blob": "acffd40a5b59fcd3db72f96c23469642fd249218",
+    "protocol_source": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+    "method": "source/test inventory plus completed GitHub Actions run/job/log and artifact/API cross-check; runtime claims are limited to cited runs; broader B3.4 protocol remains candidate, not production acceptance",
+    "audit_head_before_c4": "4abcd481c90a8fa6189192665ab94e3713d1bc3e",
+    "audit_date": "2026-12-14",
+    "c1_run": {
+      "id": 49127569700,
+      "run_number": 94,
+      "head_sha": "4b26e05366a75510c350a04382c08f8783b3f2de",
+      "platforms": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "tests_per_platform": 165,
+      "conclusion": "success"
+    },
+    "c2_run": {
+      "id": 49128231253,
+      "run_number": 98,
+      "head_sha": "2ea0fd94a4bb3367ef17e3f9ece8b687f078aa53",
+      "platforms": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "tests_per_platform": 180,
+      "conclusion": "success"
+    },
+    "c3_run": {
+      "id": 49129991514,
+      "run_number": 111,
+      "head_sha": "da8b6cb8f28c688b686d91dec955af43d4fc4645",
+      "platforms": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "tests_per_platform": 192,
+      "conclusion": "success",
+      "api_cross_check": "repository/workflow/run/attempt/commit/artifact id/name/digest and attestation verify independently checked for both platforms"
+    },
+    "c4_report_commit_run": {
+      "id": 49130327703,
+      "run_number": 112,
+      "head_sha": "4abcd481c90a8fa6189192665ab94e3713d1bc3e",
+      "platforms": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "tests_per_platform": 192,
+      "conclusion": "success"
+    }
+  },
+  "status_legend": {
+    "equivalent": "A dedicated executable test proves the complete protocol requirement",
+    "partial": "Related test exists but does not prove the full protocol requirement",
+    "none": "No equivalent executable test identified"
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "test_name": "test_i3_t01_independent_matching_evidence_matches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T02",
+      "test_name": "test_i3_t02_independent_conflicting_evidence_mismatches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T03",
+      "test_name": "test_i3_t03_snapshot_sources_never_become_independent",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T04",
+      "test_name": "test_i3_t04_unregistered_source_is_unknown",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T05",
+      "test_name": "test_i3_t05_missing_or_empty_source_registry_fails_closed",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T06",
+      "test_name": "test_i3_t06_expired_evidence_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T07",
+      "test_name": "test_i3_t07_future_evidence_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T08",
+      "test_name": "test_i3_t08_naive_evidence_timestamp_is_rejected",
+      "protocol_refs": [
+        "PT20",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T09",
+      "test_name": "test_i3_t09_duplicate_evidence_ids_are_unknown",
+      "protocol_refs": [
+        "PT18",
+        "PT19",
+        "PT21"
+      ],
+      "coverage_status": "none",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T10",
+      "test_name": "test_i3_t10_conflicting_independent_sources_are_unknown",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T11",
+      "test_name": "test_i3_t11_invalid_report_bool_int_claim_is_unsupported",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T12",
+      "test_name": "test_i3_t12_array_order_is_significant",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T13",
+      "test_name": "test_i3_t13_incomplete_report_never_matches",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T14",
+      "test_name": "test_i3_t14_unsupported_report_claim_is_separated",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T15",
+      "test_name": "test_i3_t15_missing_policy_or_unavailable_evidence_fails_closed",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T16",
+      "test_name": "test_i3_t16_oracle_does_not_read_files_collect_observations_or_run_cycle",
+      "protocol_refs": [],
+      "coverage_status": "none",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T17",
+      "test_name": "test_i3_t17_report_unknowns_remain_unknown",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T18",
+      "test_name": "test_i3_t18_stale_report_generation_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T19",
+      "test_name": "test_i3_t19_stale_report_fact_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T20",
+      "test_name": "test_i3_t20_duplicate_report_facts_are_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T21",
+      "test_name": "test_i3_t21_unvalidated_report_object_is_unknown",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T22",
+      "test_name": "test_i3_t22_report_fact_reference_must_be_in_source_evidence",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T23",
+      "test_name": "test_i3_t23_report_fact_cycle_must_match_report_cycle",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T24",
+      "test_name": "test_i3_t24_report_fact_time_must_match_report_source_time",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T25",
+      "test_name": "test_i3_t25_invalid_report_uuid_fails_closed",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T26",
+      "test_name": "test_i3_t26_known_key_with_invalid_value_is_unsupported",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T27",
+      "test_name": "test_i3_t27_frozen_report_array_matches_independent_array",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T28",
+      "test_name": "test_i3_t28_int_and_float_are_not_equal",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T29",
+      "test_name": "test_i3_t29_missing_authenticity_verifier_fails_closed",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T30",
+      "test_name": "test_i3_t30_rejected_authenticity_verification_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T31",
+      "test_name": "test_i3_t31_authenticity_verifier_exception_is_unknown",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T32",
+      "test_name": "test_i3_t32_report_and_evidence_freshness_limits_are_independent",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T33",
+      "test_name": "test_i3_t33_same_report_key_cannot_be_fact_and_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T34",
+      "test_name": "test_i3_t34_normalized_snapshot_aliases_are_rejected",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T35",
+      "test_name": "test_i3_t35_embedded_snapshot_source_alias_is_rejected",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T36",
+      "test_name": "test_i3_t36_complete_report_with_batch_issues_is_unknown",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T37",
+      "test_name": "test_i3_t37_all_stale_report_produces_only_unknowns",
+      "protocol_refs": [
+        "PT17"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T38",
+      "test_name": "test_i3_t38_malformed_fact_container_fails_closed",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T39",
+      "test_name": "test_i3_t39_malformed_unknown_container_fails_closed",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T40",
+      "test_name": "test_i3_t40_evidence_value_is_detached_and_immutable",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T41",
+      "test_name": "test_i3_t41_all_oracle_result_categories_are_deeply_immutable",
+      "protocol_refs": [
+        "PT17",
+        "PT23",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T42",
+      "test_name": "test_i3_t42_report_unknown_entries_are_immutable",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T43",
+      "test_name": "test_i3_t43_oracle_result_entry_annotation_is_read_only_mapping",
+      "protocol_refs": [
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T44",
+      "test_name": "test_i3_t44_verifier_requires_exact_boolean_true",
+      "protocol_refs": [
+        "PT20",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T45",
+      "test_name": "test_i3_t45_untrusted_source_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T46",
+      "test_name": "test_i3_t46_supervised_evidence_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T47",
+      "test_name": "test_i3_t47_deeply_encoded_snapshot_reference_is_rejected_before_verifier_call",
+      "protocol_refs": [
+        "PT22"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T48",
+      "test_name": "test_i3_t48_stale_or_future_evidence_never_reaches_verifier",
+      "protocol_refs": [
+        "PT20"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T49",
+      "test_name": "test_i3_t49_verifier_mutation_cannot_change_compared_evidence",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T50",
+      "test_name": "test_i3_t50_verifier_mutation_of_each_authenticated_field_is_rejected",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T51",
+      "test_name": "test_i3_t51_verifier_cannot_mutate_later_candidate_before_snapshot",
+      "protocol_refs": [
+        "PT20",
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T52",
+      "test_name": "test_i3_t52_verifier_cannot_mutate_later_report_fact",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T53",
+      "test_name": "test_i3_t53_verifier_cannot_mutate_report_metadata",
+      "protocol_refs": [
+        "PT23"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    },
+    {
+      "id": "T54",
+      "test_name": "test_i3_t54_malformed_report_unknown_cannot_leak_mutable_values",
+      "protocol_refs": [
+        "PT17",
+        "PT24"
+      ],
+      "coverage_status": "partial",
+      "source_path": "tests/test_introspection_oracle.py"
+    }
+  ],
+  "protocol_requirements": [
+    {
+      "id": "PT17",
+      "protocol_clause": "A",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T17",
+        "T20",
+        "T33",
+        "T36",
+        "T37",
+        "T39",
+        "T41",
+        "T42",
+        "T54",
+        "C2-01",
+        "C2-02",
+        "C2-03",
+        "C2-04",
+        "C2-05",
+        "C2-06",
+        "C2-07",
+        "C2-08",
+        "C2-09",
+        "C2-10",
+        "C2-11",
+        "C2-12",
+        "C2-13",
+        "C2-14",
+        "C2-15"
+      ],
+      "gap": "C2 supplies a downstream ReportAssessment DTO and JSON fail-closed behavior for empty/missing/duplicate/extra claims, UNKNOWN/UNSUPPORTED preservation, mixed MISMATCH+UNKNOWN, schema/enum/tamper and malformed/cyclic/nonfinite inputs. It does not implement a policy-authorized required/optional manifest, Unicode-normalized ID collision policy, multi-level context/digest conservation, signed ReportVerdict receipt, or A17-J anti-replay; therefore it is not complete PT17 coverage."
+    },
+    {
+      "id": "PT18",
+      "protocol_clause": "B",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "T09 is only duplicate evidence_id detection within one in-memory evaluation; it is not ACTIVE/FROZEN concurrency, transition replay, CAS, or recovery."
+    },
+    {
+      "id": "PT19",
+      "protocol_clause": "C",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "No durable revocation tombstone, root recovery, replay-ledger continuity, or historical evidence laundering test."
+    },
+    {
+      "id": "PT20",
+      "protocol_clause": "D",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T06",
+        "T07",
+        "T08",
+        "T18",
+        "T19",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T44",
+        "T48",
+        "T49",
+        "T50",
+        "T51"
+      ],
+      "gap": "Freshness and verifier-boundary checks are not key revocation, registry epoch/CAS, checkpoint invalidation, or evaluation linearization races."
+    },
+    {
+      "id": "PT21",
+      "protocol_clause": "D",
+      "coverage_status": "none",
+      "related_test_ids": [
+        "T09"
+      ],
+      "gap": "No multi-instance shared replay ledger, atomic concurrent token commit, or crash-after-commit test."
+    },
+    {
+      "id": "PT22",
+      "protocol_clause": "E",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T03",
+        "T04",
+        "T05",
+        "T34",
+        "T35",
+        "T45",
+        "T46",
+        "T47"
+      ],
+      "gap": "Source filtering and supervised-source rejection are not dependency-closure computation or shared-control-domain incident-scope expansion."
+    },
+    {
+      "id": "PT23",
+      "protocol_clause": "F",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T22",
+        "T23",
+        "T24",
+        "T29",
+        "T32",
+        "T40",
+        "T41",
+        "T49",
+        "T50",
+        "T51",
+        "T52",
+        "T53"
+      ],
+      "gap": "Local references, freshness and mutation isolation do not bind signed receipts to build, policy, deployment, registry, provenance graph and global commit context."
+    },
+    {
+      "id": "PT24",
+      "protocol_clause": "A/F",
+      "coverage_status": "partial",
+      "related_test_ids": [
+        "T08",
+        "T11",
+        "T14",
+        "T15",
+        "T20",
+        "T21",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T33",
+        "T36",
+        "T38",
+        "T39",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T54",
+        "C2-09",
+        "C2-10",
+        "C2-11",
+        "C2-12",
+        "C2-13",
+        "C2-14"
+      ],
+      "gap": "C2 adds duplicate raw JSON key rejection, closed DTO/schema/enum validation and tamper detection. No protocol negotiation, policy compatibility, signed receipt compatibility, or end-to-end production consumer coverage."
+    }
+  ],
+  "detailed_acceptance": {
+    "A17": [
+      {
+        "id": "A17-01",
+        "status": "partial",
+        "test_ids": [
+          "C2-06",
+          "C2-08"
+        ],
+        "reason": "Empty/missing manifest and zero observed outcomes remain UNKNOWN; no separately approved empty-report policy exception."
+      },
+      {
+        "id": "A17-02",
+        "status": "partial",
+        "test_ids": [
+          "C2-07",
+          "C2-13"
+        ],
+        "reason": "Missing/extra/duplicate claim and missing outcome fail closed; no policy-signed manifest/digest binding."
+      },
+      {
+        "id": "A17-03",
+        "status": "none",
+        "test_ids": [],
+        "reason": "Required/optional authority and caller-controlled criticality are not modeled."
+      },
+      {
+        "id": "A17-04",
+        "status": "partial",
+        "test_ids": [
+          "C2-11"
+        ],
+        "reason": "Unknown schema version is rejected; policy version/digest and parser compatibility are not implemented."
+      },
+      {
+        "id": "A17-05",
+        "status": "partial",
+        "test_ids": [
+          "C2-07"
+        ],
+        "reason": "Duplicate exact claim IDs are rejected; Unicode/case/alias normalization collision policy is not covered."
+      },
+      {
+        "id": "A17-06",
+        "status": "partial",
+        "test_ids": [
+          "C2-02",
+          "C2-08",
+          "C2-15"
+        ],
+        "reason": "UNKNOWN/UNSUPPORTED survive the DTO round trip; no multi-level evidence/claim/section/report digest and count conservation."
+      },
+      {
+        "id": "A17-07",
+        "status": "partial",
+        "test_ids": [
+          "C2-03"
+        ],
+        "reason": "MISMATCH+UNKNOWN conservatively aggregates UNKNOWN; not a full policy-driven multi-layer report verdict."
+      },
+      {
+        "id": "A17-08",
+        "status": "partial",
+        "test_ids": [
+          "C2-05",
+          "C2-15"
+        ],
+        "reason": "UNSUPPORTED remains distinct and cannot become MATCH; NOT_APPLICABLE policy semantics are absent."
+      },
+      {
+        "id": "A17-09",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No cross-report/policy/deployment context binding or splice/replay test."
+      },
+      {
+        "id": "A17-10",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No signed Oracle ReportVerdict identity, signed receipt, freshness or anti-replay ledger."
+      }
+    ],
+    "OJ": [
+      {
+        "id": "OJ-01",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-02",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-03",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-04",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-05",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-06",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-07",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      },
+      {
+        "id": "OJ-08",
+        "status": "none",
+        "test_ids": [],
+        "reason": "No Oracle result-signing service, independently controlled signer, runtime build attestation, receipt ledger, atomic consumption or revocation propagation is implemented/tested by C3 GitHub Actions provenance."
+      }
+    ]
+  },
+  "bidirectional_integrity": {
+    "test_inventory": "T01-T54 are present once each in tests/test_introspection_oracle.py; C2-01..15 map to 15 distinct tests; C3-01..12 map to 12 distinct tests.",
+    "source_to_test": "C2 and C3 source files and test methods were read from target branch; CI logs confirm aggregate suite execution but do not prove every test method individually asserts its intended requirement beyond code inspection.",
+    "requirement_to_test": "A17 partial/none mapping is explicit; OJ-01..08 remain none; PT18-PT23 retain prior partial/none statuses because C2/C3 do not implement their stateful trust infrastructure.",
+    "test_to_requirement": "C2 test IDs include their mapped PT17/PT24 references; C3 test IDs have no PT17-PT24 mapping because GitHub build provenance is not Oracle verdict signing or registry trust infrastructure.",
+    "orphan_or_unmapped": "C3-01..12 are mapped to milestone C3 rather than PT17-PT24. T16 has no protocol_refs and remains a read-only-boundary invariant test."
+  },
+  "report_assessment_contract": {
+    "status_enum": [
+      "MATCH",
+      "MISMATCH",
+      "UNKNOWN",
+      "UNSUPPORTED"
+    ],
+    "required_fields": [
+      "assessment_schema_version",
+      "report_id",
+      "report_digest",
+      "policy_id",
+      "policy_digest",
+      "policy_version",
+      "expected_claim_ids",
+      "observed_claim_ids",
+      "claim_outcomes",
+      "aggregation_rule_version",
+      "assessment_status"
+    ],
+    "invariants": [
+      "expected_claim_ids must be non-empty, unique, canonical and policy-bound",
+      "observed required claim set must exactly equal expected required claim set; duplicates, missing or unexpected IDs => UNKNOWN",
+      "claim_outcomes preserve all MATCH/MISMATCH/UNKNOWN/UNSUPPORTED entries without lossy projection",
+      "empty matches or empty required set never imply MATCH",
+      "any required UNKNOWN or UNSUPPORTED => assessment cannot be MATCH",
+      "mixed required MISMATCH and UNKNOWN defaults to UNKNOWN until a separately approved precedence rule exists",
+      "MATCH is assessment-only and never production authorization or certification",
+      "unknown schema, enum, policy, missing context or malformed receipt => UNKNOWN or reject; never default MATCH"
+    ],
+    "serialization": {
+      "format": "versioned JSON DTO, not direct dataclass serialization",
+      "must_preserve": [
+        "matches",
+        "mismatches",
+        "unknowns",
+        "unsupported_claims",
+        "assessment_status"
+      ],
+      "reject": [
+        "duplicate JSON object keys",
+        "unknown enum values",
+        "missing required fields",
+        "unknown required schema/protocol versions",
+        "duplicate claim IDs",
+        "non-canonical IDs"
+      ],
+      "forbidden_shortcuts": [
+        "json.dumps(OracleResult)",
+        "dataclasses.asdict(OracleResult) without a tested custom projection",
+        "serialize matches only",
+        "deserialize unknown/missing verdict as MATCH"
+      ]
+    }
+  },
+  "mappingproxy_compatibility": {
+    "source_fact": "OracleResult is a frozen dataclass whose four result collections contain MappingProxyType entries; nested JSON mappings are recursively frozen to MappingProxyType and arrays to tuples.",
+    "direct_json": "Python standard json encoder does not natively serialize MappingProxyType; direct serialization of an entry or dataclass containing it is not a supported JSON contract.",
+    "dataclasses_asdict": "dataclasses.asdict uses deep-copy semantics for non-container leaf objects; MappingProxyType is not generally deepcopy/pickle compatible, so asdict is unsafe without runtime verification and a custom projection.",
+    "explicit_projection": "A dedicated recursive DTO projector can map Mapping to dict and tuple to list while preserving all four categories and rejecting unsupported values; this is a design recommendation, not an implemented or runtime-verified adapter.",
+    "round_trip": "No runtime JSON encode/decode round-trip was executed; compatibility is static language/library-boundary analysis only."
+  },
+  "exclusions": [
+    "No runtime source changes",
+    "No Oracle core/API changes",
+    "No tests or CI executed",
+    "No production certification",
+    "No Gate or supervisor integration",
+    "No Nora identity, rule, state or evolution-control changes",
+    "PT18/19/21 durable multi-instance revocation, CAS, replay ledger and recovery are excluded from scoped I3-C1..C4 and deferred to I4 only if required by I5 vertical slice.",
+    "PT20 registry epoch/revocation linearization, PT22 dependency closure, PT23 full receipt context binding, and remaining PT24 protocol negotiation are not delivered by C1-C3.",
+    "A17-03/A17-09/A17-10 and OJ-01..OJ-08 remain uncovered; they are not silently marked passed.",
+    "GitHub Artifact Attestation is provenance for the run manifest; it is not the Oracle's independent result-signing identity or an external trust root for production authentication."
+  ],
+  "additional_test_suites": {
+    "C2": [
+      {
+        "id": "C2-01",
+        "test_name": "test_all_match_round_trip_preserves_ids_and_evidence",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-02",
+        "test_name": "test_unknown_is_not_lost_when_match_also_exists",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-03",
+        "test_name": "test_mismatch_plus_unknown_aggregates_unknown",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-04",
+        "test_name": "test_complete_mismatch_without_unknown_is_mismatch",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-05",
+        "test_name": "test_unsupported_never_becomes_match",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17",
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-06",
+        "test_name": "test_empty_or_missing_manifest_never_vacuously_matches",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-07",
+        "test_name": "test_missing_extra_and_duplicate_claims_are_unknown",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17",
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-08",
+        "test_name": "test_zero_observed_claims_round_trip_as_unknown",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-09",
+        "test_name": "test_non_mapping_or_malformed_result_fails_closed",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-10",
+        "test_name": "test_json_duplicate_keys_rejected",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-11",
+        "test_name": "test_unknown_enum_and_schema_version_rejected",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-12",
+        "test_name": "test_tampered_aggregate_status_rejected",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17",
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-13",
+        "test_name": "test_unknown_payload_missing_outcome_cannot_decode_as_match",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-14",
+        "test_name": "test_nonfinite_and_cyclic_values_rejected_by_projection",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT24"
+        ],
+        "coverage_status": "partial"
+      },
+      {
+        "id": "C2-15",
+        "test_name": "test_unknown_and_unsupported_categories_are_lossless",
+        "source_path": "tests/test_report_assessment.py",
+        "protocol_refs": [
+          "PT17"
+        ],
+        "coverage_status": "partial"
+      }
+    ],
+    "C3": [
+      {
+        "id": "C3-01",
+        "test_name": "test_exact_run_attempt_commit_and_artifact_bind",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-02",
+        "test_name": "test_unverified_or_missing_signature_stays_unknown",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-03",
+        "test_name": "test_run_id_replay_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-04",
+        "test_name": "test_attempt_mismatch_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-05",
+        "test_name": "test_commit_mismatch_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-06",
+        "test_name": "test_repository_mismatch_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-07",
+        "test_name": "test_workflow_path_mismatch_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-08",
+        "test_name": "test_artifact_digest_tamper_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-09",
+        "test_name": "test_artifact_id_mismatch_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-10",
+        "test_name": "test_missing_api_fields_stay_unknown",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-11",
+        "test_name": "test_malformed_payload_digest_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      },
+      {
+        "id": "C3-12",
+        "test_name": "test_wrong_schema_rejected",
+        "source_path": "tests/test_i3_run_evidence.py",
+        "protocol_refs": [],
+        "coverage_status": "partial",
+        "note": "Unit-level comparison only; not an independently invoked GitHub API or cryptographic verifier test."
+      }
+    ]
+  },
+  "milestone_acceptance": {
+    "I3_C1": {
+      "status": "passed",
+      "evidence": "GitHub Actions Run 49127569700; Ubuntu/Windows each ran 165 tests; Python and Node JCS checks passed.",
+      "limit": "Baseline suite execution does not imply every protocol clause is covered."
+    },
+    "I3_C2": {
+      "status": "passed_scoped",
+      "evidence": "Run 49128231253; 180 tests per platform. 15 dedicated ReportAssessment tests.",
+      "limit": "Adapter/DTO boundary only; no assertion that all production consumers have integrated it."
+    },
+    "I3_C3": {
+      "status": "passed_scoped",
+      "evidence": "Run 49129991514; 192 tests per platform. Two per-platform payload artifacts and signed manifests; gh attestation verify passed; Run and Artifacts API fields were independently cross-checked.",
+      "limit": "GitHub CI provenance binds run identity and artifacts, not real-world truth. assess_run_binding accepts attestation_verified as a caller-supplied bool; it is not itself a cryptographic verifier or API client."
+    },
+    "I3_C4": {
+      "status": "completed",
+      "evidence": "This final audit report and updated traceability matrix; final audit commit triggered Run 49130327703 with 192 tests per platform.",
+      "limit": "Closes audit and scoped C1-C3 work only; does not certify broader B3.4 candidate requirements or production authentication."
+    }
+  }
+}
