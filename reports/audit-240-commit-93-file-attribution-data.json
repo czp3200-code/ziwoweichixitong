@@ -1038,6 +1038,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "c170281b427fe908863fd1cab0c27c5148d38f3c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.4-端到端信任基础设施协议冻结候选.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "aca6c85651fb621651d4d93cc5d6fb497e192a89",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.2-Oracle调用点与验收编号命名空间审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "72a19c8034f457368d96778aff216e93d7ba231d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.3-入口导出动态调用与验收双向追踪审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "e091924aad2060b15a47770833759d3f0a818cd6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.4-PT17分层Verdict聚合规则独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "46fb2a45433db8f7bd1361181683abf11441978f",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.5-Oracle输出签名身份与VerdictReceipt独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "bbeae3903e67a3c04511b16e640be7e483514844",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.6-Root授权与RecoveryAuthority独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "e8aad67a846c72283c9653c2053aa1756d91a372",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.7-跨服务恢复事务与单调锚提交不确定性独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "d089ec1db47b084ce9846d1c33c5fed42d58e06e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.8-单调锚信任根共识治理与灾备回滚独立攻击复审.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
