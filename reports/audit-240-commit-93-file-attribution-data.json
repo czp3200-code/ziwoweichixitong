@@ -2665,6 +2665,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "61fa349924bc8f57401c8c7f03cb422f2b7821ad",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "d399b66fdac11174c2ab1d084991a54a96ff1574",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "81eee256dc9bb017387345be4692a1ec65701b37",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c1fd670b9deac68dd11aff75e1e861c2c87ac36c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "493d37f7ebbad9ca25ebbd30b41ab78ed24bc3a0",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ec73ec073aa0303261e53818a768d3ea9ead4463",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I4-01-轻量进化资产持久化接口实现与双平台验证.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b5f24f6dcfca19c82c5c857db6da4c56acd86ea4",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/experience_pipeline.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2dde3aafd8f394c438546afddc01bd59e4745ca6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/experience_pipeline.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
