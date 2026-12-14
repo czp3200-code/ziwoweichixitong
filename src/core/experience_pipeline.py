@@ -72,6 +72,8 @@ def capture_experience(
     exclusions: list[str],
 ) -> dict[str, Any]:
     """Persist one attributable experience as its own immutable asset."""
+    source_type = _text(source_type, "source_type")
+    outcome = _text(outcome, "outcome")
     if source_type not in SOURCE_TYPES:
         raise ExperienceValidationError("unsupported source_type")
     if outcome not in OUTCOMES:
@@ -135,7 +137,8 @@ def propose_skill_candidate(
 ) -> dict[str, Any]:
     """Create a draft candidate while preserving its experience lineage."""
     experience = store.load_asset(experience_id)["payload"]
-    if (experience.get("schema_version") != EXPERIENCE_SCHEMA_VERSION
+    if (type(experience.get("schema_version")) is not int
+            or experience.get("schema_version") != EXPERIENCE_SCHEMA_VERSION
             or experience.get("status") != "captured"):
         raise ExperienceValidationError("source experience schema/status is not eligible")
     if experience.get("outcome") == "failure":
@@ -203,6 +206,7 @@ def record_validation_claim(
     A claimed pass is deliberately not promoted to a trusted 'validated'
     state. Approval and publication remain unavailable in this module.
     """
+    claimed_result = _text(claimed_result, "claimed_result")
     if claimed_result not in VALIDATION_CLAIMS:
         raise ExperienceValidationError("claimed_result must be pass, fail, or unknown")
     test_ids = _text_list(test_ids, "test_ids")
@@ -210,7 +214,8 @@ def record_validation_claim(
     summary = _text(summary, "summary")
     loaded = store.load_asset(candidate_id)
     payload = loaded["payload"]
-    if payload.get("schema_version") != CANDIDATE_SCHEMA_VERSION:
+    if (type(payload.get("schema_version")) is not int
+            or payload.get("schema_version") != CANDIDATE_SCHEMA_VERSION):
         raise ExperienceValidationError("unsupported candidate schema")
     if payload.get("status") != "draft":
         raise ExperienceValidationError("only draft candidates accept validation claims")
