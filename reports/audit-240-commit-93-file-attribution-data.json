@@ -1230,6 +1230,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "41a0494a96ccf10034d57ecd720d4f4c10395a7c",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle_mutability_poc.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4b88b9d62b4e07ba3c019bb5c10cc2563c88319f",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.16-对象模型浅层冻结动态PoC复现报告.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "a7deca0990cfebaefdfbafc953e93b44efb9704a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_report.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fb6bf28517a3c90972e8c8fe711a31ea83ae5139",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "dbf8085d49c9454f8f77b2568d821d51eedf12f9",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle_mutability_poc.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9ebef4a14be2382fdd8394f4ee6133a24cad55b3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_report.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "408f15687f085867c1ce478948cf3d6a2ca19d01",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle_mutability_poc.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9e4d75270bca2d2df04ad0a956e3b6223b0edeb1",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle_mutability_poc.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
