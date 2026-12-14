@@ -1801,6 +1801,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "2bb95e08ffda03894d78852608736ce8e5095eb9",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.28-监督来源在验证回调前拒绝.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fe05a8043809d32c96c6b34810de824662048c94",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fda71cdfe77becd9a10da252c50b6fd020ada587",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "fa89674c91448c7307961c5471b2372b13a1f6ea",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.29-信任注册表回滚密钥复活与多实例撤销一致性独立攻击复审.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "70f68c371c3a5788207ed9f9ae1540e52135bbe5",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.30-签名证据信封与OracleEvidence绑定缺口独立审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "120941748b5d392016381d06fb3c48e6cf533e9a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "7ebacd0d2b47577b9aacb6fcace8924629bc0461",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4c99cea8f81445e8cf146a4d1a12d501b4844765",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.31-多重URL编码绕过监督快照引用检测修复与回归验证.md",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
