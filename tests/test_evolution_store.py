@@ -44,6 +44,11 @@ class EvolutionStoreTests(unittest.TestCase):
             self.store.save_asset("skill-alpha", {"v": 2}, expected_version=0)
         self.assertEqual(self.store.load_asset("skill-alpha")["payload"], {"v": 1})
 
+    def test_boolean_is_not_accepted_as_integer_version(self):
+        with self.assertRaises(EvolutionStoreError):
+            self.store.save_asset("skill-alpha", {"v": 1}, expected_version=True)
+        self.assertFalse(self.root.exists())
+
     def test_invalid_asset_id_is_rejected(self):
         for value in ("../escape", "a/b", "", ".", "..", "a\\b"):
             with self.subTest(value=value), self.assertRaises(EvolutionStoreError):
@@ -106,6 +111,17 @@ class EvolutionStoreTests(unittest.TestCase):
         record = json.loads(pointer.read_text(encoding="utf-8"))
         record["version"] = 2
         pointer.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaises(StoreCorruption):
+            self.store.load_asset("skill-alpha")
+
+    def test_duplicate_json_keys_are_rejected(self):
+        self.store.save_asset("skill-alpha", {"v": 1}, expected_version=0)
+        pointer = self.root / "assets" / "skill-alpha" / "current.json"
+        pointer.write_text(
+            '{"schema_version":1,"asset_id":"skill-alpha","version":1,'
+            '"version":2,"digest":"bad","updated_at":"now"}',
+            encoding="utf-8",
+        )
         with self.assertRaises(StoreCorruption):
             self.store.load_asset("skill-alpha")
 
