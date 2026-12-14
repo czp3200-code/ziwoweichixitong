@@ -846,6 +846,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "6ce97a4380d0fc1e606af6a229c9fa860261734e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "f8e83624309b7714bc7dcb802364aa4b31b7a111",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B-证据真实性完整性与独立性审计.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "87044740e036a5f3b45238fdde4704efd6e9434b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "0f22ec4642ef5b5812356a8786f1a0c772b24b65",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b16a7ee8ef237be4f7e7931ccac97cd128b367db",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B1-签名证据封套协议-v1.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "ff4472d04ceba90e5ce3488536ff428e2e5c2296",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "schemas/oracle/signed-evidence-envelope-v1.schema.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "4eceb1f8a676fec1991eec6de7fd4458a67169b3",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B2-密码学依赖与生产认证边界决策.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "8261faf58b5d4927bc70cb75c46f5b89a08e75f7",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
