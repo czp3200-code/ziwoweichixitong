@@ -1897,6 +1897,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "c06b4c3f10799c651116c4ee45dcd6f6c5144126",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9340de92c7d800357afbd06edc883532ebb490cd",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b47eaea0b321b168d5fc973f237dbd2b39552a6b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.32-验证器回调前置时间有效性检查与回归验证.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "050110cc1d1bce8e885f76733ef30a71a2aa8db2",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "14a6f13492fe2aa15d027eda2a4082ace36c3276",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "56ef71b871d838bf1ec28b16b68efb445c2d5638",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "e6e72783556e2604e8ba83d20bae89b617133b37",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.33-验证器回调期间证据对象变异防护.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "af761acfe3a1e3dcfa31d585004f5704bd67435e",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_introspection_oracle.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
