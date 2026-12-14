@@ -151,7 +151,7 @@ class EvolutionStore:
         asset_id: str,
         payload: dict[str, Any],
         *,
-        expected_version: int | None = None,
+        expected_version: int,
         provenance: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Save a new immutable version and atomically move the current pointer.
@@ -259,7 +259,7 @@ class EvolutionStore:
         return snapshot
 
     def rollback_snapshot(
-        self, snapshot_id: str, *, expected_current_version: int | None = None
+        self, snapshot_id: str, *, expected_current_version: int
     ) -> dict[str, Any]:
         """Restore snapshot content as a NEW version; version numbers never go back."""
         try:
@@ -303,6 +303,9 @@ class EvolutionStore:
                         if match:
                             self._read_version(asset_id, int(match.group(1)))
                     pointer = self._current(asset_id)
+                    version_files = list((directory / "versions").glob("version-*.json"))
+                    if version_files and pointer is None:
+                        raise StoreCorruption("version history exists without a current pointer")
                     if pointer is not None:
                         current = self._read_version(asset_id, pointer["version"])
                         if current["payload_digest"] != pointer["digest"]:
@@ -314,6 +317,11 @@ class EvolutionStore:
             for path in sorted(snapshots_dir.glob("*.json")):
                 try:
                     snapshot = self._read(path)
+                    required = {"schema_version", "snapshot_id", "asset_id", "version", "digest", "created_at"}
+                    if set(snapshot) != required or snapshot.get("schema_version") != SCHEMA_VERSION:
+                        raise StoreCorruption("invalid snapshot schema")
+                    if snapshot.get("snapshot_id") != path.stem:
+                        raise StoreCorruption("snapshot filename/identity mismatch")
                     asset_id = self._asset_id(snapshot.get("asset_id"))
                     source = self._read_version(asset_id, snapshot.get("version"))
                     if source["payload_digest"] != snapshot.get("digest"):
