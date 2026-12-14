@@ -2377,6 +2377,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "5626bc4874a34fc6d5cb8d8d88ebeb64a82255f1",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-C2-ReportAssessment与UNKNOWN保真验收报告.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "05ae9c835c1407db3806f69cb1009814f44a646b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "9c0a6f7a0b64ed2297c28549bf7157f208015bd7",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/create_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "497249a4d19b7e7e29c6b14f5697748a960f7c8f",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "2d6900da70ad26d587f7fa327d5d10d7b65fe2cb",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "321b5c0c7d6e8cb264cc74a3c7e42b29162777f4",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/create_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "e3dd9ab85a32efb837eb24ff32d18fb5759c30a5",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i3-oracle-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1c2fcd9ff5219d6c9c0aab161d293fbb45165f0b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "scripts/create_i3_run_evidence.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
