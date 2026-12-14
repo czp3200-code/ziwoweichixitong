@@ -2569,6 +2569,102 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "0aef641b4af72e26174a2ad056609b21831339c6",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6397e2b923f835382db13b4990ae6af979fa9f83",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "6eef8eed71308c4247aa1d5cc5fa37941fd9286d",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": ".github/workflows/i4-lightweight-tests.yml",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "f5b63e2d877d0c91f4b92c167d7cc4ae892129f1",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "772c3b47e9387e5fd07b643aed5f2fb12f697a47",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "d9b1cd4942f82b2f5b661956507174ccd27fcd40",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "src/core/evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "b5766f4e21ffa90da2dfbf1fa264c339a910eeb4",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_evolution_store.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "1c085742e0b6effc72ea5da399acbef2fa2eabeb",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_evolution_store.py",
+          "previous": ""
+        }
+      ]
     }
   ],
   "commit_shas": [
