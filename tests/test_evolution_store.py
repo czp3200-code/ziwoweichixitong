@@ -40,15 +40,15 @@ class EvolutionStoreTests(unittest.TestCase):
     def test_invalid_asset_id_is_rejected(self):
         for value in ("../escape", "a/b", "", ".", "..", "a\\b"):
             with self.subTest(value=value), self.assertRaises(EvolutionStoreError):
-                self.store.save_asset(value, {})
+                self.store.save_asset(value, {}, expected_version=0)
 
     def test_payload_must_be_json_object(self):
         with self.assertRaises(EvolutionStoreError):
-            self.store.save_asset("skill-alpha", ["not", "an", "object"])
+            self.store.save_asset("skill-alpha", ["not", "an", "object"], expected_version=0)
 
     def test_non_finite_json_value_is_rejected_before_write(self):
         with self.assertRaises(EvolutionStoreError):
-            self.store.save_asset("skill-alpha", {"score": float("nan")})
+            self.store.save_asset("skill-alpha", {"score": float("nan")}, expected_version=0)
         self.assertFalse(self.root.exists())
 
     def test_load_missing_asset_raises(self):
@@ -82,7 +82,7 @@ class EvolutionStoreTests(unittest.TestCase):
 
     def test_snapshot_id_is_validated(self):
         with self.assertRaises(EvolutionStoreError):
-            self.store.rollback_snapshot("../../outside")
+            self.store.rollback_snapshot("../../outside", expected_current_version=0)
 
     def test_version_payload_tampering_is_detected(self):
         self.store.save_asset("skill-alpha", {"v": 1}, expected_version=0)
