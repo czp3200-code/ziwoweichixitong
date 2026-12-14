@@ -1326,6 +1326,97 @@
           "previous": ""
         }
       ]
+    },
+    {
+      "sha": "5407a01d48930254e83951257051f88b24b2c1ee",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.17-递归不可变性修复与双平台验收.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "cfb300946cc413176c8f4648edd55125ab15a7c1",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.18-CanonicalReceipt字节规范与信任绑定提案.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "067ea4f679b106d050f58543039f857b356850bf",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c50d4969147e88e9c000e89b8c0da63f315a294a",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "c562d9b66e478ba90f78b9b0cb72c1dc102e2c31",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "reports/v0.4-I3-B3.5.19-JCS独立参考核查与边界向量补充.md",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "09e99c07b328bf6fa3740304fd8208d11804c0d4",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/vectors/canonical-receipt-v1.json",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "de65dbda6e77912b7cfbea942ae8831a5ab0b9a8",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": [
+        {
+          "path": "tests/test_canonical_receipt_vectors.py",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "sha": "72c5ed80c2f47ed2327e29642b7e09b141a14c1b",
+      "parent": [],
+      "date": "",
+      "message": "",
+      "files": []
     }
   ],
   "commit_shas": [
