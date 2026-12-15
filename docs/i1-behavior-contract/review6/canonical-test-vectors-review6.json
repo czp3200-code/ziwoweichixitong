@@ -1,0 +1,77 @@
+{
+  "profile": "CJP-1-Review6",
+  "vectors": [
+    {
+      "name": "object-key-order",
+      "raw_json": "{\"b\":2,\"a\":1}",
+      "canonical_utf8": "{\"a\":1,\"b\":2}",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "name": "unicode-nfc",
+      "raw_json": "{\"name\":\"e\\u0301\"}",
+      "canonical_utf8": "{\"name\":\"é\"}",
+      "sha256": "2f16b8477146a1b2ba7d6bb7cf7c9979c191cc2838a107dbf5f0d920b4cb3ba1"
+    },
+    {
+      "name": "forecast-decimal-strings",
+      "raw_json": "{\"forecast\":{\"YES\":\"0.700\",\"NO\":\"0.300\"}}",
+      "canonical_utf8": "{\"forecast\":{\"NO\":\"0.3\",\"YES\":\"0.7\"}}",
+      "sha256": "6cdb05ed461b6369be1e3821b3c1bef0f84866659edb009291848a28cf8e3ff1"
+    },
+    {
+      "name": "escaped-string",
+      "raw_json": "{\"text\":\"line\\nquote\\\"slash\\\\\"}",
+      "canonical_utf8": "{\"text\":\"line\\nquote\\\"slash\\\\\"}",
+      "sha256": "2c595ae7fb96d289b2d204577f109b8a4f61b09eebc88ba1f8a58ebff0bc100d"
+    },
+    {
+      "name": "integer-boundary",
+      "raw_json": "{\"n\":9223372036854775807}",
+      "canonical_utf8": "{\"n\":9223372036854775807}",
+      "sha256": "faf5d00c8f17856eac0c8cae6eae118ca936a9ae1af9de80da15dcc33e844a9d"
+    }
+  ],
+  "reject_vectors": [
+    {
+      "name": "duplicate-key",
+      "raw_json": "{\"a\":1,\"a\":2}",
+      "expected": "E001"
+    },
+    {
+      "name": "nfc-key-collision",
+      "raw_json": "{\"é\":1,\"e\\u0301\":2}",
+      "expected": "E001"
+    },
+    {
+      "name": "negative-zero",
+      "raw_json": "{\"n\":-0}",
+      "expected": "E001"
+    },
+    {
+      "name": "float-number",
+      "raw_json": "{\"p\":0.7}",
+      "expected": "E001"
+    },
+    {
+      "name": "nan",
+      "raw_json": "{\"p\":NaN}",
+      "expected": "E001"
+    },
+    {
+      "name": "int-overflow",
+      "raw_json": "{\"n\":9223372036854775808}",
+      "expected": "E001"
+    },
+    {
+      "name": "duplicate-evidence-ref",
+      "raw_json": "{\"evidence_refs\":[\"ev1\",\"ev1\"]}",
+      "expected": "E001"
+    }
+  ],
+  "notes": [
+    "Vectors define expected canonical bytes and SHA-256.",
+    "Decimal probability normalization is a schema-level operation before canonicalization.",
+    "These vectors do not claim general RFC 8785 compatibility."
+  ]
+}
