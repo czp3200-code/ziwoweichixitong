@@ -2,6 +2,9 @@
 
 | 来源/审计项 | Review7 处置 | 对应条款/测试 | 状态语义 |
 |---|---|---|---|
+|---|---|---|---|
+| 第一刀出发点声明 | 明确 I1 用于可追溯经验积累，不用于评价/排名/控制 Nora；保护既有身份、自主性、自我维持与进化 | R7-0A；R7-0A-01 | 顶层设计约束；非运行时能力声明 |
+| 第一刀只登记不计分 | 明确全局无结算、无评分、无命中/未命中、无分母；评分能力保持 BLOCKED | R7-0A；R7-0A-02；R7-S5-05 | 独立硬约束；评分 NOT_ENABLED |
 | S1 scanner 转义键绕过 | 明确 JSON escape 解码、根级成员、NFC 比较、重复键计数及非最终 E004 | R7-S1；R7-S1-01..07 | 设计修订；运行时 NOT_TESTED |
 | S2 frame_sha256 双权威 | 删除 JSON frame_sha256，仅保留物理帧尾 frame_hash；定义 SHA256(header||canonical bytes) | R7-S2；R7-S2-01..04 | schema 已修订；实现 NOT_TESTED |
 | S2 拒绝 payload 冲突 | operation_id 只在 envelope，rejection payload 不重复 | R7-S2；R7-S2-03 | schema 已修订 |
@@ -18,6 +21,10 @@
 | 写门修复 | 已裁决提交 e49bbfc；Windows 穿越/Junction 结果按项目报告记载 | R7-0 | WRITE_GATE_APPROVAL 按志鹏裁决通过 |
 | I1 第一刀 | 等待契约签署与后续实施授权/验收 | R7-0 | HOLD |
 | I5 | 不在本轮范围 | R7-0 | HOLD |
+
+## Envelope 权威边界
+
+事件 envelope 是事件身份、主体/来源、业务对象引用及服务端生成元数据的唯一逻辑权威；payload 只承载该事件允许的业务内容，不得重复或覆盖 envelope 字段。物理帧头对 stream_seq/prev_hash 有最终存储权威，帧尾 32-byte frame_hash 对帧摘要有最终权威；解码器可将这些物理字段注入只读 envelope 视图，但不得序列化回 canonical event bytes。request_sha256 与 payload_sha256 分别只摘要原始请求字节和 canonical payload bytes。见 R7-S2 与 schema 顶层 `$comment`。
 
 ## 证据边界
 
