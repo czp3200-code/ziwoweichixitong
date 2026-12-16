@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nora.local/schemas/i1-event-v2-review6.json",
+  "$id": "https://nora.local/schemas/i1-event-v2-review7.json",
   "title": "Nora I1 unified journal event v2 (Review 7)",
   "type": "object",
   "additionalProperties": false,
@@ -442,5 +442,7 @@
         }
       }
     }
-  }
+  },
+  "$comment": "本 Schema 校验持久化的 canonical_event_bytes 中的事件对象。事件 envelope 是 event_id、operation_id、event_type、actor_id、source_id、prediction_id、semantic_slot、registry_versions、registry_hashes 等事件级字段的唯一逻辑权威；payload 仅承载各事件定义的业务字段，不得重复或覆盖 envelope 字段。物理帧头是 stream_seq 与 prev_hash 的唯一存储权威，物理帧尾 32-byte frame_hash 是帧摘要的唯一权威；解码器可将二者注入只读 envelope 视图，但它们不属于 canonical_event_bytes，不能写入本 Schema 所描述的 JSON。request_sha256 摘要原始请求字节，payload_sha256 摘要 canonical payload bytes，二者不得互换。第一刀全局只登记、不计分：不存在结算、命中/未命中或评分分母；任何评分能力保持 BLOCKED。",
+  "description": "Review7 persisted event object schema. Envelope fields are authoritative; payload is event-specific business content only. This schema does not include physical frame header/trailer fields."
 }
